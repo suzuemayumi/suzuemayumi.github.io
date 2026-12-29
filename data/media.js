@@ -127,6 +127,21 @@ window.COLLECTION = {
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=PcTOrjGnU4c" }]
     },
     {
+      id: "chicken-scratch",
+      title: "Chicken Scratch",
+      when: "Fall 2024",
+      role: "Designer",
+      tags: [],
+      short: "TV show poster about my identity",
+      more: ["I made this poster for MACS 150 at the University of Illinois. The prompt was to design a TV show poster about your identity, so I came up with a show about math and figure skating. It was used as an example for the class."],
+      tools: [],
+      cover: "images/media/chicken-scratch-cover.jpg",
+      image: "images/media/chicken-scratch.jpg",
+      imageAlt: "Poster for a made-up show called Chicken Scratch: Where Math Meets the Ice. A figure skater in a blue dress glides in a spiral, surrounded by handwritten physics and math equations",
+      video: "",
+      links: "none"
+    },
+    {
       id: "sample-video",
       placeholder: true,
       title: "Your video title",
