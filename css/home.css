@@ -52,7 +52,7 @@ main { position: relative; overflow: hidden; }
   padding: .5em .85em .4em;
   background: var(--meringue); color: var(--blueberry);
   border: 2px solid var(--blueberry);
-  box-shadow: 5px 5px 0 var(--tag-shadow, var(--strawberry));
+  box-shadow: 5px 5px 0 var(--strawberry);
   font: 700 clamp(.8125rem, calc(30 * var(--u)), 1.35rem)/1.1 var(--font-type);
   white-space: nowrap; pointer-events: none;
   opacity: 0; transform: translateY(6px);
@@ -74,9 +74,23 @@ main { position: relative; overflow: hidden; }
 .curl { position: absolute; right: 0; top: 0; width: calc(105 * var(--u)); height: calc(105 * var(--u)); scale: 0; transform-origin: 100% 0; transition: scale .3s ease; background: linear-gradient(to bottom left, transparent 50%, #aaa69c 50%, #fffef9 64%, #dedacf 100%); border-bottom-left-radius: 26%; }
 @property --curl { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
-/* Camera flash and the photo it takes */
-.flash { position: absolute; left: 71%; top: 20%; width: calc(620 * var(--u)); height: calc(620 * var(--u)); translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, #fff 0 9%, rgb(255 255 255 / .75) 22%, rgb(232 235 255 / .25) 55%, transparent); }
-.snapshot { position: absolute; z-index: -1; left: 27%; top: 14%; width: 40%; height: 58%; padding: 3% 3% 9%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; }
+/* Camera flash and the photo it takes. The burst sits above everything in the pocket,
+   and .camera::after whites out the whole page for a moment. */
+.flash {
+  position: absolute; z-index: 9; left: calc(534 * var(--u)); top: calc(326 * var(--u));
+  width: calc(1500 * var(--u)); height: calc(1500 * var(--u)); translate: -50% -50%;
+  border-radius: 50%; opacity: 0; pointer-events: none;
+  background:
+    radial-gradient(50% 1.5% at center, #fff 20%, transparent),
+    radial-gradient(1.5% 50% at center, #fff 20%, transparent),
+    radial-gradient(closest-side, #fff 0 17%, rgb(255 255 255 / .88) 24%, rgb(226 233 255 / .5) 42%, rgb(214 224 255 / .16) 68%, transparent);
+}
+.flash::before {
+  content: ""; position: absolute; inset: 19%; rotate: 45deg;
+  background: radial-gradient(50% 1.8% at center, #fff 20%, transparent), radial-gradient(1.8% 50% at center, #fff 20%, transparent);
+}
+.camera::after { content: ""; position: fixed; inset: 0; z-index: 8; background: #f6f8ff; opacity: 0; pointer-events: none; }
+.snapshot { position: absolute; z-index: -1; left: 27%; top: 14%; width: 40%; height: 58%; padding: 3% 3% 9%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
 .snapshot::before { content: ""; display: block; height: 100%; background: radial-gradient(circle at 62% 30%, #fff6 0 9%, transparent 26%), linear-gradient(160deg, #8089D2, #C8D4E5 48%, #A5231C 130%); }
 
 @media (hover: hover) {
@@ -88,7 +102,9 @@ main { position: relative; overflow: hidden; }
   .receipt:focus-visible img { --curl: calc(105 * var(--u)); }
   .receipt:focus-visible .curl { scale: 1; }
   .strip:focus-visible .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
-  .camera:focus-visible .flash { animation: flash .5s ease-out; }
+  .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
+  .camera:focus-visible .flash { animation: flash .75s ease-out; }
+  .camera:focus-visible::after { animation: white-out .6s ease-out; }
   .camera:focus-visible .snapshot { translate: 0 -76%; }
   .patch:focus-visible .art { animation: patch-bounce .5s ease; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
@@ -98,17 +114,28 @@ main { position: relative; overflow: hidden; }
   .receipt:hover img { --curl: calc(105 * var(--u)); }
   .receipt:hover .curl { scale: 1; }
   .strip:hover .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
-  .camera:hover .flash { animation: flash .5s ease-out; }
+  .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
+  .camera:hover .flash { animation: flash .75s ease-out; }
+  .camera:hover::after { animation: white-out .6s ease-out; }
   .camera:hover .snapshot { translate: 0 -76%; }
   .patch:hover .art { animation: patch-bounce .5s ease; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
-@keyframes flash { 12% { opacity: 1; } 28% { opacity: .35; } 38% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes flash { 0% { opacity: 0; scale: .25; } 9% { opacity: 1; scale: 1; } 32% { opacity: 1; scale: 1.04; } 100% { opacity: 0; scale: .8; } }
+@keyframes white-out { 9% { opacity: .72; } 25% { opacity: .6; } 100% { opacity: 0; } }
 @keyframes patch-bounce { 35% { scale: 1.09; } 65% { scale: .985; } 100% { scale: 1; } }
 @keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
 
-/* A tight shadow, so the patch lies flat against the denim instead of floating. */
-.patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)); }
+/* Shadows. At rest the patch lies flat on the denim. On hover every object lifts,
+   so its shadow drops further away and spreads out. */
+.object .art, .camera img { transition: translate .3s ease, filter .3s ease; }
+.patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)) drop-shadow(0 0 0 rgb(12 18 45 / 0)); }
+/* The camera's shadow is on its image, so the flash and the photo behind it don't cast one. */
+.camera .art { filter: none; }
+.camera img { filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
+.object:focus-visible:not(.camera) .art, .camera:focus-visible img { filter: var(--lifted); }
+.stage { --lifted: drop-shadow(calc(4 * var(--u)) calc(7 * var(--u)) calc(5 * var(--u)) rgb(12 18 45 / .42)) drop-shadow(calc(14 * var(--u)) calc(26 * var(--u)) calc(22 * var(--u)) rgb(12 18 45 / .5)); }
+@media (hover: hover) { .object:hover:not(.camera) .art, .camera:hover img { filter: var(--lifted); } }
 
 /* Side seams on wide screens */
 @media (min-width: 1150px) {
