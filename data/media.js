@@ -7,6 +7,7 @@
      role         optional: what you did, such as "Filmmaker". Shows as a small tag beside the date.
      awards       optional: a list. The card shows the first one in place of
                   the short line, the pop-up shows them all.
+     photo        optional: one extra photo under the awards in the pop-up, { src, alt, width, height }.
      images       optional: several photos for the pop-up, each { src, alt }.
      placeholder  true hides the piece from the page. The examples below use it.
                   Fill one in, then delete this line and it appears.
@@ -103,7 +104,8 @@ window.COLLECTION = {
       tags: [],
       short: "Short film played entirely in reverse",
       more: ["I made this film with videos from different parts of my life. The music is a piano version of “Runaway” by Kanye West and Pusha T."],
-      awards: ["Displayed at the Winnetka Community House"],
+      awards: ["Film stills displayed at the Winnetka Community House"],
+      photo: { src: "images/media/growing-up-in-reverse-display.jpg", alt: "Five film stills of feet splashing through water, mounted on a gray board", width: 1400, height: 264 },
       tools: ["Adobe Premiere Pro"],
       image: "images/media/growing-up-in-reverse.jpg",
       imageAlt: "Mayumi as a kid, blowing out candles on birthday cupcakes",

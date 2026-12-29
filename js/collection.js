@@ -177,6 +177,7 @@
       ].concat(
         list(item.more).map(function (text) { return el("p", { text: text }); }),
         list(item.awards).length ? [awardList(item.awards)] : [],
+        item.photo && safeUrl(item.photo.src) ? [el("img", { "class": "cx-photo", src: safeUrl(item.photo.src), alt: item.photo.alt || "", width: item.photo.width, height: item.photo.height, decoding: "async" })] : [],
         tools.length ? [el("p", { "class": "cx-tools" }, [document.createTextNode("Made with "), el("strong", { text: tools.join(", ") })])] : [],
         links.length
           ? [el("ul", { "class": "cx-links" }, links.map(function (l) {
