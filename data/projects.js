@@ -11,6 +11,8 @@
      title    name on the card
      when     dates, any wording you like
      building true shows the "Still building" label, false hides it
+     draft    true shows a "Draft text" label. Delete the line once you
+              are happy with the wording
      tags     any names from the tag list just below
      short    one or two sentences on the card
      more     paragraphs in the pop-up, each in its own "quotes",
@@ -22,47 +24,33 @@
 
 window.COLLECTION = {
   /* Shown above the cards. Set to "" once everything is final. */
-  note: "Draft: this text comes from my CV. Pictures and links are on the way.",
+  note: "First draft: more pictures and links are on the way.",
 
-  /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, gray.
+  /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, plum, sky, gray.
      A tag gets a filter button once at least one project uses it. */
   tags: {
     "Front end": "red",
     "Back end": "blue",
     "Machine learning": "violet",
-    "UI/UX design": "pink",
-    "Data analysis": "green",
+    "Design": "pink",
+    "UI/UX": "plum",
+    "Analysis": "green",
+    "Research": "teal",
     "Hardware": "gold",
-    "Research": "teal"
+    "Education": "sky"
   },
 
   items: [
     {
-      id: "skating-choreography",
-      title: "Creativity support for figure skating choreography",
-      when: "Aug 2026 to present",
-      building: true,
-      tags: ["Research", "UI/UX design"],
-      short: "My senior thesis on how creativity support tools could help choreographers and skaters.",
-      more: [
-        "I reviewed literature on creativity support tools, figure skating and dance to find research gaps.",
-        "I then wrote the research questions and designed an exploratory study with choreographer interviews and observations of choreographer and skater pairs."
-      ],
-      tools: [],
-      image: "",
-      imageAlt: "",
-      links: []
-    },
-    {
       id: "study-skills",
-      title: "Study Skills website",
+      title: "Study Skills Website",
       when: "Aug 2025 to present",
       building: true,
-      tags: ["Front end", "Data analysis", "Research"],
-      short: "An instructor dashboard that shows how computer science students study for exams.",
+      tags: ["Front end", "Analysis", "Research"],
+      short: "A dashboard that shows instructors how computer science students study.",
       more: [
-        "I built the dashboard to visualize study behaviors, and wrote Python scripts to clean, merge and analyze student interaction data across exams in multiple computer science courses.",
-        "I also analyzed study strategies such as spacing and reflection to inform improvements to the study interface."
+        "I built the instructor dashboard with HTML, CSS, JavaScript and Python. I also wrote Python scripts to clean, merge and analyze student interaction data across exams in several courses.",
+        "The analysis of spacing and reflection informs improvements to the study interface."
       ],
       tools: ["HTML", "CSS", "JavaScript", "Python"],
       image: "",
@@ -70,15 +58,30 @@ window.COLLECTION = {
       links: []
     },
     {
-      id: "toolkit-study",
-      title: "Visualization toolkit complexity study",
+      id: "movie-dataset",
+      title: "Movie Dataset",
       when: "Jun 2026 to present",
       building: true,
-      tags: ["Research", "Data analysis"],
-      short: "A 39-person study comparing what it is like to code with different visualization toolkits.",
+      tags: ["Back end", "Analysis"],
+      short: "A validated dataset of more than 11,000 movies.",
       more: [
-        "As a DUB REU researcher at the University of Washington, I redesigned and piloted a comparative user study, then ran it with 39 participants across the pilot and main studies.",
-        "It looks at user experience, cognitive load and code complexity. I presented it at the DUB REU Research Symposium in August 2026."
+        "I built a Python pipeline that combines web scraping, APIs and datasets from TMDB, Rotten Tomatoes, Wikidata and IMDb. I matched records across sources, identified duplicates and used large language models to complete metadata."
+      ],
+      tools: ["Python"],
+      image: "images/projects/movie-dataset.jpg",
+      imageAlt: "Top of my infographic, Critics vs. Audiences: Agree to Disagree, with a scatter plot of critic and audience scores",
+      links: []
+    },
+    {
+      id: "toolkit-study",
+      title: "Visualization Toolkit Complexity Study",
+      when: "Jun 2026 to present",
+      building: true,
+      tags: ["Research", "Analysis"],
+      short: "A user study comparing how people experience data visualization toolkits.",
+      more: [
+        "I redesigned, piloted and ran a study with 39 participants across the pilot and main studies. It evaluates user experience, cognitive load and code complexity.",
+        "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
       ],
       tools: [],
       image: "",
@@ -86,63 +89,107 @@ window.COLLECTION = {
       links: []
     },
     {
-      id: "movie-dataset",
-      title: "Movie dataset",
-      when: "Jun 2026 to Aug 2026",
-      building: false,
-      tags: ["Back end", "Data analysis"],
-      short: "A validated dataset of over 11,000 movies, and the Python pipeline that collects it.",
+      id: "skating-choreography",
+      title: "Creativity Support Tools for Figure Skating Choreography",
+      when: "Aug 2026 to present",
+      building: true,
+      tags: ["Research", "UI/UX"],
+      short: "My senior thesis on creativity support tools for figure skating choreography.",
       more: [
-        "The pipeline combines web scraping, APIs and datasets from TMDB, Rotten Tomatoes, Wikidata and IMDb. I cleaned the data, matched records across sources, identified duplicates and used LLMs to complete metadata.",
-        "The dataset supported a research presentation at Google. There are plans to expand it to over one million movies for public release."
+        "I reviewed research on creativity support tools, figure skating and dance to find gaps. From that I designed an exploratory study that involves interviewing choreographers and observing them work with skaters."
       ],
-      tools: ["Python"],
-      image: "",
-      imageAlt: "",
-      links: []
-    },
-    {
-      id: "media-mix-app",
-      title: "Media mix simulator",
-      when: "May 2025 to Aug 2025",
-      building: false,
-      tags: ["Data analysis"],
-      short: "An open-source Python app that lets marketers try out spending scenarios.",
-      more: [
-        "I built this during my marketing analytics internship at ResMed. It simulates spend scenarios and visualizes the coefficients of a media mix model.",
-        "It improved return on ad spend by 4% and reduced cost per lead by 6%."
-      ],
-      tools: ["Python"],
+      tools: [],
       image: "",
       imageAlt: "",
       links: []
     },
     {
       id: "wall-displays",
-      title: "Interactive wall displays for makerspaces",
+      title: "Interactive Wall Displays for Makerspaces",
       when: "Aug 2024 to May 2025",
       building: false,
-      tags: ["Hardware", "UI/UX design", "Research"],
-      short: "Modular light-up wall tiles that help build community in makerspaces.",
+      tags: ["Hardware", "Design", "Research"],
+      short: "Interactive wall tiles designed to foster community in makerspaces.",
       more: [
-        "I created and refined interactive prototypes, and made the tiles with laser cutting, 3D printing, CAD modeling and soldering.",
-        "I programmed Arduino microcontrollers to control the LEDs, the text displays and the communication between tiles."
+        "I prototyped modular tiles using laser cutting, 3D printing, CAD and soldering. I programmed Arduino microcontrollers to control the LEDs and text displays, and to let tiles communicate with each other."
       ],
-      tools: ["Arduino", "CAD", "Laser cutting", "3D printing"],
+      tools: ["Arduino", "CAD", "laser cutting", "3D printing"],
+      image: "",
+      imageAlt: "",
+      links: []
+    },
+    {
+      id: "skate-for-girls",
+      title: "SKATE for Girls",
+      when: "Aug 2022 to present",
+      building: true,
+      tags: ["Education"],
+      short: "A nonprofit I founded that combines figure skating with STEM education.",
+      more: [
+        "SKATE stands for Solving Kinesthetically and Transforming Education. Our Wilmette programs have served 43 students, with a 58% average improvement in math scores.",
+        "A chapter at the University of Illinois has reached more than 100 girls in Urbana-Champaign."
+      ],
+      tools: [],
+      image: "",
+      imageAlt: "",
+      links: []
+    },
+    {
+      id: "spend-simulator",
+      title: "Marketing Spend Simulator",
+      when: "May to Aug 2025",
+      building: false,
+      tags: ["Analysis"],
+      short: "An open-source Python app for testing marketing spend scenarios.",
+      more: [
+        "I built this during my internship at ResMed. Marketers can use it to simulate spending and see the coefficients behind a media mix model, which estimates how each channel contributes to results."
+      ],
+      tools: ["Python"],
+      image: "",
+      imageAlt: "",
+      links: []
+    },
+    {
+      id: "count-me-in",
+      draft: true,
+      title: "Count Me In",
+      when: "",
+      building: true,
+      tags: ["Education"],
+      short: "A math game you play over text.",
+      more: [
+        "I’m building Count Me In with a collaborator. It is a math game for text messaging, in the spirit of GamePigeon."
+      ],
+      tools: [],
+      image: "",
+      imageAlt: "",
+      links: []
+    },
+    {
+      id: "judge-website",
+      draft: true,
+      title: "Skating Judge Website",
+      when: "",
+      building: true,
+      tags: ["Front end"],
+      short: "A website for figure skating judges.",
+      more: [
+        "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
+      ],
+      tools: [],
       image: "",
       imageAlt: "",
       links: []
     },
     {
       id: "solar-graphs",
-      title: "Solar cell data graphs",
-      when: "Jun 2024 to Aug 2024",
+      title: "Solar Cell Data Graphs",
+      when: "Jun to Aug 2024",
       building: false,
       tags: ["Front end", "Back end"],
-      short: "Graphing features for 9 data analysis pages, plus faster database queries.",
+      short: "Graphing features for solar cell data at MicroLink Devices.",
       more: [
-        "During my software development internship at MicroLink Devices, I added PHP and JavaScript graphs across 9 data analysis pages, using D3 for customizable colors.",
-        "I also optimized SQL queries, which cut load times by about 30% and improved access to solar cell performance data."
+        "During my software development internship, I added PHP and JavaScript graphs across 9 data analysis pages, using D3 for customizable colors. I also optimized SQL queries, which cut load times by about 30%."
       ],
       tools: ["PHP", "JavaScript", "D3", "SQL"],
       image: "",
