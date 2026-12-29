@@ -10,7 +10,7 @@
      id       short name for the link, no spaces (projects.html#study-skills)
      title    name on the card
      when     dates, any wording you like
-     building true shows the "Still building" label, false hides it
+     building true shows the "Building" label, false hides it
      draft    true shows a "Draft text" label. Delete the line once you
               are happy with the wording
      tags     any names from the tag list just below
@@ -80,7 +80,7 @@ window.COLLECTION = {
       tags: ["Research", "Analysis"],
       short: "A user study comparing how people experience data visualization toolkits.",
       more: [
-        "I redesigned, piloted and ran a study with 39 participants across the pilot and main studies. It evaluates user experience, cognitive load and code complexity.",
+        "This study is still in progress, so this is preliminary information only. It looks at user experience, cognitive load and code complexity.",
         "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
       ],
       tools: [],
@@ -135,12 +135,11 @@ window.COLLECTION = {
     },
     {
       id: "count-me-in",
-      draft: true,
       title: "Count Me In",
       when: "",
       building: true,
       tags: ["Education"],
-      short: "A math game you play over text.",
+      short: "A math text game.",
       more: [
         "I’m building Count Me In with a collaborator. It is a math game for text messaging, in the spirit of GamePigeon."
       ],
@@ -151,12 +150,11 @@ window.COLLECTION = {
     },
     {
       id: "judge-website",
-      draft: true,
       title: "Skating Judge Website",
       when: "",
       building: true,
       tags: ["Front end"],
-      short: "A website for figure skating judges.",
+      short: "A website for judging figure skating tests.",
       more: [
         "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
       ],

@@ -12,7 +12,7 @@
   }
 
   var noun = root.getAttribute("data-collection"); // "project" or "piece"
-  var BUILDING = "Still building";
+  var BUILDING = "Building";
   var tagColors = data.tags || {};
   var items = data.items;
 
