@@ -7,6 +7,7 @@
      role         optional: what you did, such as "Filmmaker". Shows as a small tag beside the date.
      awards       optional: a list. The card shows the first one in place of
                   the short line, the pop-up shows them all.
+     tall         optional: true for a long picture. The pop-up shows it full width under the text.
      photo        optional: one extra photo under the awards in the pop-up, { src, alt, width, height }.
      images       optional: several photos for the pop-up, each { src, alt }.
      placeholder  true hides the piece from the page. The examples below use it.
@@ -157,9 +158,10 @@ window.COLLECTION = {
       tools: ["Canva"],
       cover: "images/media/critics-audiences-cover.jpg",
       image: "images/media/critics-audiences.jpg",
-      imageAlt: "Top of the infographic Critics vs. Audiences: Agree to Disagree, with red film reels, the average critic score of 61.35%, the average audience score of 65.18% and a scatter plot of the two",
+      imageAlt: "The full infographic. Average critic score 61.35%, average audience score 65.18%. Audiences rate nearly every genre higher than critics. Neither score strongly correlates with box office revenue. Step Up and Spy Kids are the exceptions, where critics and audiences disagree most. Takeaway: critics and audiences often agree, but ratings by themselves cannot predict a film’s commercial success.",
+      tall: true,
       video: "",
-      links: "none"
+      links: [{ label: "Full size", url: "images/media/critics-audiences.jpg" }]
     },
     {
       id: "film-festival-archive",

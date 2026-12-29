@@ -167,7 +167,7 @@
     var tools = list(item.tools);
     content.textContent = "";
     [
-      player(item.video) || pictures(item, index),
+      player(item.video) || (item.tall ? null : pictures(item, index)),
       el("div", { "class": "cx-pop-text" }, [
         el("div", { "class": "cx-pop-head" }, [
           el("h2", { id: "cx-pop-title", text: item.title }),
@@ -183,9 +183,11 @@
           ? [el("ul", { "class": "cx-links" }, links.map(function (l) {
               return el("li", {}, [el("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener", text: l.label || "Open link" })]);
             }))]
-          : item.links === "none" ? [] : [el("p", { "class": "cx-nolinks", text: "Links coming soon" })]
+          : item.links === "none" ? [] : [el("p", { "class": "cx-nolinks", text: "Links coming soon" })],
+        // A long picture, such as an infographic, goes last at full width.
+        item.tall && item.image && safeUrl(item.image) ? [el("img", { "class": "cx-photo", src: safeUrl(item.image), alt: item.imageAlt || "", decoding: "async" })] : []
       ))
-    ].forEach(function (node) { content.appendChild(node); });
+    ].forEach(function (node) { if (node) content.appendChild(node); });
     opener = cards[index].button;
     document.documentElement.classList.add("cx-locked");
     pop.showModal();
