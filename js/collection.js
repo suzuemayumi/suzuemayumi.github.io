@@ -44,10 +44,12 @@
     return el("ul", { "class": "cx-tags", "aria-label": "Tags" }, list(item.tags).map(tag));
   }
 
-  function picture(item, index) {
-    var src = item.image && safeUrl(item.image);
+  function picture(item, index, onCard) {
+    var cover = onCard && item.cover;
+    var file = cover || item.image;
+    var src = file && safeUrl(file);
     var box = el("div", { "class": "cx-pic", "data-fabric": String(index % 4) });
-    if (src) box.appendChild(el("img", { src: src, alt: item.imageAlt || "", loading: "lazy", decoding: "async" }));
+    if (src) box.appendChild(el("img", { src: src, alt: cover ? "" : item.imageAlt || "", loading: "lazy", decoding: "async" }));
     else box.appendChild(el("span", { "class": "cx-pic-label", text: item.placeholder ? "Placeholder" : "Picture to come" }));
     return box;
   }
@@ -64,7 +66,7 @@
   var cards = items.map(function (item, index) {
     var open = el("button", { type: "button", "class": "cx-open", "aria-haspopup": "dialog", text: item.title });
     var card = el("li", { "class": "cx-card" }, [
-      picture(item, index),
+      picture(item, index, true),
       el("div", { "class": "cx-body" }, [
         el("h2", { "class": "cx-title" }, [open]),
         when(item),
