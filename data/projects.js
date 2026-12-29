@@ -103,8 +103,8 @@ window.COLLECTION = {
         "I reviewed research on creativity support tools, figure skating and dance to find gaps. From that I designed an exploratory study that involves interviewing choreographers and observing them work with skaters."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
+      image: "images/projects/skating-choreography.jpg",
+      imageAlt: "Legs and ice skates of a group of skaters lined up on the ice",
       links: []
     },
     {
