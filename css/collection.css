@@ -26,23 +26,26 @@
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22);
 }
 
-/* ---- Filters ---- */
-.cx-filters { display: flex; flex-wrap: wrap; gap: .6rem; }
-.cx-filter {
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .4rem .9rem;
-  border: 0; border-radius: 6px; background: var(--paper); color: var(--ink);
-  outline: 2px dashed var(--tag); outline-offset: -5px;
-  font: 700 .9375rem/1.2 var(--font-type); cursor: pointer;
-  box-shadow: 0 1px 3px rgb(20 29 56 / .28);
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+/* ---- Filter ---- */
+.cx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1.5rem; }
+.cx-filter { display: flex; align-items: center; gap: .75rem; font: 700 1rem/1.2 var(--font-type); }
+.cx-filter[data-color="all"] { --tag: var(--stitch); }
+.cx-select-wrap { position: relative; display: inline-flex; }
+.cx-select-wrap::before { /* stitching */
+  content: ""; position: absolute; inset: 4px; z-index: 1; border: 2px dashed var(--tag); border-radius: 3px; pointer-events: none;
 }
-.cx-filter[data-color="all"], .cx-filter[data-color="stitch"] { --tag: var(--ink); --on-tag: var(--paper); }
-.cx-filter-n { font-weight: 400; opacity: .85; }
-.cx-filter[aria-pressed="true"] { background: var(--tag); color: var(--on-tag); outline-color: var(--on-tag); }
-.cx-count { margin: 1rem 0 1.25rem !important; color: var(--ink-soft); font-size: .9375rem; }
-
+.cx-select-wrap::after { /* arrow */
+  content: ""; position: absolute; right: 1.15rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.4rem;
+  border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); pointer-events: none;
+}
+.cx-select {
+  -webkit-appearance: none; appearance: none; min-height: 48px; max-width: 100%; padding: .4rem 2.75rem .4rem 1.1rem;
+  border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer;
+  box-shadow: 0 1px 3px rgb(20 29 56 / .28);
+}
+.cx-select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 /* Dark tag colors need lighter stitches to show up on dark cloth. */
-[data-wash="dark"] .cx-filter[aria-pressed="false"] { outline-color: color-mix(in srgb, var(--tag) 50%, white); }
+[data-wash="dark"] .cx-filter:not([data-color="all"]) .cx-select-wrap::before { border-color: color-mix(in srgb, var(--tag) 50%, white); }
 
 /* ---- Cards ---- */
 .cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); gap: 1.75rem; }
@@ -70,7 +73,6 @@
 @media (hover: hover) {
   .cx-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 6px 8px 0 var(--shadow); }
   .cx-card:hover .cx-open { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  .cx-filter:hover { box-shadow: 0 3px 7px rgb(20 29 56 / .38); }
 }
 
 /* ---- Picture, or a sewn fabric swatch until there is one ---- */
@@ -119,7 +121,6 @@
   background: var(--accent); color: var(--on-accent); cursor: pointer; box-shadow: 0 2px 6px rgb(0 0 0 / .4);
 }
 .cx-close:focus-visible, .cx-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.cx-filter:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .cx-pop .cx-pic { aspect-ratio: 16 / 7; }
 .cx-pop .cx-pic:has(img) { aspect-ratio: auto; background: none; }
 .cx-pop .cx-pic img { position: static; height: auto; max-height: 60vh; object-fit: contain; }
@@ -137,8 +138,6 @@
 .cx-nolinks { color: var(--ink-soft); font-size: .9375rem; }
 
 @media (max-width: 40rem) {
-  .cx-filters { gap: .5rem; }
-  .cx-filter { padding: .4rem .75rem; font-size: .875rem; }
   .cx-pop { padding: .7rem; }
   .cx-pop-text { padding: 1.1rem .4rem .6rem; }
 }

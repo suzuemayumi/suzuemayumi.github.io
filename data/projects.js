@@ -24,7 +24,7 @@
 
 window.COLLECTION = {
   /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, plum, sky, gray.
-     A tag gets a filter button once at least one project uses it. */
+     A tag joins the dropdown once at least one project uses it. */
   tags: {
     "Front end": "red",
     "Back end": "blue",
