@@ -106,18 +106,20 @@
 .cx-locked { overflow: hidden; }
 .cx-pop {
   width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
-  margin: auto; padding: 1rem; overflow-y: auto; overscroll-behavior: contain;
+  margin: auto; padding: 0 1rem 1rem; overflow-y: auto; overscroll-behavior: contain;
   border: 0; border-radius: 6px; background: var(--paper); box-shadow: 0 18px 50px rgb(10 15 35 / .5);
 }
 .cx-pop::backdrop { background: rgb(18 26 52 / .68); }
 .cx-pop[open] { animation: cx-in .2s ease-out; }
 @keyframes cx-in { from { opacity: 0; transform: translateY(12px); } }
+/* A plain X in its own strip above the picture. The strip stays put while the pop-up scrolls. */
+.cx-pop-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; margin: 0 -.65rem; background: var(--paper); }
 .cx-close {
-  position: sticky; top: 0; z-index: 2; float: right; display: grid; place-items: center;
-  width: 44px; height: 44px; margin: 0 0 -44px; padding: 0; border: 0; border-radius: 50%;
-  background: var(--accent); color: var(--on-accent); cursor: pointer; box-shadow: 0 2px 6px rgb(0 0 0 / .4);
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 4px; background: none; color: var(--accent); cursor: pointer;
 }
 .cx-close:focus-visible, .cx-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cx-close:focus-visible { outline-offset: -4px; }
 .cx-pop .cx-pic { aspect-ratio: 16 / 7; }
 .cx-pop .cx-pic:has(img) { aspect-ratio: auto; background: none; }
 .cx-pop .cx-pic img { position: static; height: auto; max-height: 60vh; object-fit: contain; }
@@ -125,7 +127,7 @@
 .cx-pop .cx-pair { display: grid; grid-template-columns: 3fr 2fr; gap: .6rem; }
 .cx-pop .cx-pair img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center; border-radius: 2px; }
 .cx-pop .cx-pair img + img { aspect-ratio: 1; }
-.cx-video { aspect-ratio: 16 / 9; margin-top: 54px; background: #000; }
+.cx-video { aspect-ratio: 16 / 9; background: #000; }
 .cx-video > * { display: block; width: 100%; height: 100%; border: 0; }
 .cx-pop-text { display: grid; gap: .9rem; padding: 1.35rem .75rem .75rem; }
 .cx-pop-text h2 { margin: 0; font: 700 1.6rem/1.2 var(--font-type); color: var(--ink); text-wrap: balance; }
@@ -144,7 +146,8 @@
 .cx-nolinks { color: var(--ink-soft); font-size: .9375rem; }
 
 @media (max-width: 40rem) {
-  .cx-pop { padding: .7rem; }
+  .cx-pop { padding: 0 .7rem .7rem; }
+  .cx-pop-top { margin: 0 -.5rem; }
   .cx-pop .cx-pair { grid-template-columns: 1fr; }
   .cx-pop-text { padding: 1.1rem .4rem .6rem; }
   .cx-pop-head { grid-template-columns: 1fr; grid-template-areas: "title" "when" "tags"; gap: .5rem; }

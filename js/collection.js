@@ -132,7 +132,7 @@
   var close = el("button", { type: "button", "class": "cx-close", "aria-label": "Close" });
   close.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
   var content = el("div", { "class": "cx-pop-content" });
-  var pop = el("dialog", { "class": "cx-pop", "aria-labelledby": "cx-pop-title" }, [close, content]);
+  var pop = el("dialog", { "class": "cx-pop", "aria-labelledby": "cx-pop-title" }, [el("div", { "class": "cx-pop-top" }, [close]), content]);
   var opener = null;
 
   function player(value) {
