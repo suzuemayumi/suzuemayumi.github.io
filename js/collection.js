@@ -51,6 +51,7 @@
     var box = el("div", { "class": "cx-pic", "data-fabric": String(index % 4) });
     if (src) box.appendChild(el("img", { src: src, alt: cover ? "" : item.imageAlt || "", loading: "lazy", decoding: "async" }));
     else box.appendChild(el("span", { "class": "cx-pic-label", text: "Picture coming soon" }));
+    if (onCard && item.badge) box.appendChild(el("span", { "class": "cx-badge", text: item.badge }));
     return box;
   }
 
@@ -88,8 +89,7 @@
       el("div", { "class": "cx-body" }, [
         el("h2", { "class": "cx-title" }, [open]),
         when(item),
-        // One line per card: the top award if there is one, else the short description.
-        list(item.awards).length ? awardList(item.awards.slice(0, 1)) : el("p", { "class": "cx-short", text: item.short || "" }),
+        el("p", { "class": "cx-short", text: item.short || "" }),
         tagList(item)
       ])
     ]);
