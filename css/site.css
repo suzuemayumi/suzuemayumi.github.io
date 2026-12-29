@@ -288,6 +288,9 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 }
 
 /* Contact */
+/* The page is short, so the footer sits right under it and denim fills the rest of the window. */
+body:has(.contact) .site-footer { margin-top: 0; }
+body:has(.contact)::after { content: ""; flex: 1; background: var(--denim-flat) center top / 480px var(--denim); }
 .contact .intro { max-width: 42ch; margin: 0 0 1.75rem; font-size: 1.3rem; line-height: 1.5; }
 .contact .button-row { margin: 0; }
 .contact .email { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin: 0 0 1.25rem; }
