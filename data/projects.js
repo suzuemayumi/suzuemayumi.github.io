@@ -134,7 +134,7 @@ window.COLLECTION = {
       tags: ["Education"],
       short: "Math text game",
       more: [
-        "I’m building Count Me In with a collaborator. It’s a multiplayer math game played over text."
+        "I’m building Count Me In, a multiplayer math game played over text."
       ],
       tools: [],
       image: "images/projects/count-me-in.jpg",
