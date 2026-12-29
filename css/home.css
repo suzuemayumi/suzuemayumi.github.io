@@ -27,20 +27,20 @@ main { position: relative; overflow: hidden; }
   --x: 100; --y: 520; --w: 1000; --h: 860;
   z-index: 3;
   background: center / 100% 100% no-repeat url(../assets/pocket/pocket-light.webp);
-  filter: drop-shadow(0 calc(5 * var(--u)) calc(6 * var(--u)) rgb(12 18 45 / .5));
+  filter: drop-shadow(0 0 calc(5 * var(--u)) rgb(12 18 45 / .42)) drop-shadow(0 calc(4 * var(--u)) calc(6 * var(--u)) rgb(12 18 45 / .36));
 }
 [data-wash="dark"] .pocket { background-image: url(../assets/pocket/pocket-dark.webp); }
 
 .object { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .object:focus-visible { outline: none; }
-.art { rotate: var(--tilt); transition: translate .3s ease; filter: drop-shadow(calc(4 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .5)); }
+.art { rotate: var(--tilt); transition: translate .3s ease; filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
 .art > img { display: block; width: 100%; height: 100%; }
 
 .receipt .art { --x: 150; --y: 70; --w: 340; --h: 720; --tilt: -6deg; z-index: 1; }
 .strip .art { --x: 800; --y: 30; --w: 230; --h: 780; --tilt: 6deg; z-index: 1; }
 .camera .art { --x: 402; --y: 282; --w: 475; --h: 304; --tilt: -3deg; z-index: 2; }
 .earphones .art { --x: 152; --y: 510; --w: 400; --h: 640; --tilt: 0deg; z-index: 4; transform-origin: 48% 9%; pointer-events: none; }
-.patch .art { --x: 440; --y: 745; --w: 600; --h: 312; --tilt: -4deg; z-index: 4; }
+.patch .art { --x: 440; --y: 745; --w: 600; --h: 400; --tilt: -4deg; z-index: 4; }
 /* The clickable part of the earphones starts below the pocket's edge, so it doesn't cover the receipt or camera. */
 .earphones .hit { position: absolute; inset: 11% 0 0; pointer-events: auto; }
 
@@ -62,7 +62,7 @@ main { position: relative; overflow: hidden; }
 .strip .tag { --tx: 950; --ty: 330; --tag-shadow: var(--violet); }
 .camera .tag { --tx: 630; --ty: 555; }
 .earphones .tag { --tx: 340; --ty: 1105; --tag-shadow: var(--violet); }
-.patch .tag { --tx: 745; --ty: 1055; }
+.patch .tag { --tx: 690; --ty: 1060; }
 .object:focus-visible .tag, .object:active .tag { opacity: 1; transform: none; }
 .object:focus-visible .tag { outline: 3px solid var(--blueberry); outline-offset: 3px; background: #fff; }
 
