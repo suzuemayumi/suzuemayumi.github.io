@@ -5,8 +5,8 @@
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
      role         optional: what you did, such as "Filmmaker". Shows as a small tag beside the date.
-     awards       optional: a list. The card shows the first one in place of
-                  the short line, the pop-up shows them all.
+     awards       optional: a list, shown in the pop-up.
+     badge        optional: a small starred label on the card's picture, such as "Award winner".
      tall         optional: true for a long picture. The pop-up shows it full width under the text.
      photo        optional: one extra photo under the awards in the pop-up, { src, alt, width, height }.
      images       optional: several photos for the pop-up, each { src, alt }.
@@ -46,6 +46,7 @@ window.COLLECTION = {
       tags: [],
       short: "Comedy inspired by game shows",
       more: ["A fun comedy take on game shows. I was one of two editors."],
+      badge: "Award winner",
       awards: ["Best Editing Award in my Film Production class (2025)"],
       tools: [],
       image: "images/media/spill-your-secrets.jpg",
@@ -61,6 +62,7 @@ window.COLLECTION = {
       tags: [],
       short: "Short film with 16 high schoolers for AAPI Month",
       more: ["I filmed and edited this short film, inspired by Asian American Pacific Islander (AAPI) Month. In it, 16 high schoolers share their experiences."],
+      badge: "Award winner",
       awards: [
         "Greg Harris Film Festival Audience Choice Award (2023)",
         "All American High School Film Festival Official Selection (2022)",
@@ -111,6 +113,7 @@ window.COLLECTION = {
       tags: [],
       short: "My own interpretation of the prompt “The Meal”",
       more: ["My interpretation of the prompt “The Meal.” I filmed and edited it, using unique editing techniques to tell a story about eating disorders."],
+      badge: "Award winner",
       awards: ["Greg Harris Film Festival Best Editing (2023)"],
       tools: ["Adobe Premiere Pro"],
       image: "images/media/the-meal.jpg",
