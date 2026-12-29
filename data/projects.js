@@ -23,7 +23,7 @@
      image2   optional: a second picture beside the first in the pop-up.
               A square one fits best. Describe it in image2Alt
      links    { label: "See the code", url: "https://..." }, as many as you like
-              [] shows "Links to come." and "none" shows nothing
+              [] shows "Links coming soon" and "none" shows nothing
    ===================================================================== */
 
 window.COLLECTION = {
