@@ -29,6 +29,7 @@ window.COLLECTION = {
       tags: [],
       short: "Selected for screening at Ebertfest",
       more: ["A trailer from MACS 260 at the University of Illinois."],
+      awards: ["Selected for screening at Ebertfest (2025)"],
       tools: [],
       image: "images/media/ebertfest-trailer.jpg",
       imageAlt: "Two people looking at each other in a dim workshop",
@@ -36,17 +37,18 @@ window.COLLECTION = {
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=Eoz0IDVZP_I" }]
     },
     {
-      id: "film-project",
-      title: "Film project",
+      id: "spill-your-secrets",
+      title: "Spill Your Secrets!",
       when: "May 2025",
       tags: [],
       short: "Winner of the Best Editing Award in MACS 260",
-      more: ["A film project from MACS 260 at the University of Illinois."],
+      more: ["A film from MACS 260 at the University of Illinois."],
+      awards: ["Best Editing Award in MACS 260 (2025)"],
       tools: [],
-      image: "",
-      imageAlt: "",
-      video: "",
-      links: []
+      image: "images/media/spill-your-secrets.jpg",
+      imageAlt: "A person in a black blazer smiling with both arms raised",
+      video: "https://www.youtube.com/watch?v=wwX86pqVuxY",
+      links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=wwX86pqVuxY" }]
     },
     {
       id: "being-asian-is-fun",
