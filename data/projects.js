@@ -141,7 +141,7 @@ window.COLLECTION = {
       tags: ["Front end"],
       short: "Website for judging figure skating tests",
       more: [
-        "I’m building this site to help run virtual skating tests. I’m also a judge!"
+        "I’m building this site to help run virtual skating tests. So far, I’ve interviewed seven test chairs and two judges. I’m also a judge!"
       ],
       tools: [],
       image: "images/projects/judge-website.jpg",
