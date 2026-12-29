@@ -95,7 +95,7 @@
     return name === BUILDING ? !!item.building : list(item.tags).indexOf(name) !== -1;
   }
 
-  // Tags in the order of the tag list, then any tag that is missing from it.
+  // Every tag, plus Building, in alphabetical order.
   var names = Object.keys(tagColors);
   items.forEach(function (item) {
     list(item.tags).forEach(function (name) { if (names.indexOf(name) === -1) names.push(name); });
@@ -104,7 +104,7 @@
     // Skip anything that would show no cards, or all of them.
     var count = items.filter(function (item) { return matches(item, name); }).length;
     return count > 0 && count < items.length;
-  });
+  }).sort(function (a, b) { return a.localeCompare(b, "en"); });
 
   var status = el("p", { "class": "cx-count visually-hidden", role: "status" });
   var select = el("select", { id: "cx-filter", "class": "cx-select" }, [""].concat(names).map(function (name) {
