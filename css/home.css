@@ -84,13 +84,17 @@ main { position: relative; overflow: hidden; }
 .peel i:nth-child(6) { background-position: 0 calc(100% * 5 / 6); }
 .peel i:nth-child(7) { background-position: 0 calc(100% * 6 / 6); }
 
-/* Camera flash and the photo it takes, like an old film clip: a soft white bloom that pops
-   twice and fades in uneven steps, with film grain over the page (.camera::after). */
+/* Camera flash and the photo it takes, like an old film clip: a bright white burst with
+   blurred streaks that pops twice and fades in uneven steps, with film grain over the page (.camera::after). */
 .flash {
   position: absolute; z-index: 9; left: calc(558 * var(--u)); top: calc(380 * var(--u));
   width: calc(1000 * var(--u)); height: calc(1000 * var(--u)); translate: -50% -50%;
   border-radius: 50%; opacity: 0; pointer-events: none;
-  background: radial-gradient(closest-side, #fff 0 7%, rgb(255 255 255 / .88) 15%, rgb(248 249 252 / .52) 30%, rgb(238 240 246 / .22) 52%, rgb(232 235 243 / .07) 75%, transparent);
+  background: radial-gradient(closest-side, #fff 0 13%, rgb(255 255 255 / .94) 20%, rgb(250 251 254 / .62) 34%, rgb(242 244 250 / .28) 54%, rgb(236 239 246 / .09) 76%, transparent);
+}
+.flash::before {
+  content: ""; position: absolute; inset: -8%; rotate: -12deg; opacity: .8; filter: blur(calc(3 * var(--u)));
+  background: radial-gradient(50% 1.9% at center, #fff 25%, transparent), radial-gradient(1.7% 40% at center, #fff 25%, transparent);
 }
 .camera::after {
   content: ""; position: fixed; inset: 0; z-index: 8; opacity: 0; pointer-events: none;
@@ -123,7 +127,7 @@ main { position: relative; overflow: hidden; }
   .patch:hover .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
-@keyframes flash { 0% { opacity: .5; scale: .7; } 8% { opacity: .95; scale: 1; } 20% { opacity: .45; scale: .94; } 30% { opacity: .7; scale: 1.02; } 42% { opacity: .5; } 54% { opacity: .34; } 66% { opacity: .2; } 80% { opacity: .1; } 100% { opacity: 0; scale: 1; } }
+@keyframes flash { 0% { opacity: .7; scale: .6; } 7% { opacity: 1; scale: 1.04; } 20% { opacity: .55; scale: .94; } 28% { opacity: .9; scale: 1.02; } 42% { opacity: .6; } 54% { opacity: .4; } 66% { opacity: .22; } 80% { opacity: .1; } 100% { opacity: 0; scale: 1; } }
 @keyframes film { 0% { opacity: .3; background-position: 0 0; } 8% { opacity: .62; background-position: 70px 40px, 0 0; } 20% { opacity: .38; background-position: -40px 90px, 0 0; } 30% { opacity: .5; background-position: 110px -60px, 0 0; } 42% { opacity: .38; background-position: 20px 130px, 0 0; } 54% { opacity: .28; background-position: -90px 10px, 0 0; } 66% { opacity: .18; background-position: 50px 70px, 0 0; } 80% { opacity: .09; background-position: 0 -40px, 0 0; } 100% { opacity: 0; } }
 @keyframes patch-bounce { 45% { scale: 1.03; } 100% { scale: 1; } }
 @keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
