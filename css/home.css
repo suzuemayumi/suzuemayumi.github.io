@@ -90,8 +90,8 @@ main { position: relative; overflow: hidden; }
   background: radial-gradient(50% 1.8% at center, #fff 20%, transparent), radial-gradient(1.8% 50% at center, #fff 20%, transparent);
 }
 .camera::after { content: ""; position: fixed; inset: 0; z-index: 8; background: #f6f8ff; opacity: 0; pointer-events: none; }
-.snapshot { position: absolute; z-index: -1; left: 27%; top: 14%; width: 40%; height: 58%; padding: 3% 3% 9%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
-.snapshot::before { content: ""; display: block; height: 100%; background: radial-gradient(circle at 62% 30%, #fff6 0 9%, transparent 26%), linear-gradient(160deg, #8089D2, #C8D4E5 48%, #A5231C 130%); }
+.snapshot { position: absolute; z-index: -1; left: 19%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
+.snapshot::before { content: ""; display: block; height: 100%; background: url(../assets/pocket/snapshot.webp) center / cover; }
 
 @media (hover: hover) {
   .object:hover .tag { opacity: 1; transform: none; }
@@ -105,7 +105,7 @@ main { position: relative; overflow: hidden; }
   .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
   .camera:focus-visible .flash { animation: flash .75s ease-out; }
   .camera:focus-visible::after { animation: white-out .6s ease-out; }
-  .camera:focus-visible .snapshot { translate: 0 -76%; }
+  .camera:focus-visible .snapshot { translate: 0 -92%; }
   .patch:focus-visible .art { translate: calc(-4 * var(--u)) calc(-10 * var(--u)); animation: patch-bounce .5s ease; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
 }
@@ -117,7 +117,7 @@ main { position: relative; overflow: hidden; }
   .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
   .camera:hover .flash { animation: flash .75s ease-out; }
   .camera:hover::after { animation: white-out .6s ease-out; }
-  .camera:hover .snapshot { translate: 0 -76%; }
+  .camera:hover .snapshot { translate: 0 -92%; }
   .patch:hover .art { translate: calc(-4 * var(--u)) calc(-10 * var(--u)); animation: patch-bounce .5s ease; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
