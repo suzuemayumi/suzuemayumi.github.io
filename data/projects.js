@@ -22,6 +22,7 @@
               keeps the one in "image"
      imageAlt a few words describing the picture, for screen readers
      links    { label: "See the code", url: "https://..." }, as many as you like
+              [] shows "Links to come." and "none" shows nothing
    ===================================================================== */
 
 window.COLLECTION = {
@@ -54,7 +55,7 @@ window.COLLECTION = {
       tools: ["HTML", "CSS", "JavaScript", "Python"],
       image: "",
       imageAlt: "",
-      links: []
+      links: "none"   // the study's data is not public yet, so no link or screenshot here
     },
     {
       id: "movie-dataset",
@@ -68,9 +69,9 @@ window.COLLECTION = {
       ],
       tools: ["Python"],
       cover: "images/projects/movie-dataset-cover.jpg",
-      image: "images/projects/movie-dataset.jpg",
-      imageAlt: "Top of my infographic, Critics vs. Audiences: Agree to Disagree, with a scatter plot of critic and audience scores",
-      links: []
+      image: "images/projects/movie-dataset-analysis.jpg",
+      imageAlt: "The Big Picture, from my infographic: the average critic score is 61.35% and the average audience score is 65.18%, beside a scatter plot of the two scores. Critics and audiences generally agree, but audiences are more divided on films that receive lower critic scores.",
+      links: [{ label: "See it on GitHub", url: "https://github.com/janemcarney/Movie-Dataset" }]
     },
     {
       id: "toolkit-study",
@@ -84,9 +85,9 @@ window.COLLECTION = {
         "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
-      links: []
+      image: "images/projects/toolkit-study.jpg",
+      imageAlt: "A bar chart of counts for the letters A to I, beside the D3 code that draws it",
+      links: "none"
     },
     {
       id: "skating-choreography",
