@@ -112,7 +112,7 @@
     return el("option", { value: name, text: (name || "All " + noun + "s") + " (" + count + ")" });
   }));
   var filterBox = el("div", { "class": "cx-filter" }, [
-    el("label", { "for": "cx-filter", text: "Show" }),
+    el("label", { "for": "cx-filter", "class": "visually-hidden", text: "Filter by tag" }),
     el("span", { "class": "cx-select-wrap" }, [select])
   ]);
   select.addEventListener("change", function () { filter(select.value); });
