@@ -196,6 +196,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   -webkit-mask: url(../assets/stitch-line.webp) 0 0 / 1094px 12px repeat-x, url(../assets/stitch-line.webp) -500px 100% / 1094px 12px repeat-x, url(../assets/stitch-line-down.webp) 0 0 / 12px 1094px repeat-y, url(../assets/stitch-line-down.webp) 100% -300px / 12px 1094px repeat-y;
   mask: url(../assets/stitch-line.webp) 0 0 / 1094px 12px repeat-x, url(../assets/stitch-line.webp) -500px 100% / 1094px 12px repeat-x, url(../assets/stitch-line-down.webp) 0 0 / 12px 1094px repeat-y, url(../assets/stitch-line-down.webp) 100% -300px / 12px 1094px repeat-y;
 }
+[data-wash="dark"] .page-title h1::before { background: #6b75c8; }
 /* Patches: sewn on the title denim, one set for each page. */
 .page-title { position: relative; }
 .patches { position: absolute; z-index: 1; top: 0; bottom: 0; right: max(clamp(1rem, 5vw, 3rem), (100% - 62rem) / 2); width: 312px; pointer-events: none; }
@@ -203,7 +204,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .patch-main { width: 118px; right: 14px; top: 50%; translate: 0 -50%; rotate: 5deg; }
 .patch-b { width: 68px; left: 4px; top: 13%; rotate: -12deg; }
 .patch-c { width: 38px; left: 96px; bottom: 11%; rotate: 10deg; }
-.patches-media .patch-b { width: 62px; left: 2px; }
+.patches-media .patch-b { width: 44px; left: 16px; top: 16%; }
 .patches-about .patch-main, .patches-projects .patch-main { width: 108px; right: 18px; }
 .patches-projects .patch-b { width: 46px; left: 18px; top: 12%; }
 .patches-projects .patch-c { width: 72px; left: 82px; bottom: 11%; rotate: 0deg; }
@@ -249,7 +250,9 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 /* CV */
 .cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-bottom: 2.25rem; }
 .cv-actions p { margin: 0; color: var(--ink-soft); }
+/* Text size and width are set so that lines kept to one line in the CV PDF also fit on one line here, on a laptop. */
 .cv {
+  font-size: 1rem; line-height: 1.6;
   background: var(--paper);
   padding: clamp(1.75rem, 6vw, 4rem) clamp(1.1rem, 5vw, 3.5rem);
   /* Torn receipt edge along the bottom */
@@ -264,13 +267,14 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   mask: url(../assets/stitch-line.webp) 0 0 / 1276px 14px repeat-x;
 }
 .cv h2:first-child { margin-top: 0; }
-.cv h3 { margin: 0; font-size: 1.1rem; }
+@media (min-width: 701px) and (max-width: 1000px) { .cv { font-size: clamp(.9rem, 1.75vw, 1rem); padding-inline: 2.5vw; } }
+.cv h3 { margin: 0; font-size: 1em; }
 .cv .entry { margin: 0 0 1.5rem; }
 .cv .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; }
-.cv .dates { flex: none; white-space: nowrap; font: 400 .9rem/1.6 var(--font-receipt); color: var(--ink-soft); }
+.cv .dates { flex: none; white-space: nowrap; font: 400 .85em/1.6 var(--font-receipt); color: var(--ink-soft); }
 .cv .where { margin: 0; color: var(--ink-soft); }
 .cv ul, .cv ol { margin: .5rem 0 0; padding-left: 1.25rem; }
-.cv li { margin-bottom: .35rem; max-width: 72ch; }
+.cv li { margin-bottom: .3rem; text-wrap: pretty; }
 .cv li::marker { color: var(--accent); }
 .cv .rows { list-style: none; padding: 0; }
 .cv .rows li { display: flex; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; max-width: none; }
