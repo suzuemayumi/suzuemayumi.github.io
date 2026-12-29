@@ -115,21 +115,20 @@ main { position: relative; overflow: hidden; }
 }
 .shutter i:nth-child(1) { --a: 0deg; } .shutter i:nth-child(2) { --a: 60deg; } .shutter i:nth-child(3) { --a: 120deg; }
 .shutter i:nth-child(4) { --a: 180deg; } .shutter i:nth-child(5) { --a: 240deg; } .shutter i:nth-child(6) { --a: 300deg; }
-.snapshot { position: absolute; z-index: -1; left: 20%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .26s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
+.snapshot { position: absolute; z-index: -1; left: 20%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .16s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
 .snapshot::before { content: ""; display: block; height: 100%; background: url(../assets/pocket/snapshot.webp) center / cover; }
 
 @media (hover: hover) {
   .object:hover .tag { opacity: 1; transform: none; }
-  .camera:hover .tag { transition-delay: .35s; } /* lets the shutter show first */
 }
 /* One rule for mouse hover and one for keyboard focus, so touch screens don't get stuck mid-animation. */
 @media (prefers-reduced-motion: no-preference) {
   .strip:focus-visible .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
   .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
-  .camera:focus-visible .shutter { animation: shutter .5s step-end; }
-  .camera:focus-visible .shutter i { animation: blade .5s ease-in-out; }
-  .camera:focus-visible .flash { animation: flash .8s .14s step-end; }
-  .camera:focus-visible::after { animation: film .8s .14s step-end; }
+  .camera:focus-visible .shutter { animation: shutter .3s step-end; }
+  .camera:focus-visible .shutter i { animation: blade .3s ease-in-out; }
+  .camera:focus-visible .flash { animation: flash .8s .08s step-end; }
+  .camera:focus-visible::after { animation: film .8s .08s step-end; }
   .camera:focus-visible .snapshot { translate: 0 -68%; }
   .patch:focus-visible .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
@@ -137,10 +136,10 @@ main { position: relative; overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .strip:hover .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
   .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
-  .camera:hover .shutter { animation: shutter .5s step-end; }
-  .camera:hover .shutter i { animation: blade .5s ease-in-out; }
-  .camera:hover .flash { animation: flash .8s .14s step-end; }
-  .camera:hover::after { animation: film .8s .14s step-end; }
+  .camera:hover .shutter { animation: shutter .3s step-end; }
+  .camera:hover .shutter i { animation: blade .3s ease-in-out; }
+  .camera:hover .flash { animation: flash .8s .08s step-end; }
+  .camera:hover::after { animation: film .8s .08s step-end; }
   .camera:hover .snapshot { translate: 0 -68%; }
   .patch:hover .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
