@@ -131,7 +131,7 @@ window.COLLECTION = {
       ],
       tools: [],
       image: "images/projects/count-me-in.jpg",
-      imageAlt: "Two stitched felt chat bubbles on denim: 7 + 5 = ? and the answer, 12!",
+      imageAlt: "A stitched felt number puzzle card with 8, 3, 5 and 4 around a question mark, beside two chat bubbles: hmm... and got it!",
       links: []
     },
     {
