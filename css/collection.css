@@ -55,7 +55,7 @@
 }
 .cx-card[hidden] { display: none; }
 .cx-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1rem .4rem 1.1rem; }
-.cx-title { margin: 0; font: 700 1.25rem/1.25 var(--font-type); color: var(--ink); }
+.cx-title { margin: 0; font: 700 1.25rem/1.25 var(--font-type); color: var(--ink); text-wrap: wrap; }
 .cx-body .cx-tags { margin-top: auto; padding-top: .35rem; }
 .cx-when { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; color: var(--ink-soft); font-size: .875rem; }
 .cx-building { padding: .08rem .5rem; border: 1.5px dashed var(--stitch); border-radius: 3px; color: var(--ink); font-weight: 600; }
@@ -81,16 +81,14 @@
 }
 .cx-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cx-pic[data-fabric="0"] {
-  background: repeating-linear-gradient(115deg, rgb(255 255 255 / .13) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, rgb(20 29 56 / .13) 0 1px, transparent 1px 4px), linear-gradient(160deg, #86a4c9, #6484af);
+  background: center / 420px url(../assets/pocket/denim-light.webp);
 }
 .cx-pic[data-fabric="1"] {
   background: repeating-linear-gradient(90deg, rgb(165 35 28 / .62) 0 14px, transparent 14px 28px),
     repeating-linear-gradient(0deg, rgb(165 35 28 / .62) 0 14px, transparent 14px 28px), #f6f1ea;
 }
 .cx-pic[data-fabric="2"] {
-  background: repeating-linear-gradient(115deg, rgb(255 255 255 / .1) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 4px), linear-gradient(200deg, #3a5088, #243560);
+  background: center / 420px url(../assets/pocket/denim-dark.webp);
 }
 .cx-pic[data-fabric="3"] {
   background: radial-gradient(circle, #f3f0ff 0 3.5px, transparent 4px) 0 0 / 26px 26px,
