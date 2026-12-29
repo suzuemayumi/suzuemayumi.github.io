@@ -52,7 +52,6 @@
 .cx-card {
   position: relative; display: flex; flex-direction: column; padding: .7rem .7rem 0;
   background: var(--paper); border-radius: 4px; box-shadow: 0 2px 7px rgb(20 29 56 / .26);
-  transition: transform .2s ease, box-shadow .2s ease;
 }
 .cx-card[hidden] { display: none; }
 .cx-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1rem .4rem 1.1rem; }
@@ -71,7 +70,6 @@
 .cx-open:focus { outline: none; }
 .cx-open:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 4px; }
 @media (hover: hover) {
-  .cx-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 6px 8px 0 var(--shadow); }
   .cx-card:hover .cx-open { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 }
 
@@ -142,7 +140,5 @@
   .cx-pop-text { padding: 1.1rem .4rem .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cx-card { transition: none; }
-  .cx-card:hover { transform: none; }
   .cx-pop[open] { animation: none; }
 }
