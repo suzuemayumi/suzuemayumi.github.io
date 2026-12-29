@@ -223,12 +223,14 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 /* Trims: gems, buttons and patches around the photo. left and top are % of the
    photo card, --s is the width in %, --r is the tilt. */
 .trim { position: absolute; z-index: 2; width: var(--s); height: auto; rotate: var(--r); filter: drop-shadow(1px 3px 2px rgb(15 20 45 / .42)); }
-.trim-a { left: -12%; top: -7%; --s: 34%; --r: -14deg; }
-.trim-c { left: -5%; top: 18.5%; --s: 11%; --r: -18deg; }
-.trim-g { left: 77%; top: 79%; --s: 35%; --r: 11deg; }
-.trim-h { left: 63%; top: 92%; --s: 17%; --r: -8deg; }
-.trim-j { left: 54%; top: 96.5%; --s: 10%; --r: -14deg; }
-.trim-n { left: 95%; top: 75%; --s: 6.5%; --r: 0deg; }
+.trim-a { left: -13%; top: -8%; --s: 32%; --r: -14deg; }
+.trim-c { left: -9%; top: 18%; --s: 17%; --r: -16deg; }
+.trim-d { left: 1%; top: 32%; --s: 8%; --r: 10deg; }
+.trim-e { left: 82%; top: -5%; --s: 22%; --r: 12deg; }
+.trim-g { left: 74%; top: 75%; --s: 37%; --r: 10deg; }
+.trim-h { left: 53%; top: 86%; --s: 23%; --r: -12deg; }
+.trim-j { left: 35%; top: 92%; --s: 17%; --r: -14deg; }
+.trim-n { left: 97%; top: 69%; --s: 6.5%; --r: 0deg; }
 
 .about-text p { margin: 0 0 1.2em; max-width: 60ch; }
 .about-text .lead { font-size: 1.3rem; line-height: 1.5; }
