@@ -106,7 +106,7 @@ window.COLLECTION = {
       role: "Filmmaker",
       tags: [],
       short: "My own interpretation of the prompt “The Meal”",
-      more: ["I filmed and edited this video."],
+      more: ["My interpretation of the prompt “The Meal.” I filmed and edited it, using unique editing techniques to tell a story about eating disorders."],
       awards: ["Greg Harris Film Festival Best Editing (2023)"],
       tools: ["Adobe Premiere Pro"],
       image: "images/media/the-meal.jpg",
