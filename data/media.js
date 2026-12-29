@@ -78,8 +78,11 @@ window.COLLECTION = {
       when: "Dec 2026",
       role: "Co-Cinematographer",
       tags: [],
-      short: "Film I edited and helped create",
-      more: ["I helped create this film as co-cinematographer, then edited it."],
+      short: "Comedy drama about a birthday brunch gone wrong",
+      more: [
+        "Two friends reveal their new relationship to their closest friends at a birthday brunch, and buried secrets and hidden resentments begin to surface.",
+        "I helped create this film for MACS 370 at the University of Illinois as co-cinematographer, then edited it."
+      ],
       tools: [],
       image: "images/media/breakfast-table.jpg",
       imageAlt: "Two people walking out of an apartment building, one smiling and one looking worried, with snow on the ground",
