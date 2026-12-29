@@ -42,6 +42,7 @@ window.COLLECTION = {
     "Education": "sky"
   },
 
+  // In order of importance, not by date.
   items: [
     {
       id: "study-skills",
@@ -132,7 +133,7 @@ window.COLLECTION = {
       tags: ["Education"],
       short: "Math text game",
       more: [
-        "I’m building Count Me In with a collaborator. It’s a multiplayer math game you play over text."
+        "I’m building Count Me In with a collaborator. It’s a multiplayer math game played over text."
       ],
       tools: [],
       image: "images/projects/count-me-in.jpg",
