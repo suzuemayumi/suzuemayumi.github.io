@@ -177,7 +177,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 
 /* Inside pages */
 .page-title {
-  background: var(--denim-flat) center top / 640px var(--denim);
+  background: var(--denim-flat) center top / 480px var(--denim);
   color: var(--on-denim);
   padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1rem, 5vw, 3rem);
 }
