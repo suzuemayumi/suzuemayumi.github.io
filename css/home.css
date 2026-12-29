@@ -127,14 +127,15 @@ main { position: relative; overflow: hidden; }
 @keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
 
 /* Shadows. At rest the patch lies flat on the denim. On hover every object lifts,
-   so its shadow drops further away and spreads out. */
+   and its shadow turns violet and drops further away. */
 .object .art, .camera img { transition: translate .3s ease, filter .3s ease; }
 .patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)) drop-shadow(0 0 0 rgb(12 18 45 / 0)); }
 /* The camera's shadow is on its image, so the flash and the photo behind it don't cast one. */
 .camera .art { filter: none; }
 .camera img { filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
 .object:focus-visible:not(.camera) .art, .camera:focus-visible img { filter: var(--lifted); }
-.stage { --lifted: drop-shadow(calc(6 * var(--u)) calc(9 * var(--u)) calc(5 * var(--u)) rgb(10 15 40 / .5)) drop-shadow(calc(16 * var(--u)) calc(26 * var(--u)) calc(15 * var(--u)) rgb(10 15 40 / .55)); }
+.stage { --glow: 100 52 226; --lifted: drop-shadow(calc(5 * var(--u)) calc(8 * var(--u)) calc(3 * var(--u)) rgb(var(--glow) / .62)) drop-shadow(calc(13 * var(--u)) calc(20 * var(--u)) calc(13 * var(--u)) rgb(var(--glow) / .6)); }
+[data-wash="dark"] .stage { --glow: 150 128 255; }
 @media (hover: hover) { .object:hover:not(.camera) .art, .camera:hover img { filter: var(--lifted); } }
 
 /* Side seams on wide screens */
