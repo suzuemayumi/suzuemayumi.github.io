@@ -72,25 +72,31 @@ main { position: relative; overflow: hidden; }
 
 /* Receipt corner */
 .receipt img { clip-path: inset(41.4% 0 0); }
-/* The peel is 7 pictures stacked in one file. --frame only ever holds whole numbers, so the
-   picture can't stop halfway between two frames when the mouse leaves early. */
-@property --frame { syntax: "<integer>"; inherits: false; initial-value: 0; }
-.peel { --frame: 0; position: absolute; inset: 0 0 auto; height: calc(300 * var(--u)); background: url(../assets/pocket/receipt-peel.webp) 0 calc(var(--frame) * 100% / 6) / 100% 700% no-repeat; transition: --frame .36s linear; }
+/* The peel is 7 pictures in one file. Each <i> is parked on its own picture and never moves;
+   js/site.js only switches which one is visible, so the words on the receipt can't slide. */
+.peel { position: absolute; inset: 0 0 auto; height: calc(300 * var(--u)); }
+.peel i { position: absolute; inset: 0; visibility: hidden; background: url(../assets/pocket/receipt-peel.webp) 0 0 / 100% 700% no-repeat; }
+.peel i.on { visibility: visible; }
+.peel i:nth-child(2) { background-position: 0 calc(100% * 1 / 6); }
+.peel i:nth-child(3) { background-position: 0 calc(100% * 2 / 6); }
+.peel i:nth-child(4) { background-position: 0 calc(100% * 3 / 6); }
+.peel i:nth-child(5) { background-position: 0 calc(100% * 4 / 6); }
+.peel i:nth-child(6) { background-position: 0 calc(100% * 5 / 6); }
+.peel i:nth-child(7) { background-position: 0 calc(100% * 6 / 6); }
 
-/* Camera flash and the photo it takes, like an old film clip: a soft warm bloom that pops
-   twice and fades in uneven steps, with grain and a light leak over the page (.camera::after). */
+/* Camera flash and the photo it takes, like an old film clip: a soft white bloom that pops
+   twice and fades in uneven steps, with film grain over the page (.camera::after). */
 .flash {
   position: absolute; z-index: 9; left: calc(558 * var(--u)); top: calc(380 * var(--u));
   width: calc(1000 * var(--u)); height: calc(1000 * var(--u)); translate: -50% -50%;
   border-radius: 50%; opacity: 0; pointer-events: none;
-  background: radial-gradient(closest-side, #fffdf4 0 7%, rgb(255 247 226 / .9) 15%, rgb(255 228 190 / .55) 30%, rgb(246 186 150 / .24) 52%, rgb(214 150 160 / .08) 75%, transparent);
+  background: radial-gradient(closest-side, #fff 0 7%, rgb(255 255 255 / .88) 15%, rgb(248 249 252 / .52) 30%, rgb(238 240 246 / .22) 52%, rgb(232 235 243 / .07) 75%, transparent);
 }
 .camera::after {
   content: ""; position: fixed; inset: 0; z-index: 8; opacity: 0; pointer-events: none;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .22 0 0 0 2.6 -1.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
-    linear-gradient(100deg, rgb(240 150 96 / .5), rgb(255 214 160 / .22) 24%, transparent 46%),
-    rgb(255 243 220 / .42);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .25 0 0 0 0 .28 0 0 0 2.6 -1.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
+    rgb(246 247 250 / .42);
 }
 .snapshot { position: absolute; z-index: -1; left: 20%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
 .snapshot::before { content: ""; display: block; height: 100%; background: url(../assets/pocket/snapshot.webp) center / cover; }
@@ -100,8 +106,6 @@ main { position: relative; overflow: hidden; }
 }
 /* One rule for mouse hover and one for keyboard focus, so touch screens don't get stuck mid-animation. */
 @media (prefers-reduced-motion: no-preference) {
-  .receipt:focus-visible .art { translate: 0 calc(-22 * var(--u)); }
-  .receipt:focus-visible .peel { --frame: 6; }
   .strip:focus-visible .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
   .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
   .camera:focus-visible .flash { animation: flash .8s step-end; }
@@ -111,8 +115,6 @@ main { position: relative; overflow: hidden; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .receipt:hover .art { translate: 0 calc(-22 * var(--u)); }
-  .receipt:hover .peel { --frame: 6; }
   .strip:hover .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
   .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
   .camera:hover .flash { animation: flash .8s step-end; }
