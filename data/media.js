@@ -23,17 +23,17 @@ window.COLLECTION = {
 
   items: [
     {
-      id: "film-trailer",
-      title: "Film trailer",
+      id: "ebertfest-trailer",
+      title: "Ebertfest Trailer",
       when: "Apr 2025",
       tags: [],
       short: "Selected for screening at Ebertfest",
       more: ["A trailer from MACS 260 at the University of Illinois."],
       tools: [],
-      image: "",
-      imageAlt: "",
-      video: "",
-      links: []
+      image: "images/media/ebertfest-trailer.jpg",
+      imageAlt: "Two people looking at each other in a dim workshop",
+      video: "https://www.youtube.com/watch?v=Eoz0IDVZP_I",
+      links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=Eoz0IDVZP_I" }]
     },
     {
       id: "film-project",
