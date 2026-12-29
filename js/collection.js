@@ -74,7 +74,7 @@
 
   function when(item) {
     return el("p", { "class": "cx-when" }, [
-      item.role ? el("span", { "class": "cx-role", text: item.role }) : null,
+      item.role ? el("span", { "class": "cx-tag cx-role", "data-color": tagColors[item.role] || "blue", text: item.role }) : null,
       item.when ? el("span", { text: item.when }) : null,
       item.draft ? el("span", { "class": "cx-draft", text: "Draft text" }) : null
     ]);
@@ -88,8 +88,8 @@
       el("div", { "class": "cx-body" }, [
         el("h2", { "class": "cx-title" }, [open]),
         when(item),
-        el("p", { "class": "cx-short", text: item.short || "" }),
-        list(item.awards).length ? awardList(item.awards.slice(0, 1)) : null,
+        // One line per card: the top award if there is one, else the short description.
+        list(item.awards).length ? awardList(item.awards.slice(0, 1)) : el("p", { "class": "cx-short", text: item.short || "" }),
         tagList(item)
       ])
     ]);

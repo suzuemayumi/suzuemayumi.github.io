@@ -4,8 +4,9 @@
    It works like data/projects.js, with a few extra lines:
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
-     role         optional: what you did, such as "Filmmaker". Shows under the title.
-     awards       optional: a list. The card shows the first one, the pop-up shows them all.
+     role         optional: what you did, such as "Filmmaker". Shows as a small tag beside the date.
+     awards       optional: a list. The card shows the first one in place of
+                  the short line, the pop-up shows them all.
      images       optional: several photos for the pop-up, each { src, alt }.
      placeholder  true hides the piece from the page. The examples below use it.
                   Fill one in, then delete this line and it appears.
@@ -49,7 +50,7 @@ window.COLLECTION = {
     {
       id: "being-asian-is-fun",
       title: "Being Asian is Fun",
-      when: "",
+      when: "May 2022",
       role: "Filmmaker",
       tags: [],
       short: "Short film with 16 high schoolers for AAPI Month",
@@ -82,7 +83,7 @@ window.COLLECTION = {
     {
       id: "the-meal",
       title: "The Meal",
-      when: "",
+      when: "Mar 2023",
       role: "Filmmaker",
       tags: [],
       short: "My own interpretation of the prompt “The Meal”",
@@ -111,7 +112,7 @@ window.COLLECTION = {
     {
       id: "jetty-ad",
       title: "Jetty Ad",
-      when: "",
+      when: "Oct 2022",
       role: "Editor",
       tags: [],
       short: "Commercial made in 48 hours at a film festival",
