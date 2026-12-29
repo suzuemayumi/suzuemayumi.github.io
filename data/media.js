@@ -69,7 +69,7 @@ window.COLLECTION = {
     {
       id: "acrid",
       title: "Acrid",
-      when: "",
+      when: "Jan 2022",
       role: "Filmmaker",
       tags: [],
       short: "Video about one randomly chosen dictionary word",
