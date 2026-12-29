@@ -51,8 +51,8 @@ main { position: relative; overflow: hidden; }
   translate: -50% 0;
   padding: .5em .85em .4em;
   background: var(--meringue); color: var(--blueberry);
-  border: 2px solid var(--blueberry);
-  box-shadow: 5px 5px 0 var(--strawberry);
+  border: 2px solid var(--strawberry);
+  box-shadow: 0 2px 5px rgb(12 18 45 / .35);
   font: 700 clamp(.8125rem, calc(30 * var(--u)), 1.35rem)/1.1 var(--font-type);
   white-space: nowrap; pointer-events: none;
   opacity: 0; transform: translateY(6px);
