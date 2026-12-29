@@ -166,7 +166,7 @@
         ])
       ].concat(
         list(item.more).map(function (text) { return el("p", { text: text }); }),
-        tools.length ? [el("p", { "class": "cx-tools" }, [el("strong", { text: "Made with " }), document.createTextNode(tools.join(", "))])] : [],
+        tools.length ? [el("p", { "class": "cx-tools" }, [document.createTextNode("Made with "), el("strong", { text: tools.join(", ") })])] : [],
         links.length
           ? [el("ul", { "class": "cx-links" }, links.map(function (l) {
               return el("li", {}, [el("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener", text: l.label || "Open link" })]);
