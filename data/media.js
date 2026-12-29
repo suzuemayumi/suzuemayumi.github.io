@@ -91,7 +91,7 @@ window.COLLECTION = {
       id: "growing-up-in-reverse",
       title: "Growing Up in Reverse",
       when: "",
-      role: "Editor",
+      role: "Filmmaker",
       tags: ["Video editing"],
       short: "Short film played entirely in reverse",
       more: ["I made this film with videos from different parts of my life. The music is a piano version of “Runaway” by Kanye West and Pusha T."],
