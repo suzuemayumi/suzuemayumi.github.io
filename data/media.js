@@ -105,7 +105,7 @@ window.COLLECTION = {
       more: ["I made this film with videos from different parts of my life. The music is a piano version of “Runaway” by Kanye West and Pusha T."],
       tools: ["Adobe Premiere Pro"],
       image: "images/media/growing-up-in-reverse.jpg",
-      imageAlt: "Cupcakes with birthday candles on a cake stand",
+      imageAlt: "Mayumi as a kid, blowing out candles on birthday cupcakes",
       video: "https://www.youtube.com/watch?v=mph_JeJJwh0",
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=mph_JeJJwh0" }]
     },
