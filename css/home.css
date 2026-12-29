@@ -111,7 +111,7 @@ main { position: relative; overflow: hidden; }
 .shutter i {
   position: absolute; left: -50%; top: 50%; width: 200%; height: 200%; transform-origin: 50% 0; transform: rotate(var(--a)) translateX(31%);
   clip-path: polygon(50% 0, 100% 86.6%, 100% 100%, 0 100%, 0 86.6%);
-  background: linear-gradient(100deg, #7d818c 20%, #4b4f5a 42%, #2b2e37 58%, #16181f 78%);
+  background: linear-gradient(90deg, #a9adb8 34%, #7a7e8a 42%, #4a4e59 52%, #23262e 64%);
 }
 .shutter i:nth-child(1) { --a: 0deg; } .shutter i:nth-child(2) { --a: 60deg; } .shutter i:nth-child(3) { --a: 120deg; }
 .shutter i:nth-child(4) { --a: 180deg; } .shutter i:nth-child(5) { --a: 240deg; } .shutter i:nth-child(6) { --a: 300deg; }
@@ -120,6 +120,7 @@ main { position: relative; overflow: hidden; }
 
 @media (hover: hover) {
   .object:hover .tag { opacity: 1; transform: none; }
+  .camera:hover .tag { transition-delay: .35s; } /* lets the shutter show first */
 }
 /* One rule for mouse hover and one for keyboard focus, so touch screens don't get stuck mid-animation. */
 @media (prefers-reduced-motion: no-preference) {
