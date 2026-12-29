@@ -261,14 +261,19 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .cv h2:first-child { margin-top: 0; }
 .cv h3 { margin: 0; font-size: 1.1rem; }
 .cv .entry { margin: 0 0 1.5rem; }
-.cv .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; }
-.cv .dates { font: 400 .9rem/1.6 var(--font-receipt); color: var(--ink-soft); }
+.cv .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; }
+.cv .dates { flex: none; white-space: nowrap; font: 400 .9rem/1.6 var(--font-receipt); color: var(--ink-soft); }
 .cv .where { margin: 0; color: var(--ink-soft); }
 .cv ul, .cv ol { margin: .5rem 0 0; padding-left: 1.25rem; }
 .cv li { margin-bottom: .35rem; max-width: 72ch; }
 .cv li::marker { color: var(--accent); }
 .cv .rows { list-style: none; padding: 0; }
-.cv .rows li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; max-width: none; }
+.cv .rows li { display: flex; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; max-width: none; }
+/* Dates stay in a right-hand column. On phones every date sits under its title. */
+@media (max-width: 560px) {
+  .cv .entry-head, .cv .rows li { flex-direction: column; }
+  .cv .rows li { margin-bottom: .7rem; }
+}
 
 /* Contact */
 .contact .intro { max-width: 42ch; margin: 0 0 1.75rem; font-size: 1.3rem; line-height: 1.5; }
