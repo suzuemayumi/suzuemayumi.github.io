@@ -161,7 +161,7 @@
           ? [el("ul", { "class": "cx-links" }, links.map(function (l) {
               return el("li", {}, [el("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener", text: l.label || "Open link" })]);
             }))]
-          : [el("p", { "class": "cx-nolinks", text: "Links to come." })]
+          : item.links === "none" ? [] : [el("p", { "class": "cx-nolinks", text: "Links to come." })]
       ))
     ].forEach(function (node) { content.appendChild(node); });
     opener = cards[index].button;
