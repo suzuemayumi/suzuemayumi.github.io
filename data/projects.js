@@ -76,6 +76,21 @@ window.COLLECTION = {
       links: [{ label: "GitHub", url: "https://github.com/janemcarney/Movie-Dataset" }]
     },
     {
+      id: "critics-audiences",
+      title: "Critics vs. Audiences: Agree to Disagree",
+      when: "",
+      tags: ["Analysis", "Design"],
+      short: "Infographic on how critics and audiences rate movies",
+      more: [
+        "I made this infographic for MACS 203 at the University of Illinois, using my Movie Dataset. It explores how critic and audience ratings compare, and what that can tell us about the way we experience films."
+      ],
+      tools: ["Canva"],
+      cover: "images/projects/critics-audiences-cover.jpg",
+      image: "images/projects/critics-audiences.jpg",
+      imageAlt: "Top of the infographic Critics vs. Audiences: Agree to Disagree, with red film reels, the average critic score of 61.35%, the average audience score of 65.18% and a scatter plot of the two",
+      links: "none"
+    },
+    {
       id: "toolkit-study",
       title: "Visualization Toolkit Complexity Study",
       when: "Jun 2026 – Present",
@@ -119,6 +134,22 @@ window.COLLECTION = {
       image2: "images/projects/wall-hexagons.jpg",
       image2Alt: "Eleven hexagon tiles in wood and clear acrylic, fitted together on a wooden board",
       links: "none"
+    },
+    {
+      id: "film-festival-archive",
+      title: "Student Film Festival Archive",
+      when: "",
+      tags: ["Front end"],
+      short: "Five years of Illinois Student Film Festival films in one place",
+      more: [
+        "For MACS 366 at the University of Illinois, I built the Past Festivals section of the Illinois Student Film Festival website and uploaded every festival from 2021 through 2025.",
+        "I also made how-to videos so future semesters can keep the archive going."
+      ],
+      tools: [],
+      cover: "images/projects/film-festival-cover.jpg",
+      image: "images/projects/film-festival.jpg",
+      imageAlt: "The Past Festivals page: the 2025, 2024 and 2023 festival posters, each with a link to that year’s films",
+      links: [{ label: "Past Festivals", url: "https://publish.illinois.edu/studentfilmfest/past-festivals/" }]
     },
     {
       id: "count-me-in",
