@@ -161,9 +161,11 @@
     [
       player(item.video) || pictures(item, index),
       el("div", { "class": "cx-pop-text" }, [
-        el("h2", { id: "cx-pop-title", text: item.title }),
-        when(item),
-        tagList(item)
+        el("div", { "class": "cx-pop-head" }, [
+          el("h2", { id: "cx-pop-title", text: item.title }),
+          when(item),
+          tagList(item)
+        ])
       ].concat(
         list(item.more).map(function (text) { return el("p", { text: text }); }),
         tools.length ? [el("p", { "class": "cx-tools" }, [el("strong", { text: "Made with " }), document.createTextNode(tools.join(", "))])] : [],

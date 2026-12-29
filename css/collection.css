@@ -130,6 +130,11 @@
 .cx-video > * { display: block; width: 100%; height: 100%; border: 0; }
 .cx-pop-text { display: grid; gap: .9rem; padding: 1.35rem .75rem .75rem; }
 .cx-pop-text h2 { margin: 0; font: 700 1.6rem/1.2 var(--font-type); color: var(--ink); text-wrap: balance; }
+/* Title and tags on the left; dates and the Building label on the right. */
+.cx-pop-head { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title when" "tags when"; gap: .6rem 1.5rem; align-items: start; }
+.cx-pop-head h2 { grid-area: title; }
+.cx-pop-head .cx-when { grid-area: when; flex-direction: column; align-items: flex-end; gap: .4rem; padding-top: .45rem; }
+.cx-pop-head .cx-tags { grid-area: tags; margin: 0; padding: 0; }
 .cx-pop-text > p { max-width: 65ch; }
 .cx-links { display: flex; flex-wrap: wrap; gap: .7rem; }
 .cx-links a {
@@ -143,6 +148,8 @@
   .cx-pop { padding: .7rem; }
   .cx-pop .cx-pair { grid-template-columns: 1fr; }
   .cx-pop-text { padding: 1.1rem .4rem .6rem; }
+  .cx-pop-head { grid-template-columns: 1fr; grid-template-areas: "title" "when" "tags"; gap: .5rem; }
+  .cx-pop-head .cx-when { flex-direction: row; align-items: center; justify-content: flex-start; padding: 0; gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cx-pop[open] { animation: none; }
