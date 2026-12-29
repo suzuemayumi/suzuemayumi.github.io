@@ -4,6 +4,7 @@
    It works like data/projects.js, with two extra lines:
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
+     images       optional: several photos for the pop-up, each { src, alt }.
      placeholder  true hides the piece from the page. The examples below use it.
                   Fill one in, then delete this line and it appears.
    ===================================================================== */
@@ -51,8 +52,8 @@ window.COLLECTION = {
       short: "Short film with 16 high schoolers for AAPI Month",
       more: ["I filmed and edited this short film, inspired by Asian American Pacific Islander (AAPI) Month. In it, 16 high schoolers share their experiences."],
       tools: ["Adobe Premiere Pro"],
-      image: "",
-      imageAlt: "",
+      image: "images/media/being-asian-is-fun.jpg",
+      imageAlt: "The title Being Asian is Fun over a grid of the students in the film",
       video: "https://www.youtube.com/watch?v=eMf8cc5xQTk",
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=eMf8cc5xQTk" }]
     },
@@ -64,8 +65,8 @@ window.COLLECTION = {
       short: "Video about one randomly chosen dictionary word",
       more: ["I filmed and edited this video, which embodies and describes a randomly chosen dictionary word: acrid."],
       tools: ["Adobe Premiere Pro"],
-      image: "",
-      imageAlt: "",
+      image: "images/media/acrid.jpg",
+      imageAlt: "Close-up of a person biting into a lemon slice",
       video: "https://www.youtube.com/watch?v=HAUVe1oNr4c",
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=HAUVe1oNr4c" }]
     },
@@ -77,8 +78,8 @@ window.COLLECTION = {
       short: "My own interpretation of the prompt “The Meal”",
       more: ["I filmed and edited this video."],
       tools: ["Adobe Premiere Pro"],
-      image: "",
-      imageAlt: "",
+      image: "images/media/the-meal.jpg",
+      imageAlt: "A person in bed under deep blue light",
       video: "https://www.youtube.com/watch?v=1NYwnlZdJgU",
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=1NYwnlZdJgU" }]
     },
@@ -90,8 +91,8 @@ window.COLLECTION = {
       short: "Short film played entirely in reverse",
       more: ["I made this film with videos from different parts of my life. The music is a piano version of “Runaway” by Kanye West and Pusha T."],
       tools: ["Adobe Premiere Pro"],
-      image: "",
-      imageAlt: "",
+      image: "images/media/growing-up-in-reverse.jpg",
+      imageAlt: "Cupcakes with birthday candles on a cake stand",
       video: "https://www.youtube.com/watch?v=mph_JeJJwh0",
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=mph_JeJJwh0" }]
     },
@@ -103,10 +104,29 @@ window.COLLECTION = {
       short: "Commercial made in 48 hours at a film festival",
       more: ["I edited this commercial in 48 hours at the All American High School Film Festival in New York City, as part of its Brand Marketing Challenge."],
       tools: ["Adobe Premiere Pro"],
-      image: "",
-      imageAlt: "",
+      image: "images/media/jetty-ad.jpg",
+      imageAlt: "Black and white shot of a person on a bench holding up a paper in the city",
       video: "https://www.youtube.com/watch?v=PcTOrjGnU4c",
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=PcTOrjGnU4c" }]
+    },
+    {
+      id: "concert-photography",
+      title: "Concert Photography",
+      when: "",
+      tags: ["Photography"],
+      short: "Photos I’ve taken at live shows",
+      more: [],
+      tools: [],
+      image: "images/media/concert-1.jpg",
+      imageAlt: "A singer in silhouette, leaning into a microphone under blue stage lights",
+      images: [
+        { src: "images/media/concert-1.jpg", alt: "A singer in silhouette, leaning into a microphone under blue stage lights" },
+        { src: "images/media/concert-2.jpg", alt: "A singer leaning off the stage to fist-bump fans" },
+        { src: "images/media/concert-3.jpg", alt: "A singer sitting at the edge of an outdoor stage, smiling" },
+        { src: "images/media/concert-4.jpg", alt: "A singer with a blue electric guitar at a microphone" }
+      ],
+      video: "",
+      links: "none"
     },
     {
       id: "sample-video",

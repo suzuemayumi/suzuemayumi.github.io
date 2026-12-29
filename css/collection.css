@@ -128,6 +128,9 @@
 .cx-pop .cx-pair { display: grid; grid-template-columns: 3fr 2fr; gap: .6rem; }
 .cx-pop .cx-pair img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center; border-radius: 2px; }
 .cx-pop .cx-pair img + img { aspect-ratio: 1; }
+/* A photo set: two across, each photo whole. */
+.cx-pop .cx-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.cx-pop .cx-gallery img { width: 100%; max-height: none; border-radius: 2px; }
 .cx-video { aspect-ratio: 16 / 9; background: #000; }
 .cx-video > * { display: block; width: 100%; height: 100%; border: 0; }
 .cx-pop-text { display: grid; gap: .9rem; padding: 1.35rem .75rem .75rem; }
