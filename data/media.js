@@ -110,26 +110,6 @@ window.COLLECTION = {
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=PcTOrjGnU4c" }]
     },
     {
-      id: "concert-photography",
-      title: "Concert Photography",
-      when: "",
-      tags: ["Photography"],
-      short: "Photos I’ve taken at live shows",
-      more: [],
-      tools: [],
-      cover: "images/media/concert-cover.jpg",
-      image: "images/media/concert-1.jpg",
-      imageAlt: "A singer in silhouette, leaning into a microphone under blue stage lights",
-      images: [
-        { src: "images/media/concert-1.jpg", alt: "A singer in silhouette, leaning into a microphone under blue stage lights" },
-        { src: "images/media/concert-2.jpg", alt: "A singer leaning off the stage to fist-bump fans" },
-        { src: "images/media/concert-3.jpg", alt: "A singer sitting at the edge of an outdoor stage, smiling" },
-        { src: "images/media/concert-4.jpg", alt: "A singer with a blue electric guitar at a microphone" }
-      ],
-      video: "",
-      links: "none"
-    },
-    {
       id: "sample-video",
       placeholder: true,
       title: "Your video title",
