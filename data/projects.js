@@ -48,7 +48,7 @@ window.COLLECTION = {
     {
       id: "study-skills",
       title: "Study Skills Website",
-      when: "Aug 2025 to present",
+      when: "Aug 2025 – Present",
       building: true,
       tags: ["Front end", "Analysis", "Research"],
       short: "Dashboard that shows instructors how computer science students study",
@@ -65,7 +65,7 @@ window.COLLECTION = {
     {
       id: "movie-dataset",
       title: "Movie Dataset",
-      when: "Jun 2026 to Aug 2026",
+      when: "Jun 2026 – Aug 2026",
       building: false,
       tags: ["Back end", "Analysis"],
       short: "Validated dataset of more than 11,000 movies",
@@ -81,7 +81,7 @@ window.COLLECTION = {
     {
       id: "toolkit-study",
       title: "Visualization Toolkit Complexity Study",
-      when: "Jun 2026 to present",
+      when: "Jun 2026 – Present",
       building: true,
       tags: ["Research", "Analysis"],
       short: "User study comparing how people experience data visualization toolkits",
@@ -97,7 +97,7 @@ window.COLLECTION = {
     {
       id: "skating-choreography",
       title: "Creativity Support Tools for Figure Skating Choreography",
-      when: "Aug 2026 to present",
+      when: "Aug 2026 – Present",
       building: true,
       tags: ["Research", "UI/UX"],
       short: "My senior thesis on creativity support tools for figure skating choreography",
@@ -112,7 +112,7 @@ window.COLLECTION = {
     {
       id: "wall-displays",
       title: "Interactive Wall Displays for Makerspaces",
-      when: "Aug 2024 to May 2025",
+      when: "Aug 2024 – May 2025",
       building: false,
       tags: ["Hardware", "Design", "Research"],
       short: "Interactive wall tiles designed to foster community in makerspaces",
@@ -129,7 +129,7 @@ window.COLLECTION = {
     {
       id: "count-me-in",
       title: "Count Me In",
-      when: "Dec 2026 to present",
+      when: "Dec 2026 – Present",
       building: true,
       tags: ["Education"],
       short: "Math text game",
@@ -144,7 +144,7 @@ window.COLLECTION = {
     {
       id: "judge-website",
       title: "Skating Judge Website",
-      when: "Dec 2025 to present",
+      when: "Dec 2025 – Present",
       building: true,
       tags: ["Front end"],
       short: "Website for judging figure skating tests",
