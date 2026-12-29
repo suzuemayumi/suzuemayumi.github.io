@@ -10,7 +10,6 @@
      id       short name for the link, no spaces (projects.html#study-skills)
      title    name on the card
      when     dates, any wording you like
-     building true shows the "Building" label, false hides it
      draft    true shows a "Draft text" label. Delete the line once you
               are happy with the wording
      tags     any names from the tag list just below
@@ -49,7 +48,6 @@ window.COLLECTION = {
       id: "study-skills",
       title: "Study Skills Website",
       when: "Aug 2025 – Present",
-      building: true,
       tags: ["Front end", "Analysis", "Research"],
       short: "Dashboard that shows instructors how computer science students study",
       more: [
@@ -66,7 +64,6 @@ window.COLLECTION = {
       id: "movie-dataset",
       title: "Movie Dataset",
       when: "Jun 2026 – Aug 2026",
-      building: false,
       tags: ["Back end", "Analysis"],
       short: "Validated dataset of more than 11,000 movies",
       more: [
@@ -82,7 +79,6 @@ window.COLLECTION = {
       id: "toolkit-study",
       title: "Visualization Toolkit Complexity Study",
       when: "Jun 2026 – Present",
-      building: true,
       tags: ["Research", "Analysis"],
       short: "User study comparing how people experience data visualization toolkits",
       more: [
@@ -98,7 +94,6 @@ window.COLLECTION = {
       id: "skating-choreography",
       title: "Creativity Support Tools for Figure Skating Choreography",
       when: "Aug 2026 – Present",
-      building: true,
       tags: ["Research", "UI/UX"],
       short: "My senior thesis on creativity support tools for figure skating choreography",
       more: [
@@ -113,7 +108,6 @@ window.COLLECTION = {
       id: "wall-displays",
       title: "Interactive Wall Displays for Makerspaces",
       when: "Aug 2024 – May 2025",
-      building: false,
       tags: ["Hardware", "Design", "Research"],
       short: "Interactive wall tiles designed to foster community in makerspaces",
       more: [
@@ -130,7 +124,6 @@ window.COLLECTION = {
       id: "count-me-in",
       title: "Count Me In",
       when: "Dec 2026 – Present",
-      building: true,
       tags: ["Education"],
       short: "Math text game",
       more: [
@@ -145,7 +138,6 @@ window.COLLECTION = {
       id: "judge-website",
       title: "Skating Judge Website",
       when: "Dec 2025 – Present",
-      building: true,
       tags: ["Front end"],
       short: "Website for judging figure skating tests",
       more: [
