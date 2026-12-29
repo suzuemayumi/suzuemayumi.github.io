@@ -103,6 +103,7 @@ window.COLLECTION = {
       tags: [],
       short: "Short film played entirely in reverse",
       more: ["I made this film with videos from different parts of my life. The music is a piano version of “Runaway” by Kanye West and Pusha T."],
+      awards: ["Displayed at the Winnetka Community House"],
       tools: ["Adobe Premiere Pro"],
       image: "images/media/growing-up-in-reverse.jpg",
       imageAlt: "Mayumi as a kid, blowing out candles on birthday cupcakes",
