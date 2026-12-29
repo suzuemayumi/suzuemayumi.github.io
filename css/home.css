@@ -61,7 +61,7 @@ main { position: relative; overflow: hidden; }
 .receipt .tag { --tx: 290; --ty: 330; }
 .strip .tag { --tx: 950; --ty: 330; --tag-shadow: var(--violet); }
 .camera .tag { --tx: 630; --ty: 555; }
-.earphones .tag { --tx: 340; --ty: 1165; --tag-shadow: var(--violet); }
+.earphones .tag { --tx: 340; --ty: 1105; --tag-shadow: var(--violet); }
 .patch .tag { --tx: 760; --ty: 1090; }
 .object:focus-visible .tag, .object:active .tag { opacity: 1; transform: none; }
 .object:focus-visible .tag { outline: 3px solid var(--blueberry); outline-offset: 3px; background: #fff; }
