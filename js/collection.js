@@ -12,7 +12,6 @@
   }
 
   var noun = root.getAttribute("data-collection"); // "project" or "piece"
-  var BUILDING = "Building";
   var tagColors = data.tags || {};
   // Examples marked placeholder stay in the data file but off the page.
   var items = data.items.filter(function (item) { return !item.placeholder; });
@@ -68,7 +67,6 @@
   function when(item) {
     return el("p", { "class": "cx-when" }, [
       item.when ? el("span", { text: item.when }) : null,
-      item.building ? el("span", { "class": "cx-building", text: BUILDING }) : null,
       item.draft ? el("span", { "class": "cx-draft", text: "Draft text" }) : null
     ]);
   }
@@ -92,15 +90,15 @@
   /* ---- Filters ---- */
   function matches(item, name) {
     if (!name) return true;
-    return name === BUILDING ? !!item.building : list(item.tags).indexOf(name) !== -1;
+    return list(item.tags).indexOf(name) !== -1;
   }
 
-  // Every tag, plus Building, in alphabetical order.
+  // Every tag, in alphabetical order.
   var names = Object.keys(tagColors);
   items.forEach(function (item) {
     list(item.tags).forEach(function (name) { if (names.indexOf(name) === -1) names.push(name); });
   });
-  names = names.concat(BUILDING).filter(function (name) {
+  names = names.filter(function (name) {
     // Skip anything that would show no cards, or all of them.
     var count = items.filter(function (item) { return matches(item, name); }).length;
     return count > 0 && count < items.length;
@@ -126,7 +124,7 @@
     });
     select.value = name;
     // The stitching takes the color of the chosen tag.
-    filterBox.setAttribute("data-color", !name || name === BUILDING ? "all" : tagColors[name] || "gray");
+    filterBox.setAttribute("data-color", !name ? "all" : tagColors[name] || "gray");
     status.textContent = "Showing " + shown + " " + noun + (shown === 1 ? "" : "s");
   }
 
