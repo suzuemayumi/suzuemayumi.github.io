@@ -87,7 +87,7 @@ window.COLLECTION = {
       ],
       tools: [],
       image: "images/projects/toolkit-study.jpg",
-      imageAlt: "A bar chart of counts for the letters A to I, beside the D3 code that draws it",
+      imageAlt: "A bar chart of counts for the letters A to I, beside the code that draws it",
       links: "none"
     },
     {
