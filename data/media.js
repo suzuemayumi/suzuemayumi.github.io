@@ -172,7 +172,7 @@ window.COLLECTION = {
       short: "Five years of Illinois Student Film Festival films in one place",
       more: [
         "For MACS 366 at the University of Illinois, I built the Past Festivals section of the Illinois Student Film Festival website and uploaded every festival from 2021 through 2025.",
-        "I also made how-to videos so future semesters can keep the archive going."
+        "I also updated the website for the Spring 2026 festival, and made how-to videos so future semesters can keep the archive going."
       ],
       tools: [],
       cover: "images/media/film-festival-cover.jpg",
