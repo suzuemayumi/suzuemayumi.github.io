@@ -57,6 +57,7 @@
 .cx-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1rem .4rem 1.1rem; }
 .cx-title { margin: 0; font: 700 1.25rem/1.25 var(--font-type); color: var(--ink); text-wrap: wrap; }
 .cx-body .cx-tags { margin-top: auto; padding-top: .35rem; }
+.cx-when:empty { display: none !important; }
 .cx-when { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; color: var(--ink-soft); font-size: .875rem; }
 .cx-draft { padding: .1rem .5rem; border-radius: 3px; background: var(--ink); color: var(--paper); font-weight: 600; }
 
