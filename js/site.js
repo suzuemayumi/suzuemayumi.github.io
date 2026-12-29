@@ -20,6 +20,7 @@
     var label = toggle.querySelector('.text');
     var show = function () {
       label.textContent = root.dataset.wash === 'dark' ? 'Light wash' : 'Dark wash';
+      toggle.title = label.textContent;
     };
     toggle.addEventListener('click', function () {
       root.dataset.wash = root.dataset.wash === 'dark' ? 'light' : 'dark';
