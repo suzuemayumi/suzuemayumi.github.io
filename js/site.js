@@ -1,0 +1,57 @@
+// Shared behaviour: side menu, light and dark wash, copy email button.
+(function () {
+  var root = document.documentElement;
+
+  var menu = document.getElementById('menu');
+  var opener = document.querySelector('.menu-open');
+  if (menu && opener) {
+    opener.addEventListener('click', function () { menu.showModal(); });
+    menu.querySelector('.menu-close').addEventListener('click', function () { menu.close(); });
+    // A click on the dimmed area outside the panel closes it.
+    menu.addEventListener('click', function (e) {
+      if (e.target !== menu) return;
+      var box = menu.getBoundingClientRect();
+      if (e.clientX > box.right || e.clientX < box.left) menu.close();
+    });
+  }
+
+  var toggle = document.querySelector('.wash-toggle');
+  if (toggle) {
+    var label = toggle.querySelector('.text');
+    var show = function () {
+      label.textContent = root.dataset.wash === 'dark' ? 'Light wash' : 'Dark wash';
+    };
+    toggle.addEventListener('click', function () {
+      root.dataset.wash = root.dataset.wash === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('wash', root.dataset.wash); } catch (e) { /* private browsing */ }
+      show();
+    });
+    toggle.hidden = false;
+    show();
+  }
+
+  var copy = document.querySelector('[data-copy]');
+  if (copy) {
+    var status = document.querySelector('.status');
+    copy.addEventListener('click', function () {
+      var text = copy.dataset.copy;
+      var done = function () { status.textContent = 'Email address copied.'; };
+      var failed = function () { status.textContent = 'Copying did not work here. Select the address above instead.'; };
+      var fallback = function () {
+        var box = document.createElement('textarea');
+        box.value = text;
+        box.style.position = 'fixed';
+        box.style.opacity = '0';
+        document.body.appendChild(box);
+        box.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { /* handled below */ }
+        box.remove();
+        copy.focus();
+        ok ? done() : failed();
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    });
+  }
+})();
