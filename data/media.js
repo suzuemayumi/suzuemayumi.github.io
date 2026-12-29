@@ -133,7 +133,7 @@ window.COLLECTION = {
       role: "Designer",
       tags: [],
       short: "TV show poster about my identity",
-      more: ["I made this poster for MACS 150 at the University of Illinois. The prompt was to design a TV show poster about your identity, so I came up with a show about math and figure skating. It was used as an example for the class."],
+      more: ["I made this poster for MACS 150 at the University of Illinois. The prompt was to design a TV show poster about your identity, so I came up with a show about math and figure skating. It was used as an example for the class!"],
       tools: [],
       cover: "images/media/chicken-scratch-cover.jpg",
       image: "images/media/chicken-scratch.jpg",
