@@ -42,7 +42,69 @@ window.COLLECTION = {
     "Education": "sky"
   },
 
+  // Newest first: current projects by start date, then finished ones by end date.
   items: [
+    {
+      id: "count-me-in",
+      title: "Count Me In",
+      when: "Dec 2026 to present",
+      building: true,
+      tags: ["Education"],
+      short: "Math text game",
+      more: [
+        "I’m building Count Me In with a collaborator. It’s a multiplayer math game played over text."
+      ],
+      tools: [],
+      image: "images/projects/count-me-in.jpg",
+      imageAlt: "Two stitched felt chat bubbles on denim: 7 + 5 = ? and the answer, 12!",
+      links: []
+    },
+    {
+      id: "skating-choreography",
+      title: "Creativity Support Tools for Figure Skating Choreography",
+      when: "Aug 2026 to present",
+      building: true,
+      tags: ["Research", "UI/UX"],
+      short: "My senior thesis on creativity support tools for figure skating choreography",
+      more: [
+        "I reviewed research on creativity support tools, figure skating and dance to find gaps. From that I designed an exploratory study that involves interviewing choreographers and observing them work with skaters."
+      ],
+      tools: [],
+      image: "images/projects/skating-choreography.jpg",
+      imageAlt: "Legs and ice skates of a group of skaters lined up on the ice",
+      links: []
+    },
+    {
+      id: "toolkit-study",
+      title: "Visualization Toolkit Complexity Study",
+      when: "Jun 2026 to present",
+      building: true,
+      tags: ["Research", "Analysis"],
+      short: "User study comparing how people experience data visualization toolkits",
+      more: [
+        "This study is still in progress, so this is preliminary information only. It looks at user experience, cognitive load and code complexity.",
+        "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
+      ],
+      tools: [],
+      image: "images/projects/toolkit-study.jpg",
+      imageAlt: "A bar chart of counts for the letters A to I, beside the D3 code that draws it",
+      links: "none"
+    },
+    {
+      id: "judge-website",
+      title: "Skating Judge Website",
+      when: "Dec 2025 to present",
+      building: true,
+      tags: ["Front end"],
+      short: "I’m also a judge!",
+      more: [
+        "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
+      ],
+      tools: [],
+      image: "images/projects/judge-website.jpg",
+      imageAlt: "A stitched felt checklist and an ice skate patch on denim",
+      links: []
+    },
     {
       id: "study-skills",
       title: "Study Skills Website",
@@ -77,37 +139,6 @@ window.COLLECTION = {
       links: [{ label: "GitHub", url: "https://github.com/janemcarney/Movie-Dataset" }]
     },
     {
-      id: "toolkit-study",
-      title: "Visualization Toolkit Complexity Study",
-      when: "Jun 2026 to present",
-      building: true,
-      tags: ["Research", "Analysis"],
-      short: "User study comparing how people experience data visualization toolkits",
-      more: [
-        "This study is still in progress, so this is preliminary information only. It looks at user experience, cognitive load and code complexity.",
-        "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
-      ],
-      tools: [],
-      image: "images/projects/toolkit-study.jpg",
-      imageAlt: "A bar chart of counts for the letters A to I, beside the D3 code that draws it",
-      links: "none"
-    },
-    {
-      id: "skating-choreography",
-      title: "Creativity Support Tools for Figure Skating Choreography",
-      when: "Aug 2026 to present",
-      building: true,
-      tags: ["Research", "UI/UX"],
-      short: "My senior thesis on creativity support tools for figure skating choreography",
-      more: [
-        "I reviewed research on creativity support tools, figure skating and dance to find gaps. From that I designed an exploratory study that involves interviewing choreographers and observing them work with skaters."
-      ],
-      tools: [],
-      image: "images/projects/skating-choreography.jpg",
-      imageAlt: "Legs and ice skates of a group of skaters lined up on the ice",
-      links: []
-    },
-    {
       id: "wall-displays",
       title: "Interactive Wall Displays for Makerspaces",
       when: "Aug 2024 to May 2025",
@@ -123,36 +154,6 @@ window.COLLECTION = {
       image2: "images/projects/wall-hexagons.jpg",
       image2Alt: "Eleven hexagon tiles in wood and clear acrylic, fitted together on a wooden board",
       links: "none"
-    },
-    {
-      id: "count-me-in",
-      title: "Count Me In",
-      when: "Dec 2026 to present",
-      building: true,
-      tags: ["Education"],
-      short: "Math text game",
-      more: [
-        "I’m building Count Me In with a collaborator. It’s a multiplayer math game you play over text."
-      ],
-      tools: [],
-      image: "images/projects/count-me-in.jpg",
-      imageAlt: "Two stitched felt chat bubbles on denim: 7 + 5 = ? and the answer, 12!",
-      links: []
-    },
-    {
-      id: "judge-website",
-      title: "Skating Judge Website",
-      when: "Dec 2025 to present",
-      building: true,
-      tags: ["Front end"],
-      short: "I’m also a judge!",
-      more: [
-        "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
-      ],
-      tools: [],
-      image: "images/projects/judge-website.jpg",
-      imageAlt: "A stitched felt checklist and an ice skate patch on denim",
-      links: []
     }
   ]
 };
