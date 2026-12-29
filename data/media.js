@@ -5,6 +5,7 @@
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
      role         optional: what you did, such as "Filmmaker". Shows under the title.
+     awards       optional: a list. The card shows the first one, the pop-up shows them all.
      images       optional: several photos for the pop-up, each { src, alt }.
      placeholder  true hides the piece from the page. The examples below use it.
                   Fill one in, then delete this line and it appears.
@@ -53,6 +54,11 @@ window.COLLECTION = {
       tags: ["Video editing"],
       short: "Short film with 16 high schoolers for AAPI Month",
       more: ["I filmed and edited this short film, inspired by Asian American Pacific Islander (AAPI) Month. In it, 16 high schoolers share their experiences."],
+      awards: [
+        "Greg Harris Film Festival Audience Choice Award (2023)",
+        "All American High School Film Festival Official Selection (2022)",
+        "Student World Impact Film Festival Nominee (2023)"
+      ],
       tools: ["Adobe Premiere Pro"],
       image: "images/media/being-asian-is-fun.jpg",
       imageAlt: "The title Being Asian is Fun over a grid of the students in the film",
@@ -81,6 +87,7 @@ window.COLLECTION = {
       tags: ["Video editing"],
       short: "My own interpretation of the prompt “The Meal”",
       more: ["I filmed and edited this video."],
+      awards: ["Greg Harris Film Festival Best Editing (2023)"],
       tools: ["Adobe Premiere Pro"],
       image: "images/media/the-meal.jpg",
       imageAlt: "A person in bed under deep blue light",
