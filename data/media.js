@@ -117,6 +117,7 @@ window.COLLECTION = {
       short: "Photos I’ve taken at live shows",
       more: [],
       tools: [],
+      cover: "images/media/concert-cover.jpg",
       image: "images/media/concert-1.jpg",
       imageAlt: "A singer in silhouette, leaning into a microphone under blue stage lights",
       images: [
