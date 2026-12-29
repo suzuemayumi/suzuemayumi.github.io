@@ -1,0 +1,175 @@
+/* Homepage pocket. Every object sits on a 1200 x 1400 stage, and the numbers
+   below are stage units: --x and --y (top left corner), --w and --h (size).
+   To replace an object, save a new image over the file in assets/pocket/. */
+
+body { background: var(--denim-flat) center top / clamp(300px, 34vw, 480px) var(--denim); }
+main { position: relative; overflow: hidden; }
+
+.stage {
+  --stage: min(100vw, (100vh - 92px), 1200px);
+  --u: calc(var(--stage) / 1200);
+  position: relative;
+  isolation: isolate;
+  width: calc(1200 * var(--u));
+  height: calc(1400 * var(--u));
+  margin: 0 auto;
+}
+@supports (height: 1svh) { .stage { --stage: min(100vw, (100svh - 92px), 1200px); } }
+@media (orientation: landscape) and (max-height: 600px) { .stage { --stage: min(100vw, 620px); } }
+/* Phones: let the pocket fill the width, and centre it in the space that is left. */
+@media (orientation: portrait) and (max-width: 600px) {
+  main { display: flex; flex: 1; align-items: center; }
+  .stage { --stage: 109vw; margin-inline: -4.5vw; flex: none; }
+}
+
+.pocket, .art { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.pocket {
+  --x: 100; --y: 520; --w: 1000; --h: 860;
+  z-index: 4;
+  background: center / 100% 100% no-repeat url(../assets/pocket/pocket-light.webp);
+  filter: drop-shadow(0 0 calc(5 * var(--u)) rgb(12 18 45 / .42)) drop-shadow(0 calc(4 * var(--u)) calc(6 * var(--u)) rgb(12 18 45 / .36));
+}
+[data-wash="dark"] .pocket { background-image: url(../assets/pocket/pocket-dark.webp); }
+
+.object { color: inherit; text-decoration: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }
+.object:focus-visible { outline: none; }
+.art { rotate: var(--tilt); transition: translate .3s ease; filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
+.art > img { display: block; width: 100%; height: 100%; }
+
+.receipt .art { --x: 120; --y: 150; --w: 340; --h: 720; --tilt: -6deg; z-index: 3; }
+.strip .art { --x: 798; --y: 222; --w: 272; --h: 433; --tilt: 6deg; z-index: 1; }
+.camera .art { --x: 440; --y: 342; --w: 430; --h: 275; --tilt: -3deg; z-index: 2; }
+.earphones .art { --x: 152; --y: 510; --w: 400; --h: 640; --tilt: 0deg; z-index: 5; transform-origin: 48% 9%; pointer-events: none; }
+.patch .art { --x: 440; --y: 745; --w: 600; --h: 400; --tilt: -4deg; z-index: 5; }
+/* The clickable part of the earphones starts below the pocket's edge, so it doesn't cover the receipt or camera. */
+.earphones .hit { position: absolute; inset: 11% 0 0; pointer-events: auto; }
+
+/* Name tags */
+.tag {
+  position: absolute; z-index: 10;
+  left: calc(var(--tx) * var(--u)); top: calc(var(--ty) * var(--u));
+  translate: -50% 0;
+  padding: .5em .85em .4em;
+  background: var(--meringue); color: var(--blueberry);
+  border: 2px solid var(--strawberry);
+  box-shadow: 0 2px 5px rgb(12 18 45 / .35);
+  font: 700 clamp(.8125rem, calc(30 * var(--u)), 1.35rem)/1.1 var(--font-type);
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .15s, transform .15s;
+}
+.receipt .tag { --tx: 262; --ty: 385; }
+.strip .tag { --tx: 945; --ty: 425; }
+@media (max-width: 600px) { .strip .tag { --tx: 900; --ty: 285; } }
+.camera .tag { --tx: 655; --ty: 485; }
+.earphones .tag { --tx: 340; --ty: 1105; }
+.patch .tag { --tx: 690; --ty: 1060; }
+.object:focus-visible .tag, .object:active .tag { opacity: 1; transform: none; }
+.object:focus-visible .tag { outline: 3px solid var(--blueberry); outline-offset: 3px; background: #fff; }
+
+/* Without a mouse there is no hover, so the tags always show. */
+@media (hover: none), (pointer: coarse) { .tag { opacity: 1; transform: none; } }
+
+/* Receipt corner */
+.receipt img { clip-path: inset(41.4% 0 0); }
+/* The peel is 7 pictures in one file. Each <i> is parked on its own picture and never moves;
+   js/site.js only switches which one is visible, so the words on the receipt can't slide. */
+.peel { position: absolute; inset: 0 0 auto; height: calc(300 * var(--u)); }
+.peel i { position: absolute; inset: 0; visibility: hidden; background: url(../assets/pocket/receipt-peel.webp) 0 0 / 100% 700% no-repeat; }
+.peel i.on { visibility: visible; }
+.peel i:nth-child(2) { background-position: 0 calc(100% * 1 / 6); }
+.peel i:nth-child(3) { background-position: 0 calc(100% * 2 / 6); }
+.peel i:nth-child(4) { background-position: 0 calc(100% * 3 / 6); }
+.peel i:nth-child(5) { background-position: 0 calc(100% * 4 / 6); }
+.peel i:nth-child(6) { background-position: 0 calc(100% * 5 / 6); }
+.peel i:nth-child(7) { background-position: 0 calc(100% * 6 / 6); }
+
+/* Camera flash and the photo it takes, like an old film clip: a bright white burst with
+   blurred streaks that pops twice and fades in uneven steps, with film grain around the camera (.camera::after). */
+.flash {
+  position: absolute; z-index: 9; left: calc(558 * var(--u)); top: calc(380 * var(--u));
+  width: calc(520 * var(--u)); height: calc(520 * var(--u)); translate: -50% -50%;
+  border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, #fff 0 13%, rgb(255 255 255 / .94) 20%, rgb(250 251 254 / .62) 34%, rgb(242 244 250 / .28) 54%, rgb(236 239 246 / .09) 76%, transparent);
+}
+.flash::before {
+  content: ""; position: absolute; inset: -8%; rotate: -12deg; opacity: .8; filter: blur(calc(2 * var(--u)));
+  background: radial-gradient(50% 1.9% at center, #fff 25%, transparent), radial-gradient(1.7% 40% at center, #fff 25%, transparent);
+}
+.camera::after {
+  content: ""; position: absolute; z-index: 8; opacity: 0; pointer-events: none;
+  left: calc(620 * var(--u)); top: calc(440 * var(--u)); width: calc(620 * var(--u)); height: calc(560 * var(--u)); translate: -50% -50%;
+  -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .25 0 0 0 0 .28 0 0 0 2.6 -1.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
+    rgb(246 247 250 / .42);
+}
+/* Lens shutter: six metal blades that close over the glass and open again as the flash fires.
+   Each blade is a wedge; sliding it sideways opens a six-sided hole in the middle. */
+.shutter { position: absolute; left: 68.1%; top: 53.75%; width: 23.6%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; opacity: 0; pointer-events: none; }
+.shutter::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 calc(2 * var(--u)) calc(9 * var(--u)) rgb(5 6 12 / .75); }
+.shutter i {
+  position: absolute; left: -50%; top: 50%; width: 200%; height: 200%; transform-origin: 50% 0; transform: rotate(var(--a)) translateX(31%);
+  clip-path: polygon(50% 0, 100% 86.6%, 100% 100%, 0 100%, 0 86.6%);
+  background: linear-gradient(90deg, #a9adb8 34%, #7a7e8a 42%, #4a4e59 52%, #23262e 64%);
+}
+.shutter i:nth-child(1) { --a: 0deg; } .shutter i:nth-child(2) { --a: 60deg; } .shutter i:nth-child(3) { --a: 120deg; }
+.shutter i:nth-child(4) { --a: 180deg; } .shutter i:nth-child(5) { --a: 240deg; } .shutter i:nth-child(6) { --a: 300deg; }
+.snapshot { position: absolute; z-index: -1; left: 20%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .16s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
+.snapshot::before { content: ""; display: block; height: 100%; background: url(../assets/pocket/snapshot.webp) center / cover; }
+
+@media (hover: hover) {
+  .object:hover .tag { opacity: 1; transform: none; }
+}
+/* One rule for mouse hover and one for keyboard focus, so touch screens don't get stuck mid-animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .strip:focus-visible .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
+  .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
+  .camera:focus-visible .shutter { animation: shutter .3s step-end; }
+  .camera:focus-visible .shutter i { animation: blade .3s ease-in-out; }
+  .camera:focus-visible .flash { animation: flash .8s .08s step-end; }
+  .camera:focus-visible::after { animation: film .8s .08s step-end; }
+  .camera:focus-visible .snapshot { translate: 0 -68%; }
+  .patch:focus-visible .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
+  .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .strip:hover .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
+  .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
+  .camera:hover .shutter { animation: shutter .3s step-end; }
+  .camera:hover .shutter i { animation: blade .3s ease-in-out; }
+  .camera:hover .flash { animation: flash .8s .08s step-end; }
+  .camera:hover::after { animation: film .8s .08s step-end; }
+  .camera:hover .snapshot { translate: 0 -68%; }
+  .patch:hover .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
+  .earphones:hover .art { animation: sway 1.5s ease-in-out; }
+}
+@keyframes shutter { 0%, 100% { opacity: 1; } }
+@keyframes blade { 0% { transform: rotate(calc(var(--a) - 35deg)) translateX(31%); } 30%, 48% { transform: rotate(var(--a)) translateX(0); } 100% { transform: rotate(calc(var(--a) - 35deg)) translateX(31%); } }
+@keyframes flash { 0% { opacity: .7; scale: .6; } 7% { opacity: 1; scale: 1.04; } 20% { opacity: .55; scale: .94; } 28% { opacity: .9; scale: 1.02; } 42% { opacity: .6; } 54% { opacity: .4; } 66% { opacity: .22; } 80% { opacity: .1; } 100% { opacity: 0; scale: 1; } }
+@keyframes film { 0% { opacity: .3; background-position: 0 0; } 8% { opacity: .62; background-position: 70px 40px, 0 0; } 20% { opacity: .38; background-position: -40px 90px, 0 0; } 30% { opacity: .5; background-position: 110px -60px, 0 0; } 42% { opacity: .38; background-position: 20px 130px, 0 0; } 54% { opacity: .28; background-position: -90px 10px, 0 0; } 66% { opacity: .18; background-position: 50px 70px, 0 0; } 80% { opacity: .09; background-position: 0 -40px, 0 0; } 100% { opacity: 0; } }
+@keyframes patch-bounce { 45% { scale: 1.03; } 100% { scale: 1; } }
+@keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
+
+/* Shadows. At rest the patch lies flat on the denim. On hover every object lifts,
+   and its shadow turns violet and drops further away. */
+.object .art, .camera img { transition: translate .3s ease, filter .3s ease; }
+.patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)) drop-shadow(0 0 0 rgb(12 18 45 / 0)); }
+/* The camera's shadow is on its image, so the flash and the photo behind it don't cast one. */
+.camera .art { filter: none; }
+.camera img { filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
+.object:focus-visible:not(.camera) .art, .camera:focus-visible img { filter: var(--lifted); }
+.stage { --glow: 104 78 205; --lifted: drop-shadow(calc(4 * var(--u)) calc(7 * var(--u)) calc(6 * var(--u)) rgb(var(--glow) / .4)) drop-shadow(calc(12 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) rgb(var(--glow) / .36)); }
+[data-wash="dark"] .stage { --glow: 150 128 255; }
+@media (hover: hover) { .object:hover:not(.camera) .art, .camera:hover img { filter: var(--lifted); } }
+
+/* Side seams on wide screens */
+@media (min-width: 1150px) {
+  main::before, main::after {
+    content: ""; position: absolute; inset: 0 auto 0 5vw; width: 36px;
+    background: var(--stitch);
+    -webkit-mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y, url(../assets/stitch-line-down.webp) 18px -610px / 18px 1640px repeat-y;
+    mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y, url(../assets/stitch-line-down.webp) 18px -610px / 18px 1640px repeat-y;
+  }
+  main::after { inset: 0 5vw 0 auto; }
+}

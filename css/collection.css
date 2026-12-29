@@ -1,0 +1,183 @@
+/* Projects and Media pages. Colors and fonts come from css/site.css. */
+
+.cx-main, .cx-pop { font-family: var(--font-body); color: var(--ink); line-height: 1.55; }
+.cx-main ul, .cx-pop ul { list-style: none; margin: 0; padding: 0; }
+.cx-main p, .cx-pop p { margin: 0; }
+
+.cx-intro { max-width: 60ch; margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1.0625rem; }
+
+/* ---- Tag colors: change one here and it changes everywhere ---- */
+[data-color] { --tag: #56607a; --on-tag: #fff; }
+[data-color="red"] { --tag: #a5231c; }
+[data-color="blue"] { --tag: #2c3f70; }
+[data-color="violet"] { --tag: #8089d2; --on-tag: #141d38; }
+[data-color="pink"] { --tag: #e9b3bf; --on-tag: #4a1220; }
+[data-color="green"] { --tag: #2f6650; }
+[data-color="gold"] { --tag: #e0b24f; --on-tag: #3a2700; }
+[data-color="teal"] { --tag: #1f6673; }
+[data-color="plum"] { --tag: #6b3a6e; }
+[data-color="sky"] { --tag: #b9d2ee; --on-tag: #1b2a52; }
+
+/* Woven clothing labels */
+.cx-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.cx-tag {
+  padding: .22rem .6rem; border-radius: 2px; background: var(--tag); color: var(--on-tag);
+  font-size: .8125rem; font-weight: 600; line-height: 1.35;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22);
+}
+
+/* ---- Filter ---- */
+.cx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 1.5rem; }
+.cx-filter { display: flex; align-items: center; gap: .75rem; font: 700 1rem/1.2 var(--font-type); }
+.cx-filter[data-color="all"] { --tag: var(--stitch); }
+.cx-select-wrap { position: relative; display: inline-flex; }
+.cx-select-wrap::before { /* stitching */
+  content: ""; position: absolute; inset: 4px; z-index: 1; border: 2px dashed var(--tag); border-radius: 3px; pointer-events: none;
+}
+.cx-select-wrap::after { /* arrow */
+  content: ""; position: absolute; right: 1.15rem; top: 50%; width: .5rem; height: .5rem; margin-top: -.4rem;
+  border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); pointer-events: none;
+}
+.cx-select {
+  -webkit-appearance: none; appearance: none; min-height: 48px; max-width: 100%; padding: .4rem 2.75rem .4rem 1.1rem;
+  border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer;
+  box-shadow: 0 1px 3px rgb(20 29 56 / .28);
+}
+.cx-select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* Dark tag colors need lighter stitches to show up on dark cloth. */
+[data-wash="dark"] .cx-filter:not([data-color="all"]) .cx-select-wrap::before { border-color: color-mix(in srgb, var(--tag) 50%, white); }
+
+/* ---- Cards ---- */
+.cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr)); gap: 1.75rem; }
+.cx-card {
+  position: relative; display: flex; flex-direction: column; padding: .7rem .7rem 0;
+  background: var(--paper); border-radius: 4px; box-shadow: 0 2px 7px rgb(20 29 56 / .26);
+}
+.cx-card[hidden] { display: none; }
+.cx-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1rem .4rem 1.1rem; }
+.cx-title { margin: 0; font: 700 1.25rem/1.25 var(--font-type); color: var(--ink); text-wrap: wrap; }
+.cx-body .cx-tags { margin-top: auto; padding-top: .35rem; }
+/* Awards: a red star before each one. */
+.cx-awards { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; font-weight: 600; line-height: 1.4; }
+.cx-awards li { position: relative; padding-left: 1.4rem; }
+.cx-awards li::before { content: "\2605" / ""; position: absolute; left: 0; color: var(--accent); }
+.cx-when:empty, .cx-tags:empty { display: none !important; }
+.cx-when { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; color: var(--ink-soft); font-size: .875rem; }
+.cx-draft { padding: .1rem .5rem; border-radius: 3px; background: var(--ink); color: var(--paper); font-weight: 600; }
+
+/* The title is the button; its hit area covers the whole card. */
+.cx-open {
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.cx-open::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+.cx-open:focus { outline: none; }
+.cx-open:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (hover: hover) {
+  .cx-card:hover .cx-open { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+}
+
+/* ---- Picture, or a sewn fabric swatch until there is one ---- */
+.cx-pic {
+  position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px;
+  background-color: #6f8fb8;
+}
+.cx-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cx-pic[data-fabric="0"] {
+  background: center / 420px url(../assets/pocket/denim-light.webp);
+}
+.cx-pic[data-fabric="1"] {
+  background: repeating-linear-gradient(90deg, rgb(165 35 28 / .62) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(0deg, rgb(165 35 28 / .62) 0 14px, transparent 14px 28px), #f6f1ea;
+}
+.cx-pic[data-fabric="2"] {
+  background: center / 420px url(../assets/pocket/denim-dark.webp);
+}
+.cx-pic[data-fabric="3"] {
+  background: radial-gradient(circle, #f3f0ff 0 3.5px, transparent 4px) 0 0 / 26px 26px,
+    radial-gradient(circle, #f3f0ff 0 3.5px, transparent 4px) 13px 13px / 26px 26px, #7780c9;
+}
+.cx-pic:not(:has(img))::before { content: ""; position: absolute; inset: 9px; border: 2px dashed #fff; border-radius: 3px; opacity: .85; }
+.cx-pic[data-fabric="1"]:not(:has(img))::before { border-color: #2c3f70; }
+.cx-pic-label {
+  position: relative; padding: .4rem .85rem; background: #f8f5ee; color: #22305a; border-radius: 2px;
+  font: 700 .875rem/1.3 var(--font-type); box-shadow: 0 1px 3px rgb(0 0 0 / .4);
+}
+
+/* A red star on the corner of an award winner's picture. */
+.cx-badge { position: absolute; top: .4rem; left: .4rem; width: 2.1rem; height: 2.1rem; filter: drop-shadow(0 1px 2px rgb(10 15 35 / .5)); }
+.cx-badge svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cx-badge path, .cx-key path { fill: #a5231c; stroke: #fbfaf5; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+
+/* What the star means, across from the intro line. */
+.cx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; margin-bottom: 1.25rem; }
+.cx-top .cx-intro { margin: 0; }
+.cx-key { display: flex; align-items: center; gap: .45rem; margin: 0; color: var(--ink-soft); font: 600 .9375rem/1.4 var(--font-body); }
+.cx-key svg { width: 1.35rem; height: 1.35rem; overflow: visible; }
+
+/* Media cards are video shaped, so thumbnails show whole. */
+.cx-prints .cx-pic { aspect-ratio: 16 / 9; }
+
+/* ---- Pop-up ---- */
+.cx-locked { overflow: hidden; }
+.cx-pop {
+  width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+  margin: auto; padding: 0 1rem 1rem; overflow-y: auto; overscroll-behavior: contain;
+  border: 0; border-radius: 6px; background: var(--paper); box-shadow: 0 18px 50px rgb(10 15 35 / .5);
+}
+.cx-pop:focus, .cx-pop:focus-visible { outline: none; }
+:root[data-wash="dark"] .cx-pop { --close: #f2766b; }
+.cx-pop::backdrop { background: rgb(18 26 52 / .68); }
+.cx-pop[open] { animation: cx-in .2s ease-out; }
+@keyframes cx-in { from { opacity: 0; transform: translateY(12px); } }
+/* A plain X in its own strip above the picture. The strip stays put while the pop-up scrolls. */
+.cx-pop-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; margin: 0 -.65rem; background: var(--paper); }
+.cx-close {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 4px; background: none; color: var(--close, #a5231c); cursor: pointer;
+}
+.cx-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* Just the X, never a box. With a keyboard, a bolder X shows it is selected. */
+.cx-close:focus, .cx-close:focus-visible { outline: none; }
+.cx-close svg { transition: scale .15s; }
+.cx-close:hover svg, .cx-close:focus-visible svg { scale: 1.3; }
+.cx-pop .cx-pic { aspect-ratio: 16 / 7; }
+.cx-pop .cx-pic:has(img) { aspect-ratio: auto; background: none; }
+.cx-pop .cx-pic img { position: static; height: auto; max-height: 60vh; object-fit: contain; }
+/* Two pictures: a 3:2 one and a square one, side by side at the same height; stacked on phones. */
+.cx-pop .cx-pair { display: grid; grid-template-columns: 3fr 2fr; gap: .6rem; }
+.cx-pop .cx-pair img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center; border-radius: 2px; }
+.cx-pop .cx-pair img + img { aspect-ratio: 1; }
+/* A photo set: two across, each photo whole. */
+.cx-pop .cx-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.cx-pop .cx-gallery img { width: 100%; max-height: none; border-radius: 2px; }
+.cx-video { aspect-ratio: 16 / 9; background: #000; }
+.cx-video > * { display: block; width: 100%; height: 100%; border: 0; }
+.cx-pop-text { display: grid; gap: .9rem; padding: 1.35rem .75rem .75rem; }
+.cx-pop-text h2 { margin: 0; font: 700 1.6rem/1.2 var(--font-type); color: var(--ink); text-wrap: balance; }
+/* Title and tags on the left; dates on the right. */
+.cx-pop-head { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "title when" "tags when"; gap: .6rem 1.5rem; align-items: start; }
+.cx-pop-head h2 { grid-area: title; }
+.cx-pop-head .cx-when { grid-area: when; flex-direction: column; align-items: flex-end; gap: .4rem; padding-top: .45rem; }
+.cx-pop-head .cx-tags { grid-area: tags; margin: 0; padding: 0; }
+.cx-pop-text > p { max-width: 65ch; }
+.cx-photo { display: block; width: 100%; height: auto; border-radius: 3px; }
+.cx-links { display: flex; flex-wrap: wrap; gap: .7rem; }
+.cx-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.1rem; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent); font: 700 .9375rem/1.2 var(--font-type); text-decoration: none;
+}
+.cx-links a:hover { text-decoration: underline; }
+.cx-nolinks { color: var(--ink-soft); font-size: .9375rem; }
+
+@media (max-width: 40rem) {
+  .cx-pop { padding: 0 .7rem .7rem; }
+  .cx-pop-top { margin: 0 -.5rem; }
+  .cx-pop .cx-pair { grid-template-columns: 1fr; }
+  .cx-pop-text { padding: 1.1rem .4rem .6rem; }
+  .cx-pop-head { grid-template-columns: 1fr; grid-template-areas: "title" "when" "tags"; gap: .5rem; }
+  .cx-pop-head .cx-when { flex-direction: row; align-items: center; justify-content: flex-start; padding: 0; gap: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-pop[open] { animation: none; }
+}

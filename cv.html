@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-wash="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV | Mayumi Suzue-Pan</title>
+  <meta name="description" content="CV of Mayumi Suzue-Pan: education, research, awards, experience, teaching and leadership.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Choose the wash before the page paints: the saved choice, or the device's dark mode setting.
+    (function () {
+      var wash;
+      try { wash = localStorage.getItem('wash'); } catch (e) {}
+      if (wash !== 'light' && wash !== 'dark') wash = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.wash = wash;
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <button class="icon-button menu-open" type="button" aria-haspopup="dialog" aria-label="Menu">
+        <svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="var(--bar-stitch)" stroke-width="3" stroke-linecap="round"><path d="M3 6h22M3 14h22M3 22h22"/></svg>
+      </button>
+      <a class="logo" href="/" aria-label="MSP, homepage"><img src="/assets/logo/m.webp" alt="" width="54" height="54"><img src="/assets/logo/s.webp" alt="" width="54" height="54"><img src="/assets/logo/p.webp" alt="" width="54" height="54"></a>
+      <button class="icon-button wash-toggle" type="button" hidden><span class="text">Dark wash</span><span class="swatch" aria-hidden="true"></span></button>
+    </div>
+    <div class="stitch"></div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <div class="menu-top">
+      <button class="icon-button menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l16 16M22 6L6 22"/></svg></button>
+    </div>
+    <nav aria-label="Main"><ul>
+      <li><a href="/about.html">About Me</a></li>
+      <li><a href="/cv.html" aria-current="page">CV</a></li>
+      <li><a href="/projects.html">Projects</a></li>
+      <li><a href="/media.html">Media Portfolio</a></li>
+      <li><a href="/contact.html">Contact Me</a></li>
+    </ul></nav>
+  </dialog>
+  <noscript><nav class="no-script-nav" aria-label="Main"><a href="/about.html">About Me</a><a href="/cv.html">CV</a><a href="/projects.html">Projects</a><a href="/media.html">Media Portfolio</a><a href="/contact.html">Contact Me</a></nav></noscript>
+
+  <div class="page-title"><h1>CV</h1>
+    <!-- Patches on the title. Sizes and positions are in css/site.css under "Patches". -->
+    <div class="patches patches-cv" aria-hidden="true"><img class="patch-main" src="/assets/trims/patch-cap.webp" alt="" width="333" height="241"><img class="patch-b" src="/assets/trims/heart-sequin.webp" alt="" width="260" height="225"><img class="patch-c" src="/assets/trims/gem-square.webp" alt="" width="200" height="200"></div>
+  </div>
+  <main id="main" class="page">
+    <div class="cv-actions"><a class="button" href="/assets/Mayumi-Suzue-Pan-CV.pdf" download aria-label="Download CV as a PDF">Download</a></div>
+    <article class="cv">
+      <h2>Education</h2>
+      <div class="entry"><div class="entry-head"><h3>University of Illinois, Champaign, IL</h3><span class="dates">Aug 2024 – Present</span></div><p class="where">B.S. in Computer Science, Minors in Statistics and Critical Film Production, Certificate in Data Science</p><ul>
+        <li>GPA: 4.00</li>
+        <li>Senior Thesis advisor: Sarah Sterman, PhD</li>
+        <li>Selected Coursework: Applied Machine Learning, Computing Education, Data Science Exploration, Data Structures, HCI Applied to Games and Education, System Programming</li>
+      </ul></div>
+      <h2>Research Experience</h2>
+      <div class="entry"><div class="entry-head"><h3>Creativity Support Tools for Figure Skating Choreography (Senior Thesis)</h3><span class="dates">Aug 2026 – Present</span></div><p class="where">Undergraduate Researcher, University of Illinois Urbana-Champaign</p><ul>
+        <li>Reviewed literature on creativity support tools, figure skating, and dance to identify research gaps</li>
+        <li>Designed research questions and an exploratory study involving choreographer interviews and observations of choreographer-skater pairs</li>
+      </ul></div>
+      <div class="entry"><div class="entry-head"><h3>Study Skills Website</h3><span class="dates">Aug 2025 – Present</span></div><p class="where">Undergraduate Researcher, University of Illinois Urbana-Champaign</p><ul>
+        <li>Developed Python scripts to clean, merge, and analyze student interaction data across exams in multiple computer science courses</li>
+        <li>Built an instructor dashboard using HTML, CSS, JavaScript, and Python to visualize study behaviors</li>
+        <li>Analyzed student study strategies (spacing and reflection) to inform improvements to the study interface</li>
+      </ul></div>
+      <div class="entry"><div class="entry-head"><h3>Interactive Wall Displays for Makerspaces</h3><span class="dates">Aug 2024 – May 2025</span></div><p class="where">Undergraduate Researcher, University of Illinois Urbana-Champaign</p><ul>
+        <li>Created and refined interactive wall display prototypes to foster community in makerspaces</li>
+        <li>Fabricated modular tiles using laser cutting, 3D printing, CAD modeling, and soldering</li>
+        <li>Programmed Arduino microcontrollers to control LEDs, text displays, and communication between tiles</li>
+      </ul></div>
+      <div class="entry"><div class="entry-head"><h3>Visualization Toolkit Complexity Study</h3><span class="dates">Jun 2026 – Present</span></div><p class="where">DUB REU Researcher, University of Washington</p><ul>
+        <li>Redesigned and piloted a comparative user study of visualization toolkits</li>
+        <li>Conducted a user study involving 39 participants across pilot and main studies to evaluate user experience, cognitive load, and code complexity</li>
+        <li>Reviewed literature on code complexity and cognitive load metrics for evaluating visualization toolkits</li>
+      </ul></div>
+      <div class="entry"><div class="entry-head"><h3>Movie Dataset</h3><span class="dates">Jun 2026 – Aug 2026</span></div><p class="where">DUB REU Researcher, University of Washington</p><ul>
+        <li>Constructed and validated a dataset of over 11,000 movies that supported a research presentation at Google, with plans to expand it to over one million movies for public release</li>
+        <li>Built a Python data collection pipeline integrating web scraping, APIs, and datasets from TMDB, Rotten Tomatoes, Wikidata, and IMDb</li>
+        <li>Cleaned data, matched records across sources, identified duplicates, and used LLMs to complete metadata</li>
+      </ul></div>
+      <h2>Presentations and Posters</h2>
+      <ul class="rows">
+        <li><span>Understanding Cognitive Load and User Preferences Across Data Visualization Toolkits. DUB REU Research Symposium, University of Washington</span><span class="dates">Aug 2026</span></li>
+        <li><span>Study Skills. Undergraduate Research Symposium, UIUC</span><span class="dates">Apr 2026</span></li>
+        <li><span>Study Skills. Trick or Research, UIUC</span><span class="dates">Nov 2025</span></li>
+        <li><span>Community-Building Wall Displays in Makerspaces. Undergraduate Research Symposium, UIUC</span><span class="dates">Apr 2025</span></li>
+        <li><span>Community-Building Wall Displays in Makerspaces. Trick or Research, UIUC</span><span class="dates">Nov 2024</span></li>
+      </ul>
+      <h2>Awards, Honors, and Fellowships</h2>
+      <ul class="rows">
+        <li><span>Teach for America Ignite Fellowship</span><span class="dates">Jan 2027 – Present</span></li>
+        <li><span>James N. Snyder Award for Scholastic Achievement</span><span class="dates">May 2026</span></li>
+        <li><span>We CU Community Engaged Scholar</span><span class="dates">May 2026</span></li>
+        <li><span>Outstanding Program Award, Diversity &amp; Social Justice Education (awarded to SKATE for Girls)</span><span class="dates">Apr 2026</span></li>
+        <li><span>Strive Together Award, Women’s Resources Center (awarded to SKATE for Girls)</span><span class="dates">Mar 2026</span></li>
+        <li><span>Most Practical Communication Award (Sandia Data Challenge)</span><span class="dates">Nov 2025</span></li>
+        <li><span>Illinois Engineering Achievement Scholarship</span><span class="dates">Aug 2025</span></li>
+        <li><span>Best Editing Award (MACS 260 Film Project)</span><span class="dates">May 2025</span></li>
+        <li><span>Trailer Selected for Screening at Ebertfest (MACS 260)</span><span class="dates">Apr 2025</span></li>
+        <li><span>James Scholar Honors Program</span><span class="dates">Jan 2025 – Present</span></li>
+      </ul>
+      <h2>Leadership and Service</h2>
+      <div class="entry"><div class="entry-head"><h3>Founder and Executive Director</h3><span class="dates">Aug 2022 – Present</span></div><p class="where">SKATE (Solving Kinesthetically and Transforming Education) for Girls, Winnetka, IL</p><ul>
+        <li>Founded and currently lead a 501(c)(3) nonprofit organization integrating figure skating with STEM education to decrease the gender gap in STEM</li>
+        <li>Designed and implemented interdisciplinary curriculum combining math tutoring with kinesthetic learning</li>
+        <li>Launched programs in Wilmette, IL that served 43 unique students (with 19 repeat participants), resulting in a 58% average improvement in math scores and a 9.2/10 student satisfaction rating</li>
+        <li>Raised $15K+, partnered with schools, and established a UIUC chapter reaching 100+ girls in Urbana-Champaign</li>
+      </ul></div>
+      <div class="entry"><div class="entry-head"><h3>Undergraduate Research Assistant and CS Student Ambassador</h3><span class="dates">Aug 2024 – Sep 2026</span></div><p class="where">Illinois Computer Science Student Ambassadors/Research Scholars, Urbana, IL</p><ul>
+        <li>Mentored 4–5 undergraduates each semester on research opportunities and navigating the CS program</li>
+        <li>Spoke at student panels and recruitment events about the CS program and research opportunities for prospective and admitted students</li>
+        <li>Conducted individual phone outreach to admitted students, answering questions about student life</li>
+      </ul></div>
+      <ul class="rows">
+        <li><span>Engineering Outreach Bureau, STEMx Chair</span><span class="dates">Aug 2026 – Present</span></li>
+        <li><span>Tau Beta Pi Engineering Honor Society, Distinguished Active Member</span><span class="dates">Jan 2025 – Present</span></li>
+        <li><span>Women in Engineering Ambassador</span><span class="dates">Oct 2024 – Present</span></li>
+        <li><span>U.S. Figure Skating, Pre-Silver Singles Judge</span><span class="dates">Jul 2022 – Present</span></li>
+        <li><span>Women in Computer Science, Outreach Committee</span><span class="dates">Aug 2024 – May 2025</span></li>
+        <li><span>HackIllinois, Marketing Committee</span><span class="dates">Aug 2024 – May 2025</span></li>
+      </ul>
+      <h2>Teaching and Mentoring Experience</h2>
+      <ul class="rows">
+        <li><span>Course Assistant, HK 104: Skating Activities, University of Illinois, Champaign, IL</span><span class="dates">Fall 2025 &amp; Fall 2026</span></li>
+        <li><span>Learn-to-Skate Instructor, University of Illinois Campus Recreation, Champaign, IL</span><span class="dates">Aug 2024 – Present</span></li>
+        <li><span>Ice Skating Instructor, Wilmette Park District, Wilmette, IL</span><span class="dates">Oct 2021 – Present</span></li>
+        <li><span>Learn-to-Skate Assistant Coach, Kraken Community Iceplex, Seattle, WA</span><span class="dates">Jun 2026 – Aug 2026</span></li>
+        <li><span>Instructor, Mathnasium, Kenilworth, IL</span><span class="dates">Oct 2020 – Aug 2024</span></li>
+        <li><span>Teaching Assistant, Northwestern University Center for Talent Development, Evanston, IL</span><span class="dates">Jul 2024</span></li>
+      </ul>
+      <h2>Professional Experience</h2>
+      <div class="entry"><div class="entry-head"><h3>Marketing Analytics Intern</h3><span class="dates">May 2025 – Aug 2025</span></div><p class="where">ResMed, Remote</p><ul>
+        <li>Analyzed Google Analytics UTM data across 74 global domains and implemented a standardized naming convention, enabling consistent and scalable campaign performance measurement</li>
+        <li>Evaluated an existing Media Mix Model using three open-source frameworks (Robyn, Meridian, LightweightMMM) to identify model accuracy differences and optimize a $5M+ digital media budget</li>
+        <li>Developed a Python-based open-source app allowing marketers to simulate spend scenarios and visualize MMM coefficients, improving return on ad spend by 4% and reducing cost per lead by 6%</li>
+      </ul></div>
+      <div class="entry"><div class="entry-head"><h3>Software Development Intern</h3><span class="dates">Jun 2024 – Aug 2024</span></div><p class="where">MicroLink Devices, Niles, IL</p><ul>
+        <li>Resolved DevOps tickets, including implementing PHP- and JavaScript-based graphing features across 9 data analysis pages, using the D3 library for customizable color selection</li>
+        <li>Optimized SQL queries, reducing load times by ~30% and improving access to solar cell performance data</li>
+        <li>Examined Hall effect and external quantum efficiency measurements to assess solar cell defects and efficiency</li>
+      </ul></div>
+      <h2>Technical Skills</h2>
+      <p><strong>Languages:</strong> Python, Java, C++, C, PHP, SQL, HTML, CSS, JavaScript<br><strong>Libraries and Frameworks:</strong> Pandas, Matplotlib, Streamlit<br><strong>Tools:</strong> Git/GitHub, Jupyter Notebook, Visual Studio Code, LaTeX/Overleaf, Microsoft Office Suite<br><strong>Design and Media:</strong> Figma, Adobe Premiere Pro</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="stitch"></div>
+    <div class="bar">
+      <span>© <span data-year>2026</span> Mayumi Suzue-Pan</span>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/mayumi-suzue-pan/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.450 20.450h-3.560v-5.570c0-1.330-.020-3.040-1.850-3.040-1.850 0-2.140 1.450-2.140 2.940v5.670H9.350V9h3.410v1.560h.050c.480-.900 1.640-1.850 3.370-1.850 3.600 0 4.270 2.370 4.270 5.460zM5.340 7.430a2.060 2.060 0 1 1 0-4.130 2.060 2.060 0 0 1 0 4.130zM7.120 20.450H3.560V9h3.560z"/></svg></a>
+        <a href="https://github.com/suzuemayumi" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .300a12 12 0 0 0-3.800 23.400c.600.100.800-.300.800-.600v-2c-3.300.700-4-1.600-4-1.600-.600-1.400-1.400-1.800-1.400-1.800-1-.700.100-.700.100-.700 1.200 0 1.900 1.200 1.900 1.200 1 1.800 2.800 1.300 3.500 1 0-.800.400-1.300.700-1.600-2.700-.300-5.500-1.300-5.500-6 0-1.200.500-2.300 1.300-3.100-.200-.400-.600-1.600 0-3.200 0 0 1-.300 3.400 1.200a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.600 1.600.200 2.800 0 3.200.900.800 1.300 1.900 1.300 3.200 0 4.600-2.800 5.600-5.500 5.900.500.400.900 1 .900 2.200v3.300c0 .300.100.700.800.600A12 12 0 0 0 12 .300"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
