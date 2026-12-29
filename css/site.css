@@ -250,6 +250,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 @media (max-width: 600px) {
   .icon-button .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .site-header .bar { height: 78px; }
+  .stitch::before { -webkit-mask-size: 1366px 15px; mask-size: 1366px 15px; }
   .logo img { width: 62px; height: 62px; }
 }
 
@@ -272,4 +273,3 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   body, .cv { background: #fff; color: #000; }
   .cv { -webkit-mask: none; mask: none; }
 }
-  .stitch::before { -webkit-mask-size: 1366px 15px; mask-size: 1366px 15px; }
