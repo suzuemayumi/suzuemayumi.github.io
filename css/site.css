@@ -148,7 +148,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y;
 }
 .menu::backdrop { background: rgb(14 19 45 / .55); }
-.menu-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.menu-top { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
 .menu ul { list-style: none; margin: 0; padding: 0; }
 .menu li a {
   display: block; padding: .8rem 0;
