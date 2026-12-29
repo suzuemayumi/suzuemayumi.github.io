@@ -132,7 +132,7 @@ window.COLLECTION = {
       tags: ["Education"],
       short: "Math text game",
       more: [
-        "I’m building Count Me In with a collaborator. It is a math game for text messaging, in the spirit of GamePigeon."
+        "I’m building Count Me In with a collaborator. It’s a multiplayer math game you play over text."
       ],
       tools: [],
       image: "images/projects/count-me-in.jpg",
