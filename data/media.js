@@ -30,7 +30,7 @@ window.COLLECTION = {
       role: "Editor",
       tags: [],
       short: "Trailer for the 2025 Ebertfest films",
-      more: ["A trailer for Ebertfest 2025, edited from clips of the trailers for that year’s selected films. I made it for MACS 260 at the University of Illinois."],
+      more: ["A trailer for Ebertfest 2025, edited from clips of the trailers for that year’s selected films."],
       awards: ["Selected for screening at Ebertfest (2025)"],
       tools: [],
       image: "images/media/ebertfest-trailer.jpg",
@@ -45,8 +45,8 @@ window.COLLECTION = {
       role: "Co-Editor",
       tags: [],
       short: "Comedy inspired by game shows",
-      more: ["A fun comedy take on game shows, made for MACS 260 at the University of Illinois. I was one of two editors."],
-      awards: ["Best Editing Award in MACS 260 (2025)"],
+      more: ["A fun comedy take on game shows. I was one of two editors."],
+      awards: ["Best Editing Award in my Film Production class (2025)"],
       tools: [],
       image: "images/media/spill-your-secrets.jpg",
       imageAlt: "A person in a black blazer smiling with both arms raised",
@@ -81,7 +81,7 @@ window.COLLECTION = {
       short: "Comedy drama about a birthday brunch gone wrong",
       more: [
         "Two friends reveal their new relationship to their closest friends at a birthday brunch, and buried secrets and hidden resentments begin to surface.",
-        "I helped create this film for MACS 370 at the University of Illinois as co-cinematographer, then edited it."
+        "I helped create this film as co-cinematographer, then edited it."
       ],
       tools: [],
       image: "images/media/breakfast-table.jpg",
@@ -155,7 +155,7 @@ window.COLLECTION = {
       role: "Designer",
       tags: [],
       short: "TV show poster about my identity",
-      more: ["I made this poster for MACS 150 at the University of Illinois. The prompt was to design a TV show poster about your identity, so I came up with a show about math and figure skating. It was used as an example for the class!"],
+      more: ["I made this poster for a digital media class at the University of Illinois. The prompt was to design a TV show poster about your identity, so I came up with a show about math and figure skating. It was used as an example for the class!"],
       tools: [],
       cover: "images/media/chicken-scratch-cover.jpg",
       image: "images/media/chicken-scratch.jpg",
@@ -171,7 +171,7 @@ window.COLLECTION = {
       tags: [],
       short: "Infographic on how critics and audiences rate movies",
       more: [
-        "I made this infographic for MACS 203 at the University of Illinois, using my Movie Dataset. It explores how critic and audience ratings compare, and what that can tell us about the way we experience films."
+        "I made this infographic using my Movie Dataset. It explores how critic and audience ratings compare, and what that can tell us about the way we experience films."
       ],
       tools: ["Canva"],
       cover: "images/media/critics-audiences-cover.jpg",
@@ -189,7 +189,7 @@ window.COLLECTION = {
       tags: [],
       short: "Five years of Illinois Student Film Festival films in one place",
       more: [
-        "For MACS 366 at the University of Illinois, I built the Past Festivals section of the Illinois Student Film Festival website and uploaded every festival from 2021 through 2025.",
+        "I built the Past Festivals section of the Illinois Student Film Festival website and uploaded every festival from 2021 through 2025.",
         "I also updated the website for the Spring 2026 festival, and made how-to videos so future semesters can keep the archive going."
       ],
       tools: [],
