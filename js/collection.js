@@ -70,6 +70,7 @@
 
   function when(item) {
     return el("p", { "class": "cx-when" }, [
+      item.role ? el("span", { "class": "cx-role", text: item.role }) : null,
       item.when ? el("span", { text: item.when }) : null,
       item.draft ? el("span", { "class": "cx-draft", text: "Draft text" }) : null
     ]);

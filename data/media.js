@@ -1,9 +1,10 @@
 /* =====================================================================
    YOUR MEDIA: this is the only file you edit to change the Media page.
 
-   It works like data/projects.js, with two extra lines:
+   It works like data/projects.js, with a few extra lines:
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
+     role         optional: what you did, such as "Filmmaker". Shows under the title.
      images       optional: several photos for the pop-up, each { src, alt }.
      placeholder  true hides the piece from the page. The examples below use it.
                   Fill one in, then delete this line and it appears.
@@ -48,6 +49,7 @@ window.COLLECTION = {
       id: "being-asian-is-fun",
       title: "Being Asian is Fun",
       when: "",
+      role: "Filmmaker",
       tags: ["Video editing"],
       short: "Short film with 16 high schoolers for AAPI Month",
       more: ["I filmed and edited this short film, inspired by Asian American Pacific Islander (AAPI) Month. In it, 16 high schoolers share their experiences."],
@@ -61,6 +63,7 @@ window.COLLECTION = {
       id: "acrid",
       title: "Acrid",
       when: "",
+      role: "Filmmaker",
       tags: ["Video editing"],
       short: "Video about one randomly chosen dictionary word",
       more: ["I filmed and edited this video, which embodies and describes a randomly chosen dictionary word: acrid."],
@@ -74,6 +77,7 @@ window.COLLECTION = {
       id: "the-meal",
       title: "The Meal",
       when: "",
+      role: "Filmmaker",
       tags: ["Video editing"],
       short: "My own interpretation of the prompt “The Meal”",
       more: ["I filmed and edited this video."],
@@ -87,6 +91,7 @@ window.COLLECTION = {
       id: "growing-up-in-reverse",
       title: "Growing Up in Reverse",
       when: "",
+      role: "Editor",
       tags: ["Video editing"],
       short: "Short film played entirely in reverse",
       more: ["I made this film with videos from different parts of my life. The music is a piano version of “Runaway” by Kanye West and Pusha T."],
@@ -100,6 +105,7 @@ window.COLLECTION = {
       id: "jetty-ad",
       title: "Jetty Ad",
       when: "",
+      role: "Editor",
       tags: ["Video editing"],
       short: "Commercial made in 48 hours at a film festival",
       more: ["I edited this commercial in 48 hours at the All American High School Film Festival in New York City, as part of its Brand Marketing Challenge."],
