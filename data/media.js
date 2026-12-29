@@ -145,6 +145,41 @@ window.COLLECTION = {
       links: "none"
     },
     {
+      id: "critics-audiences",
+      title: "Critics vs. Audiences: Agree to Disagree",
+      when: "",
+      role: "Designer",
+      tags: [],
+      short: "Infographic on how critics and audiences rate movies",
+      more: [
+        "I made this infographic for MACS 203 at the University of Illinois, using my Movie Dataset. It explores how critic and audience ratings compare, and what that can tell us about the way we experience films."
+      ],
+      tools: ["Canva"],
+      cover: "images/media/critics-audiences-cover.jpg",
+      image: "images/media/critics-audiences.jpg",
+      imageAlt: "Top of the infographic Critics vs. Audiences: Agree to Disagree, with red film reels, the average critic score of 61.35%, the average audience score of 65.18% and a scatter plot of the two",
+      video: "",
+      links: "none"
+    },
+    {
+      id: "film-festival-archive",
+      title: "Student Film Festival Archive",
+      when: "",
+      role: "Web Designer",
+      tags: [],
+      short: "Five years of Illinois Student Film Festival films in one place",
+      more: [
+        "For MACS 366 at the University of Illinois, I built the Past Festivals section of the Illinois Student Film Festival website and uploaded every festival from 2021 through 2025.",
+        "I also made how-to videos so future semesters can keep the archive going."
+      ],
+      tools: [],
+      cover: "images/media/film-festival-cover.jpg",
+      image: "images/media/film-festival.jpg",
+      imageAlt: "The Past Festivals page: the 2025, 2024 and 2023 festival posters, each with a link to that year’s films",
+      video: "",
+      links: [{ label: "Past Festivals", url: "https://publish.illinois.edu/studentfilmfest/past-festivals/" }]
+    },
+    {
       id: "sample-video",
       placeholder: true,
       title: "Your video title",
