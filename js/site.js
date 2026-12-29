@@ -64,4 +64,23 @@
       else fallback();
     });
   }
+
+  // Receipt corner: step through the peel pictures one at a time, forward while hovered and back after.
+  var receipt = document.querySelector('.receipt');
+  var frames = receipt ? receipt.querySelectorAll('.peel i') : [];
+  if (frames.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var at = 0, goal = 0, ticking = null;
+    var tick = function () {
+      if (at === goal) { clearInterval(ticking); ticking = null; return; }
+      frames[at].classList.remove('on');
+      at += at < goal ? 1 : -1;
+      frames[at].classList.add('on');
+    };
+    var peelTo = function (n) { goal = n; if (!ticking) ticking = setInterval(tick, 55); };
+    receipt.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') peelTo(frames.length - 1); });
+    receipt.addEventListener('pointerleave', function () { peelTo(0); });
+    receipt.addEventListener('focus', function () { if (receipt.matches(':focus-visible')) peelTo(frames.length - 1); });
+    receipt.addEventListener('blur', function () { peelTo(0); });
+    window.addEventListener('pageshow', function () { if (!receipt.matches(':hover')) peelTo(0); });
+  }
 })();
