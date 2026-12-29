@@ -21,6 +21,8 @@
      cover    optional: a different picture for the card, while the pop-up
               keeps the one in "image"
      imageAlt a few words describing the picture, for screen readers
+     image2   optional: a second picture beside the first in the pop-up.
+              A square one fits best. Describe it in image2Alt
      links    { label: "See the code", url: "https://..." }, as many as you like
               [] shows "Links to come." and "none" shows nothing
    ===================================================================== */
@@ -47,23 +49,24 @@ window.COLLECTION = {
       when: "Aug 2025 to present",
       building: true,
       tags: ["Front end", "Analysis", "Research"],
-      short: "A dashboard that shows instructors how computer science students study.",
+      short: "A dashboard that shows instructors how computer science students study",
       more: [
         "I built the instructor dashboard with HTML, CSS, JavaScript and Python. I also wrote Python scripts to clean, merge and analyze student interaction data across exams in several courses.",
         "The analysis of spacing and reflection informs improvements to the study interface."
       ],
       tools: ["HTML", "CSS", "JavaScript", "Python"],
-      image: "",
-      imageAlt: "",
-      links: "none"   // the study's data is not public yet, so no link or screenshot here
+      cover: "images/projects/study-skills-cover.png",
+      image: "images/projects/study-skills.png",
+      imageAlt: "A word cloud where the biggest words are solution, answer, supposed, conclusion, think, feel and right",
+      links: "none"   // the study's data is not public yet, so no link here
     },
     {
       id: "movie-dataset",
       title: "Movie Dataset",
-      when: "Jun 2026 to present",
-      building: true,
+      when: "Jun 2026 to Aug 2026",
+      building: false,
       tags: ["Back end", "Analysis"],
-      short: "A validated dataset of more than 11,000 movies.",
+      short: "A validated dataset of more than 11,000 movies",
       more: [
         "I built a Python pipeline that combines web scraping, APIs and datasets from TMDB, Rotten Tomatoes, Wikidata and IMDb. I matched records across sources, identified duplicates and used large language models to complete metadata."
       ],
@@ -71,7 +74,7 @@ window.COLLECTION = {
       cover: "images/projects/movie-dataset-cover.jpg",
       image: "images/projects/movie-dataset-analysis.jpg",
       imageAlt: "The Big Picture, from my infographic: the average critic score is 61.35% and the average audience score is 65.18%, beside a scatter plot of the two scores. Critics and audiences generally agree, but audiences are more divided on films that receive lower critic scores.",
-      links: [{ label: "See it on GitHub", url: "https://github.com/janemcarney/Movie-Dataset" }]
+      links: [{ label: "GitHub", url: "https://github.com/janemcarney/Movie-Dataset" }]
     },
     {
       id: "toolkit-study",
@@ -79,7 +82,7 @@ window.COLLECTION = {
       when: "Jun 2026 to present",
       building: true,
       tags: ["Research", "Analysis"],
-      short: "A user study comparing how people experience data visualization toolkits.",
+      short: "A user study comparing how people experience data visualization toolkits",
       more: [
         "This study is still in progress, so this is preliminary information only. It looks at user experience, cognitive load and code complexity.",
         "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
@@ -95,13 +98,13 @@ window.COLLECTION = {
       when: "Aug 2026 to present",
       building: true,
       tags: ["Research", "UI/UX"],
-      short: "My senior thesis on creativity support tools for figure skating choreography.",
+      short: "My senior thesis on creativity support tools for figure skating choreography",
       more: [
         "I reviewed research on creativity support tools, figure skating and dance to find gaps. From that I designed an exploratory study that involves interviewing choreographers and observing them work with skaters."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
+      image: "images/projects/skating-choreography.jpg",
+      imageAlt: "Legs and ice skates of a group of skaters lined up on the ice",
       links: []
     },
     {
@@ -110,43 +113,45 @@ window.COLLECTION = {
       when: "Aug 2024 to May 2025",
       building: false,
       tags: ["Hardware", "Design", "Research"],
-      short: "Interactive wall tiles designed to foster community in makerspaces.",
+      short: "Interactive wall tiles designed to foster community in makerspaces",
       more: [
         "I prototyped modular tiles using laser cutting, 3D printing, CAD and soldering. I programmed Arduino microcontrollers to control the LEDs and text displays, and to let tiles communicate with each other."
       ],
       tools: ["Arduino", "CAD", "laser cutting", "3D printing"],
-      image: "",
-      imageAlt: "",
-      links: []
+      image: "images/projects/wall-display.jpg",
+      imageAlt: "One wall tile: a white 3D-printed frame holding a circuit board, colored wires and a display lit up with the number 15 in red",
+      image2: "images/projects/wall-hexagons.jpg",
+      image2Alt: "Eleven hexagon tiles in wood and clear acrylic, fitted together on a wooden board",
+      links: "none"
     },
     {
       id: "count-me-in",
       title: "Count Me In",
-      when: "",
+      when: "Dec 2026 to present",
       building: true,
       tags: ["Education"],
-      short: "A math text game.",
+      short: "A math text game",
       more: [
         "I’m building Count Me In with a collaborator. It is a math game for text messaging, in the spirit of GamePigeon."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
+      image: "images/projects/count-me-in.jpg",
+      imageAlt: "Two stitched felt chat bubbles on denim: 7 + 5 = ? and the answer, 12!",
       links: []
     },
     {
       id: "judge-website",
       title: "Skating Judge Website",
-      when: "",
+      when: "Dec 2025 to present",
       building: true,
       tags: ["Front end"],
-      short: "A website for judging figure skating tests.",
+      short: "A website for judging figure skating tests",
       more: [
         "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
+      image: "images/projects/judge-website.jpg",
+      imageAlt: "A stitched felt checklist and an ice skate patch on denim",
       links: []
     }
   ]
