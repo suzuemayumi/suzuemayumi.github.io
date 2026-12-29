@@ -185,7 +185,6 @@
 
   /* ---- Put it on the page ---- */
   root.textContent = "";
-  if (data.note) root.appendChild(el("p", { "class": "cx-note", text: data.note }));
   root.appendChild(el("div", { "class": "cx-filters", role: "group", "aria-label": "Filter by category" }, buttons.map(function (b) { return b.node; })));
   root.appendChild(status);
   root.appendChild(el("ul", { "class": "cx-grid" }, cards.map(function (c) { return c.node; })));

@@ -9,9 +9,6 @@
    ===================================================================== */
 
 window.COLLECTION = {
-  /* Shown above the cards. Set to "" once everything is final. */
-  note: "Draft: pieces stamped Placeholder are examples. Videos and pictures are on the way.",
-
   /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, plum, sky, gray. */
   tags: {
     "Video editing": "red",
