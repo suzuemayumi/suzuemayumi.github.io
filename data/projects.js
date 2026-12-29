@@ -21,6 +21,8 @@
      cover    optional: a different picture for the card, while the pop-up
               keeps the one in "image"
      imageAlt a few words describing the picture, for screen readers
+     image2   optional: a second picture beside the first in the pop-up.
+              A square one fits best. Describe it in image2Alt
      links    { label: "See the code", url: "https://..." }, as many as you like
               [] shows "Links to come." and "none" shows nothing
    ===================================================================== */
@@ -118,6 +120,8 @@ window.COLLECTION = {
       tools: ["Arduino", "CAD", "laser cutting", "3D printing"],
       image: "images/projects/wall-display.jpg",
       imageAlt: "One wall tile: a white 3D-printed frame holding a circuit board, colored wires and a display lit up with the number 15 in red",
+      image2: "images/projects/wall-hexagons.jpg",
+      image2Alt: "Eleven hexagon tiles in wood and clear acrylic, fitted together on a wooden board",
       links: "none"
     },
     {
