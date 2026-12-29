@@ -40,6 +40,7 @@ window.COLLECTION = {
       id: "spill-your-secrets",
       title: "Spill Your Secrets!",
       when: "May 2025",
+      role: "Editor",
       tags: [],
       short: "Winner of the Best Editing Award in MACS 260",
       more: ["A film from MACS 260 at the University of Illinois."],
