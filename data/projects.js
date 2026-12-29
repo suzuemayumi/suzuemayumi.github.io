@@ -115,9 +115,9 @@ window.COLLECTION = {
         "I prototyped modular tiles using laser cutting, 3D printing, CAD and soldering. I programmed Arduino microcontrollers to control the LEDs and text displays, and to let tiles communicate with each other."
       ],
       tools: ["Arduino", "CAD", "laser cutting", "3D printing"],
-      image: "",
-      imageAlt: "",
-      links: []
+      image: "images/projects/wall-display.jpg",
+      imageAlt: "One wall tile: a white 3D-printed frame holding a circuit board, colored wires and a display lit up with the number 15 in red",
+      links: "none"
     },
     {
       id: "count-me-in",
