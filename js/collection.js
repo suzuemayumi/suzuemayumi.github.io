@@ -14,7 +14,8 @@
   var noun = root.getAttribute("data-collection"); // "project" or "piece"
   var BUILDING = "Building";
   var tagColors = data.tags || {};
-  var items = data.items;
+  // Examples marked placeholder stay in the data file but off the page.
+  var items = data.items.filter(function (item) { return !item.placeholder; });
 
   function el(name, attrs, children) {
     var node = document.createElement(name);
@@ -50,7 +51,7 @@
     var src = file && safeUrl(file);
     var box = el("div", { "class": "cx-pic", "data-fabric": String(index % 4) });
     if (src) box.appendChild(el("img", { src: src, alt: cover ? "" : item.imageAlt || "", loading: "lazy", decoding: "async" }));
-    else box.appendChild(el("span", { "class": "cx-pic-label", text: item.placeholder ? "Placeholder" : "Picture to come" }));
+    else box.appendChild(el("span", { "class": "cx-pic-label", text: "Picture to come" }));
     return box;
   }
 
@@ -90,7 +91,9 @@
     list(item.tags).forEach(function (name) { if (names.indexOf(name) === -1) names.push(name); });
   });
   names = names.concat(BUILDING).filter(function (name) {
-    return items.some(function (item) { return matches(item, name); });
+    // Skip anything that would show no cards, or all of them.
+    var count = items.filter(function (item) { return matches(item, name); }).length;
+    return count > 0 && count < items.length;
   });
 
   var status = el("p", { "class": "cx-count visually-hidden", role: "status" });
@@ -189,7 +192,7 @@
 
   /* ---- Put it on the page ---- */
   root.textContent = "";
-  root.appendChild(el("div", { "class": "cx-bar" }, [filterBox, status]));
+  if (names.length) root.appendChild(el("div", { "class": "cx-bar" }, [filterBox, status]));
   root.appendChild(el("ul", { "class": "cx-grid" }, cards.map(function (c) { return c.node; })));
   document.body.appendChild(pop);
   filter("");
