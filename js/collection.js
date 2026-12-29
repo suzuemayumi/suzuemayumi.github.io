@@ -56,6 +56,10 @@
 
   // The pop-up can show a second picture beside the first.
   function pictures(item, index) {
+    var shots = list(item.images).filter(function (shot) { return shot && shot.src && safeUrl(shot.src); });
+    if (shots.length) return el("div", { "class": "cx-pic cx-gallery" }, shots.map(function (shot) {
+      return el("img", { src: safeUrl(shot.src), alt: shot.alt || "", decoding: "async" });
+    }));
     var first = picture(item, index);
     var src = item.image && item.image2 && safeUrl(item.image2);
     if (!src) return first;
