@@ -59,7 +59,8 @@ main { position: relative; overflow: hidden; }
   transition: opacity .15s, transform .15s;
 }
 .receipt .tag { --tx: 262; --ty: 345; }
-.strip .tag { --tx: 900; --ty: 345; }
+.strip .tag { --tx: 945; --ty: 400; }
+@media (max-width: 600px) { .strip .tag { --tx: 900; --ty: 225; } }
 .camera .tag { --tx: 655; --ty: 470; }
 .earphones .tag { --tx: 340; --ty: 1105; }
 .patch .tag { --tx: 690; --ty: 1060; }
