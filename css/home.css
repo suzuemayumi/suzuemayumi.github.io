@@ -105,7 +105,7 @@ main { position: relative; overflow: hidden; }
   .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
   .camera:focus-visible .flash { animation: flash .75s ease-out; }
   .camera:focus-visible::after { animation: white-out .6s ease-out; }
-  .camera:focus-visible .snapshot { translate: 0 -92%; }
+  .camera:focus-visible .snapshot { translate: 0 -68%; }
   .patch:focus-visible .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
 }
@@ -117,7 +117,7 @@ main { position: relative; overflow: hidden; }
   .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
   .camera:hover .flash { animation: flash .75s ease-out; }
   .camera:hover::after { animation: white-out .6s ease-out; }
-  .camera:hover .snapshot { translate: 0 -92%; }
+  .camera:hover .snapshot { translate: 0 -68%; }
   .patch:hover .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
