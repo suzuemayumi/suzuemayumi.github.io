@@ -18,6 +18,8 @@
      more     paragraphs in the pop-up, each in its own "quotes",
      tools    small list at the bottom of the pop-up
      image    picture path such as "images/projects/study.jpg", or "" for fabric
+     cover    optional: a different picture for the card, while the pop-up
+              keeps the one in "image"
      imageAlt a few words describing the picture, for screen readers
      links    { label: "See the code", url: "https://..." }, as many as you like
    ===================================================================== */
@@ -65,6 +67,7 @@ window.COLLECTION = {
         "I built a Python pipeline that combines web scraping, APIs and datasets from TMDB, Rotten Tomatoes, Wikidata and IMDb. I matched records across sources, identified duplicates and used large language models to complete metadata."
       ],
       tools: ["Python"],
+      cover: "images/projects/movie-dataset-cover.jpg",
       image: "images/projects/movie-dataset.jpg",
       imageAlt: "Top of my infographic, Critics vs. Audiences: Agree to Disagree, with a scatter plot of critic and audience scores",
       links: []
@@ -111,22 +114,6 @@ window.COLLECTION = {
         "I prototyped modular tiles using laser cutting, 3D printing, CAD and soldering. I programmed Arduino microcontrollers to control the LEDs and text displays, and to let tiles communicate with each other."
       ],
       tools: ["Arduino", "CAD", "laser cutting", "3D printing"],
-      image: "",
-      imageAlt: "",
-      links: []
-    },
-    {
-      id: "skate-for-girls",
-      title: "SKATE for Girls",
-      when: "Aug 2022 to present",
-      building: true,
-      tags: ["Education"],
-      short: "A nonprofit I founded that combines figure skating with STEM education.",
-      more: [
-        "SKATE stands for Solving Kinesthetically and Transforming Education. Our Wilmette programs have served 43 students, with a 58% average improvement in math scores.",
-        "A chapter at the University of Illinois has reached more than 100 girls in Urbana-Champaign."
-      ],
-      tools: [],
       image: "",
       imageAlt: "",
       links: []
