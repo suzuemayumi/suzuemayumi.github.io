@@ -61,6 +61,8 @@
 .cx-awards { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; font-weight: 600; line-height: 1.4; }
 .cx-awards li { position: relative; padding-left: 1.4rem; }
 .cx-awards li::before { content: "\2605" / ""; position: absolute; left: 0; color: var(--accent); }
+.cx-awards.cx-plain li { padding-left: 0; }
+.cx-awards.cx-plain li::before { content: none; }
 .cx-when:empty, .cx-tags:empty { display: none !important; }
 .cx-when { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; color: var(--ink-soft); font-size: .875rem; }
 .cx-draft { padding: .1rem .5rem; border-radius: 3px; background: var(--ink); color: var(--paper); font-weight: 600; }
