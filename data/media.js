@@ -164,7 +164,7 @@ window.COLLECTION = {
     {
       id: "film-festival-archive",
       title: "Student Film Festival Archive",
-      when: "",
+      when: "Jan 2026 – May 2026",
       role: "Web Designer",
       tags: [],
       short: "Five years of Illinois Student Film Festival films in one place",
