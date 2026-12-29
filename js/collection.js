@@ -55,6 +55,16 @@
     return box;
   }
 
+  // The pop-up can show a second picture beside the first.
+  function pictures(item, index) {
+    var first = picture(item, index);
+    var src = item.image && item.image2 && safeUrl(item.image2);
+    if (!src) return first;
+    first.appendChild(el("img", { src: src, alt: item.image2Alt || "", loading: "lazy", decoding: "async" }));
+    first.classList.add("cx-pair");
+    return first;
+  }
+
   function when(item) {
     return el("p", { "class": "cx-when" }, [
       item.when ? el("span", { text: item.when }) : null,
@@ -149,7 +159,7 @@
     var tools = list(item.tools);
     content.textContent = "";
     [
-      player(item.video) || picture(item, index),
+      player(item.video) || pictures(item, index),
       el("div", { "class": "cx-pop-text" }, [
         el("h2", { id: "cx-pop-title", text: item.title }),
         when(item),
