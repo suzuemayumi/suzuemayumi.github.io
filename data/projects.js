@@ -85,9 +85,9 @@ window.COLLECTION = {
         "I presented the work at the DUB REU Research Symposium at the University of Washington in Aug 2026."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
-      links: []
+      image: "images/projects/toolkit-study.jpg",
+      imageAlt: "A bar chart of counts for the letters A to I, beside the D3 code that draws it",
+      links: "none"
     },
     {
       id: "skating-choreography",
