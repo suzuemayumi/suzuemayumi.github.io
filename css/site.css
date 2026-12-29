@@ -204,12 +204,12 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .patch-main { width: 150px; right: 0; top: 50%; translate: 0 -50%; rotate: 5deg; }
 .patch-b { width: 68px; left: 22px; top: 18%; rotate: -12deg; }
 .patch-c { width: 38px; left: 66px; bottom: 16%; rotate: 10deg; }
-.patches-about .patch-main { width: 152px; }
+.patches-about .patch-main { width: 108px; right: 18px; }
 .patches-media .patch-b { width: 84px; left: 6px; }
 @media (max-width: 700px) {
   .patches { right: .75rem; width: 130px; }
   .patch-main { width: 78px; top: auto; bottom: -16px; translate: none; }
-  .patches-about .patch-main { width: 82px; }
+  .patches-about .patch-main { width: 58px; right: 6px; bottom: -8px; }
   .patch-b { width: 38px; left: 8px; top: 24%; }
   .patch-c, .patches-media .patch-b { display: none; }
 }
