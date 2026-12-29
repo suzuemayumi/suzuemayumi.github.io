@@ -131,7 +131,7 @@ window.COLLECTION = {
       ],
       tools: [],
       image: "images/projects/count-me-in.jpg",
-      imageAlt: "A stitched felt number puzzle card with 8, 3, 5 and 4 around a question mark, beside two chat bubbles: hmm... and got it!",
+      imageAlt: "The numbers 8, 3, 5 and 4 arranged around a circle",
       links: []
     },
     {
@@ -145,7 +145,7 @@ window.COLLECTION = {
       ],
       tools: [],
       image: "images/projects/judge-website.jpg",
-      imageAlt: "A stitched felt checklist and an ice skate patch on denim",
+      imageAlt: "A white figure skate beside a red check mark",
       links: []
     }
   ]
