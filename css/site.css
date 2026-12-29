@@ -196,6 +196,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   -webkit-mask: url(../assets/stitch-line.webp) 0 0 / 1094px 12px repeat-x, url(../assets/stitch-line.webp) -500px 100% / 1094px 12px repeat-x, url(../assets/stitch-line-down.webp) 0 0 / 12px 1094px repeat-y, url(../assets/stitch-line-down.webp) 100% -300px / 12px 1094px repeat-y;
   mask: url(../assets/stitch-line.webp) 0 0 / 1094px 12px repeat-x, url(../assets/stitch-line.webp) -500px 100% / 1094px 12px repeat-x, url(../assets/stitch-line-down.webp) 0 0 / 12px 1094px repeat-y, url(../assets/stitch-line-down.webp) 100% -300px / 12px 1094px repeat-y;
 }
+[data-wash="dark"] .page-title h1::before { background: #6b75c8; }
 /* Patches: sewn on the title denim, one set for each page. */
 .page-title { position: relative; }
 .patches { position: absolute; z-index: 1; top: 0; bottom: 0; right: max(clamp(1rem, 5vw, 3rem), (100% - 62rem) / 2); width: 312px; pointer-events: none; }
