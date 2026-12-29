@@ -104,18 +104,32 @@ main { position: relative; overflow: hidden; }
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .25 0 0 0 0 .28 0 0 0 2.6 -1.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
     rgb(246 247 250 / .42);
 }
-.snapshot { position: absolute; z-index: -1; left: 20%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
+/* Lens shutter: six metal blades that close over the glass and open again as the flash fires.
+   Each blade is a wedge; sliding it sideways opens a six-sided hole in the middle. */
+.shutter { position: absolute; left: 68.1%; top: 53.75%; width: 23.6%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; overflow: hidden; opacity: 0; pointer-events: none; }
+.shutter::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 calc(2 * var(--u)) calc(9 * var(--u)) rgb(5 6 12 / .75); }
+.shutter i {
+  position: absolute; left: -50%; top: 50%; width: 200%; height: 200%; transform-origin: 50% 0; transform: rotate(var(--a)) translateX(31%);
+  clip-path: polygon(50% 0, 100% 86.6%, 100% 100%, 0 100%, 0 86.6%);
+  background: linear-gradient(90deg, #a9adb8 34%, #7a7e8a 42%, #4a4e59 52%, #23262e 64%);
+}
+.shutter i:nth-child(1) { --a: 0deg; } .shutter i:nth-child(2) { --a: 60deg; } .shutter i:nth-child(3) { --a: 120deg; }
+.shutter i:nth-child(4) { --a: 180deg; } .shutter i:nth-child(5) { --a: 240deg; } .shutter i:nth-child(6) { --a: 300deg; }
+.snapshot { position: absolute; z-index: -1; left: 20%; top: 8%; width: 66%; height: 72%; padding: 2.4% 2.4% 8%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .26s ease-out; box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(12 18 45 / .45); }
 .snapshot::before { content: ""; display: block; height: 100%; background: url(../assets/pocket/snapshot.webp) center / cover; }
 
 @media (hover: hover) {
   .object:hover .tag { opacity: 1; transform: none; }
+  .camera:hover .tag { transition-delay: .35s; } /* lets the shutter show first */
 }
 /* One rule for mouse hover and one for keyboard focus, so touch screens don't get stuck mid-animation. */
 @media (prefers-reduced-motion: no-preference) {
   .strip:focus-visible .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
   .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
-  .camera:focus-visible .flash { animation: flash .8s step-end; }
-  .camera:focus-visible::after { animation: film .8s step-end; }
+  .camera:focus-visible .shutter { animation: shutter .5s step-end; }
+  .camera:focus-visible .shutter i { animation: blade .5s ease-in-out; }
+  .camera:focus-visible .flash { animation: flash .8s .14s step-end; }
+  .camera:focus-visible::after { animation: film .8s .14s step-end; }
   .camera:focus-visible .snapshot { translate: 0 -68%; }
   .patch:focus-visible .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
@@ -123,12 +137,16 @@ main { position: relative; overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .strip:hover .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
   .camera:hover .art { translate: 0 calc(-14 * var(--u)); }
-  .camera:hover .flash { animation: flash .8s step-end; }
-  .camera:hover::after { animation: film .8s step-end; }
+  .camera:hover .shutter { animation: shutter .5s step-end; }
+  .camera:hover .shutter i { animation: blade .5s ease-in-out; }
+  .camera:hover .flash { animation: flash .8s .14s step-end; }
+  .camera:hover::after { animation: film .8s .14s step-end; }
   .camera:hover .snapshot { translate: 0 -68%; }
   .patch:hover .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
+@keyframes shutter { 0%, 100% { opacity: 1; } }
+@keyframes blade { 0% { transform: rotate(calc(var(--a) - 35deg)) translateX(31%); } 30%, 48% { transform: rotate(var(--a)) translateX(0); } 100% { transform: rotate(calc(var(--a) - 35deg)) translateX(31%); } }
 @keyframes flash { 0% { opacity: .7; scale: .6; } 7% { opacity: 1; scale: 1.04; } 20% { opacity: .55; scale: .94; } 28% { opacity: .9; scale: 1.02; } 42% { opacity: .6; } 54% { opacity: .4; } 66% { opacity: .22; } 80% { opacity: .1; } 100% { opacity: 0; scale: 1; } }
 @keyframes film { 0% { opacity: .3; background-position: 0 0; } 8% { opacity: .62; background-position: 70px 40px, 0 0; } 20% { opacity: .38; background-position: -40px 90px, 0 0; } 30% { opacity: .5; background-position: 110px -60px, 0 0; } 42% { opacity: .38; background-position: 20px 130px, 0 0; } 54% { opacity: .28; background-position: -90px 10px, 0 0; } 66% { opacity: .18; background-position: 50px 70px, 0 0; } 80% { opacity: .09; background-position: 0 -40px, 0 0; } 100% { opacity: 0; } }
 @keyframes patch-bounce { 45% { scale: 1.03; } 100% { scale: 1; } }
