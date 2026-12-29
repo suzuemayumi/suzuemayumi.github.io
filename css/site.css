@@ -239,6 +239,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .tape { position: absolute; z-index: 2; width: 44%; height: auto; filter: drop-shadow(0 1px 1.5px rgb(15 20 45 / .3)); }
 .tape-a { left: -15%; top: 1%; rotate: -41deg; }
 .tape-b { left: 72%; top: 90%; rotate: -39deg; }
+.clip { position: absolute; z-index: 2; width: 17%; height: auto; left: 77%; top: -6.5%; rotate: 9deg; filter: drop-shadow(0 1px 1px rgb(15 20 45 / .45)) drop-shadow(1px 3px 3px rgb(15 20 45 / .25)); }
 
 .about-text p { margin: 0 0 1.2em; max-width: 60ch; font-size: 1.15rem; line-height: 1.6; }
 .about-text p:last-child { margin-bottom: 0; }
