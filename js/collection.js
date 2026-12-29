@@ -75,9 +75,8 @@
     return first;
   }
 
-  // Only award winners get stars; a screening or display is a plain line.
-  function awardList(awards, starred) {
-    return el("ul", { "class": "cx-awards" + (starred ? "" : " cx-plain"), "aria-label": starred ? "Awards" : "Recognition" }, awards.map(function (award) { return el("li", { text: award }); }));
+  function awardList(awards) {
+    return el("ul", { "class": "cx-awards", "aria-label": "Awards" }, awards.map(function (award) { return el("li", { text: award }); }));
   }
 
   function when(item) {
@@ -183,7 +182,7 @@
         ])
       ].concat(
         list(item.more).map(function (text) { return el("p", { text: text }); }),
-        list(item.awards).length ? [awardList(item.awards, !!item.badge)] : [],
+        list(item.awards).length ? [awardList(item.awards)] : [],
         item.photo && safeUrl(item.photo.src) ? [el("img", { "class": "cx-photo", src: safeUrl(item.photo.src), alt: item.photo.alt || "", width: item.photo.width, height: item.photo.height, decoding: "async" })] : [],
         tools.length ? [el("p", { "class": "cx-tools" }, [document.createTextNode("Made with "), el("strong", { text: tools.join(", ") })])] : [],
         links.length

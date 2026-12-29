@@ -5,7 +5,7 @@
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
      role         optional: what you did, such as "Filmmaker". Shows as a small tag beside the date.
-     awards       optional: a list, shown in the pop-up. The lines get stars only if there is a badge too.
+     awards       optional: a list, shown in the pop-up.
      badge        optional: puts a red star on the card's picture. Screen readers say these words.
      tall         optional: true for a long picture. The pop-up shows it full width under the text.
      photo        optional: one extra photo under the awards in the pop-up, { src, alt, width, height }.
