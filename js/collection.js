@@ -50,7 +50,7 @@
     var src = file && safeUrl(file);
     var box = el("div", { "class": "cx-pic", "data-fabric": String(index % 4) });
     if (src) box.appendChild(el("img", { src: src, alt: cover ? "" : item.imageAlt || "", loading: "lazy", decoding: "async" }));
-    else box.appendChild(el("span", { "class": "cx-pic-label", text: "Picture to come" }));
+    else box.appendChild(el("span", { "class": "cx-pic-label", text: "Picture coming soon" }));
     return box;
   }
 
@@ -171,7 +171,7 @@
           ? [el("ul", { "class": "cx-links" }, links.map(function (l) {
               return el("li", {}, [el("a", { href: safeUrl(l.url), target: "_blank", rel: "noopener", text: l.label || "Open link" })]);
             }))]
-          : item.links === "none" ? [] : [el("p", { "class": "cx-nolinks", text: "Links to come." })]
+          : item.links === "none" ? [] : [el("p", { "class": "cx-nolinks", text: "Links coming soon" })]
       ))
     ].forEach(function (node) { content.appendChild(node); });
     opener = cards[index].button;
