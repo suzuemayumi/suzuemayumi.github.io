@@ -127,7 +127,7 @@ window.COLLECTION = {
     {
       id: "count-me-in",
       title: "Count Me In",
-      when: "",
+      when: "Dec 2026 to present",
       building: true,
       tags: ["Education"],
       short: "A math text game",
@@ -135,14 +135,14 @@ window.COLLECTION = {
         "I’m building Count Me In with a collaborator. It is a math game for text messaging, in the spirit of GamePigeon."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
+      image: "images/projects/count-me-in.jpg",
+      imageAlt: "Two stitched felt chat bubbles on denim: 7 + 5 = ? and the answer, 12!",
       links: []
     },
     {
       id: "judge-website",
       title: "Skating Judge Website",
-      when: "",
+      when: "Dec 2025 to present",
       building: true,
       tags: ["Front end"],
       short: "A website for judging figure skating tests",
@@ -150,8 +150,8 @@ window.COLLECTION = {
         "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
+      image: "images/projects/judge-website.jpg",
+      imageAlt: "A stitched felt checklist and an ice skate patch on denim",
       links: []
     }
   ]
