@@ -41,8 +41,6 @@ main { position: relative; overflow: hidden; }
 .camera .art { --x: 390; --y: 270; --w: 480; --h: 360; --tilt: -3deg; z-index: 2; }
 .earphones .art { --x: 130; --y: 490; --w: 400; --h: 640; --tilt: 0deg; z-index: 4; transform-origin: 48% 9%; pointer-events: none; }
 .patch .art { --x: 500; --y: 800; --w: 500; --h: 260; --tilt: -4deg; z-index: 4; }
-/* A tight shadow, so the patch lies flat against the denim instead of floating. */
-.patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)); }
 /* The clickable part of the earphones starts below the pocket's edge, so it doesn't cover the receipt or camera. */
 .earphones .hit { position: absolute; inset: 11% 0 0; pointer-events: auto; }
 
@@ -108,6 +106,9 @@ main { position: relative; overflow: hidden; }
 @keyframes flash { 12% { opacity: 1; } 28% { opacity: .35; } 38% { opacity: .9; } 100% { opacity: 0; } }
 @keyframes patch-bounce { 35% { scale: 1.09; } 65% { scale: .985; } 100% { scale: 1; } }
 @keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
+
+/* A tight shadow, so the patch lies flat against the denim instead of floating. */
+.patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)); }
 
 /* Side seams on wide screens */
 @media (min-width: 1150px) {
