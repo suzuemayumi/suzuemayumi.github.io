@@ -128,7 +128,7 @@ window.COLLECTION = {
     {
       id: "critics-audiences",
       title: "Critics vs. Audiences: Agree to Disagree",
-      when: "",
+      when: "Dec 2026",
       role: "Designer",
       tags: [],
       short: "Infographic on how critics and audiences rate movies",
