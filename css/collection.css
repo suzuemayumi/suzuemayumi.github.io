@@ -122,6 +122,10 @@
 .cx-pop .cx-pic { aspect-ratio: 16 / 7; }
 .cx-pop .cx-pic:has(img) { aspect-ratio: auto; background: none; }
 .cx-pop .cx-pic img { position: static; height: auto; max-height: 60vh; object-fit: contain; }
+/* Two pictures: a 3:2 one and a square one, side by side at the same height; stacked on phones. */
+.cx-pop .cx-pair { display: grid; grid-template-columns: 3fr 2fr; gap: .6rem; }
+.cx-pop .cx-pair img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center; border-radius: 2px; }
+.cx-pop .cx-pair img + img { aspect-ratio: 1; }
 .cx-video { aspect-ratio: 16 / 9; margin-top: 54px; background: #000; }
 .cx-video > * { display: block; width: 100%; height: 100%; border: 0; }
 .cx-pop-text { display: grid; gap: .9rem; padding: 1.35rem .75rem .75rem; }
@@ -137,6 +141,7 @@
 
 @media (max-width: 40rem) {
   .cx-pop { padding: .7rem; }
+  .cx-pop .cx-pair { grid-template-columns: 1fr; }
   .cx-pop-text { padding: 1.1rem .4rem .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
