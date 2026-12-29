@@ -95,11 +95,11 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 /* Header */
 .site-header { position: relative; z-index: 20; background: var(--bar); color: var(--bar-ink); }
 .site-header .bar {
-  height: 76px;
+  height: 92px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 0 clamp(.75rem, 3vw, 2rem);
+  padding: 0 clamp(.75rem, 3vw, 2rem) 10px;
 }
 .site-header .stitch, .site-footer .stitch { --stitch: var(--bar-stitch); }
 .site-header .stitch { position: absolute; inset: auto 0 6px; }
@@ -122,9 +122,9 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 }
 [data-wash="dark"] .wash-toggle .swatch { background: #96b4dc center / 160px url(../assets/pocket/denim-light.webp); }
 
-.logo { display: flex; padding: 0 .4rem 8px; }
-.logo img { width: 54px; height: 54px; filter: drop-shadow(0 2px 2px rgb(15 20 45 / .4)); }
-.logo img + img { margin-left: -7px; }
+.logo { display: flex; padding: 0 .4rem; }
+.logo img { width: 76px; height: 76px; filter: drop-shadow(0 2px 2px rgb(15 20 45 / .4)); }
+.logo img + img { margin-left: -10px; }
 .logo img:nth-child(1) { transform: rotate(-5deg); }
 .logo img:nth-child(2) { transform: translateY(3px) rotate(4deg); }
 .logo img:nth-child(3) { transform: rotate(-3deg); }
@@ -236,7 +236,8 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 }
 @media (max-width: 600px) {
   .icon-button .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .site-header .bar { height: 70px; }
+  .site-header .bar { height: 78px; }
+  .logo img { width: 62px; height: 62px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

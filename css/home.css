@@ -6,7 +6,7 @@ body { background: var(--denim-flat) center top / 768px var(--denim); }
 main { position: relative; overflow: hidden; }
 
 .stage {
-  --stage: min(100vw, (100vh - 76px), 1200px);
+  --stage: min(100vw, (100vh - 92px), 1200px);
   --u: calc(var(--stage) / 1200);
   position: relative;
   isolation: isolate;
@@ -14,7 +14,7 @@ main { position: relative; overflow: hidden; }
   height: calc(1400 * var(--u));
   margin: 0 auto;
 }
-@supports (height: 1svh) { .stage { --stage: min(100vw, (100svh - 76px), 1200px); } }
+@supports (height: 1svh) { .stage { --stage: min(100vw, (100svh - 92px), 1200px); } }
 @media (orientation: landscape) and (max-height: 600px) { .stage { --stage: min(100vw, 620px); } }
 /* Phones: let the pocket fill the width, and centre it in the space that is left. */
 @media (orientation: portrait) and (max-width: 600px) {
