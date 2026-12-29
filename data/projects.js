@@ -147,9 +147,9 @@ window.COLLECTION = {
       when: "Dec 2025 to present",
       building: true,
       tags: ["Front end"],
-      short: "I’m also a judge!",
+      short: "Website for judging figure skating tests",
       more: [
-        "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
+        "I’m building this site to help run virtual skating tests. I’m also a judge!"
       ],
       tools: [],
       image: "images/projects/judge-website.jpg",
