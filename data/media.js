@@ -72,6 +72,20 @@ window.COLLECTION = {
       links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=eMf8cc5xQTk" }]
     },
     {
+      id: "breakfast-table",
+      title: "Breakfast Table",
+      when: "Dec 2026",
+      role: "Co-Cinematographer",
+      tags: [],
+      short: "Film I helped shoot",
+      more: ["I was co-cinematographer on this film."],
+      tools: [],
+      image: "images/media/breakfast-table.jpg",
+      imageAlt: "Two people walking out of an apartment building, one smiling and one looking worried, with snow on the ground",
+      video: "https://www.youtube.com/watch?v=RJYfAQFkd4Y",
+      links: [{ label: "YouTube", url: "https://www.youtube.com/watch?v=RJYfAQFkd4Y" }]
+    },
+    {
       id: "acrid",
       title: "Acrid",
       when: "Jan 2022",
