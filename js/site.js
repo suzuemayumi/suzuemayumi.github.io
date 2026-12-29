@@ -37,9 +37,15 @@
   var copy = document.querySelector('[data-copy]');
   if (copy) {
     var status = document.querySelector('.status');
+    var timer;
     copy.addEventListener('click', function () {
       var text = copy.dataset.copy;
-      var done = function () { status.textContent = 'Email address copied.'; };
+      var done = function () {
+        status.textContent = 'Copied!';
+        copy.classList.add('copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { status.textContent = ''; copy.classList.remove('copied'); }, 2500);
+      };
       var failed = function () { status.textContent = 'Copying did not work here. Select the address above instead.'; };
       var fallback = function () {
         var box = document.createElement('textarea');
