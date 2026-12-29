@@ -110,11 +110,10 @@ main { position: relative; overflow: hidden; }
 /* Side seams on wide screens */
 @media (min-width: 1150px) {
   main::before, main::after {
-    content: ""; position: absolute; inset: 0 auto 0 5vw; width: 22px;
-    background:
-      repeating-linear-gradient(var(--stitch) 0 15px, transparent 15px 23px) left / 4px 100% no-repeat,
-      repeating-linear-gradient(var(--stitch) 0 15px, transparent 15px 23px) right / 4px 100% no-repeat;
-    filter: drop-shadow(0 1px 1px rgb(12 18 45 / .5));
+    content: ""; position: absolute; inset: 0 auto 0 5vw; width: 36px;
+    background: var(--stitch);
+    -webkit-mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y, url(../assets/stitch-line-down.webp) 18px -610px / 18px 1640px repeat-y;
+    mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y, url(../assets/stitch-line-down.webp) 18px -610px / 18px 1640px repeat-y;
   }
   main::after { inset: 0 5vw 0 auto; }
 }
