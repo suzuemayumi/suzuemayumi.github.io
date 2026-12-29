@@ -106,7 +106,7 @@ main { position: relative; overflow: hidden; }
   .camera:focus-visible .flash { animation: flash .75s ease-out; }
   .camera:focus-visible::after { animation: white-out .6s ease-out; }
   .camera:focus-visible .snapshot { translate: 0 -92%; }
-  .patch:focus-visible .art { translate: calc(-4 * var(--u)) calc(-10 * var(--u)); animation: patch-bounce .5s ease; }
+  .patch:focus-visible .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -118,12 +118,12 @@ main { position: relative; overflow: hidden; }
   .camera:hover .flash { animation: flash .75s ease-out; }
   .camera:hover::after { animation: white-out .6s ease-out; }
   .camera:hover .snapshot { translate: 0 -92%; }
-  .patch:hover .art { translate: calc(-4 * var(--u)) calc(-10 * var(--u)); animation: patch-bounce .5s ease; }
+  .patch:hover .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
 @keyframes flash { 0% { opacity: 0; scale: .25; } 9% { opacity: 1; scale: 1; } 32% { opacity: 1; scale: 1.04; } 100% { opacity: 0; scale: .8; } }
 @keyframes white-out { 9% { opacity: .72; } 25% { opacity: .6; } 100% { opacity: 0; } }
-@keyframes patch-bounce { 35% { scale: 1.09; } 65% { scale: .985; } 100% { scale: 1; } }
+@keyframes patch-bounce { 45% { scale: 1.03; } 100% { scale: 1; } }
 @keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
 
 /* Shadows. At rest the patch lies flat on the denim. On hover every object lifts,

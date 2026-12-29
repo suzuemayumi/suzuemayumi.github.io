@@ -173,7 +173,6 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .social { display: flex; gap: .25rem; }
 .social a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--bar-stitch); }
 .social svg { width: 28px; height: 28px; }
-.social a:hover svg { transform: translateY(-2px); }
 
 /* Inside pages */
 .page-title {
@@ -286,15 +285,11 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
   .menu[open] { animation: menu-in .22s ease-out; }
-  .logo:hover img, .logo:focus-visible img { animation: letter-bounce .45s ease; }
-  .logo:hover img:nth-child(2), .logo:focus-visible img:nth-child(2) { animation-delay: .07s; }
-  .logo:hover img:nth-child(3), .logo:focus-visible img:nth-child(3) { animation-delay: .14s; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @keyframes menu-in { from { transform: translateX(-100%); } }
-@keyframes letter-bounce { 40% { translate: 0 -7px; } 70% { translate: 0 2px; } }
 
 @media print {
   .site-header, .site-footer, .cv-actions, .page-title { display: none; }
