@@ -215,7 +215,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .page { width: 100%; max-width: 65rem; margin: 0 auto; padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1rem, 4vw, 1.5rem) 5rem; }
 
 .button {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; gap: .5rem; align-items: center; justify-content: center;
   min-height: 48px; padding: .7rem 1.3rem;
   background: var(--accent); color: var(--on-accent);
   border: 0; border-radius: 4px; outline: 2px dashed var(--on-accent); outline-offset: -7px;
