@@ -145,7 +145,7 @@ window.COLLECTION = {
       ],
       tools: [],
       image: "images/projects/judge-website.jpg",
-      imageAlt: "A white figure skate beside a red check mark",
+      imageAlt: "A clipboard with scribbled notes and a red check mark",
       links: []
     }
   ]
