@@ -85,19 +85,21 @@ main { position: relative; overflow: hidden; }
 .peel i:nth-child(7) { background-position: 0 calc(100% * 6 / 6); }
 
 /* Camera flash and the photo it takes, like an old film clip: a bright white burst with
-   blurred streaks that pops twice and fades in uneven steps, with film grain over the page (.camera::after). */
+   blurred streaks that pops twice and fades in uneven steps, with film grain around the camera (.camera::after). */
 .flash {
   position: absolute; z-index: 9; left: calc(558 * var(--u)); top: calc(380 * var(--u));
-  width: calc(1000 * var(--u)); height: calc(1000 * var(--u)); translate: -50% -50%;
+  width: calc(520 * var(--u)); height: calc(520 * var(--u)); translate: -50% -50%;
   border-radius: 50%; opacity: 0; pointer-events: none;
   background: radial-gradient(closest-side, #fff 0 13%, rgb(255 255 255 / .94) 20%, rgb(250 251 254 / .62) 34%, rgb(242 244 250 / .28) 54%, rgb(236 239 246 / .09) 76%, transparent);
 }
 .flash::before {
-  content: ""; position: absolute; inset: -8%; rotate: -12deg; opacity: .8; filter: blur(calc(3 * var(--u)));
+  content: ""; position: absolute; inset: -8%; rotate: -12deg; opacity: .8; filter: blur(calc(2 * var(--u)));
   background: radial-gradient(50% 1.9% at center, #fff 25%, transparent), radial-gradient(1.7% 40% at center, #fff 25%, transparent);
 }
 .camera::after {
-  content: ""; position: fixed; inset: 0; z-index: 8; opacity: 0; pointer-events: none;
+  content: ""; position: absolute; z-index: 8; opacity: 0; pointer-events: none;
+  left: calc(620 * var(--u)); top: calc(440 * var(--u)); width: calc(620 * var(--u)); height: calc(560 * var(--u)); translate: -50% -50%;
+  -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .25 0 0 0 0 .28 0 0 0 2.6 -1.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"),
     rgb(246 247 250 / .42);
