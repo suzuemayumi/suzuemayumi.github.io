@@ -38,7 +38,7 @@ main { position: relative; overflow: hidden; }
 
 .receipt .art { --x: 150; --y: 70; --w: 340; --h: 720; --tilt: -6deg; z-index: 1; }
 .strip .art { --x: 800; --y: 30; --w: 230; --h: 780; --tilt: 6deg; z-index: 1; }
-.camera .art { --x: 390; --y: 270; --w: 480; --h: 360; --tilt: -3deg; z-index: 2; }
+.camera .art { --x: 402; --y: 282; --w: 475; --h: 304; --tilt: -3deg; z-index: 2; }
 .earphones .art { --x: 152; --y: 510; --w: 400; --h: 640; --tilt: 0deg; z-index: 4; transform-origin: 48% 9%; pointer-events: none; }
 .patch .art { --x: 440; --y: 745; --w: 600; --h: 312; --tilt: -4deg; z-index: 4; }
 /* The clickable part of the earphones starts below the pocket's edge, so it doesn't cover the receipt or camera. */
@@ -75,7 +75,7 @@ main { position: relative; overflow: hidden; }
 @property --curl { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 /* Camera flash and the photo it takes */
-.flash { position: absolute; left: 17%; top: 31%; width: calc(620 * var(--u)); height: calc(620 * var(--u)); translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, #fff 0 9%, rgb(255 255 255 / .75) 22%, rgb(232 235 255 / .25) 55%, transparent); }
+.flash { position: absolute; left: 29%; top: 15%; width: calc(620 * var(--u)); height: calc(620 * var(--u)); translate: -50% -50%; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, #fff 0 9%, rgb(255 255 255 / .75) 22%, rgb(232 235 255 / .25) 55%, transparent); }
 .snapshot { position: absolute; z-index: -1; left: 27%; top: 14%; width: 40%; height: 58%; padding: 3% 3% 9%; background: #fbfaf5; rotate: 5deg; transition: translate .45s .12s ease-out; }
 .snapshot::before { content: ""; display: block; height: 100%; background: radial-gradient(circle at 62% 30%, #fff6 0 9%, transparent 26%), linear-gradient(160deg, #8089D2, #C8D4E5 48%, #A5231C 130%); }
 
