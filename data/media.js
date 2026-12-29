@@ -6,7 +6,7 @@
                   It plays inside the pop-up. Use "" for none.
      role         optional: what you did, such as "Filmmaker". Shows as a small tag beside the date.
      awards       optional: a list, shown in the pop-up.
-     badge        optional: a small starred label on the card's picture, such as "Award winner".
+     badge        optional: puts a red star on the card's picture. Screen readers say these words.
      tall         optional: true for a long picture. The pop-up shows it full width under the text.
      photo        optional: one extra photo under the awards in the pop-up, { src, alt, width, height }.
      images       optional: several photos for the pop-up, each { src, alt }.
