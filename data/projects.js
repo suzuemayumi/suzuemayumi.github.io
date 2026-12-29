@@ -29,7 +29,8 @@
 
 window.COLLECTION = {
   /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, plum, sky, gray.
-     A tag joins the dropdown once at least one project uses it. */
+     A tag joins the dropdown once at least one project uses it.
+     The dropdown is always alphabetical. */
   tags: {
     "Front end": "red",
     "Back end": "blue",
