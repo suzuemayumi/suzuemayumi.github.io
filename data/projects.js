@@ -119,21 +119,6 @@ window.COLLECTION = {
       links: []
     },
     {
-      id: "spend-simulator",
-      title: "Marketing Spend Simulator",
-      when: "May to Aug 2025",
-      building: false,
-      tags: ["Analysis"],
-      short: "An open-source Python app for testing marketing spend scenarios.",
-      more: [
-        "I built this during my internship at ResMed. Marketers can use it to simulate spending and see the coefficients behind a media mix model, which estimates how each channel contributes to results."
-      ],
-      tools: ["Python"],
-      image: "",
-      imageAlt: "",
-      links: []
-    },
-    {
       id: "count-me-in",
       title: "Count Me In",
       when: "",
@@ -159,21 +144,6 @@ window.COLLECTION = {
         "I’m building this site to help run virtual skating tests. I’m a U.S. Figure Skating judge myself."
       ],
       tools: [],
-      image: "",
-      imageAlt: "",
-      links: []
-    },
-    {
-      id: "solar-graphs",
-      title: "Solar Cell Data Graphs",
-      when: "Jun to Aug 2024",
-      building: false,
-      tags: ["Front end", "Back end"],
-      short: "Graphing features for solar cell data at MicroLink Devices.",
-      more: [
-        "During my software development internship, I added PHP and JavaScript graphs across 9 data analysis pages, using D3 for customizable colors. I also optimized SQL queries, which cut load times by about 30%."
-      ],
-      tools: ["PHP", "JavaScript", "D3", "SQL"],
       image: "",
       imageAlt: "",
       links: []
