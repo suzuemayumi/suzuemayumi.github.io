@@ -85,11 +85,14 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 }
 .skip-link:focus { top: 1rem; }
 
-/* A row of sewn thread. Add class="stitch" to any empty element. */
-.stitch {
-  height: 4px;
-  background: repeating-linear-gradient(90deg, var(--stitch) 0 15px, transparent 15px 23px);
-  filter: drop-shadow(0 1px .5px rgb(15 20 45 / .45));
+/* A row of uneven, hand-drawn stitches. Add class="stitch" to any empty element.
+   The image is only the shape of the stitches; --stitch gives them their color. */
+.stitch { height: 18px; pointer-events: none; filter: drop-shadow(0 1px .6px rgb(15 20 45 / .35)); }
+.stitch::before {
+  content: ""; display: block; height: 100%;
+  background: var(--stitch);
+  -webkit-mask: url(../assets/stitch-line.webp) 0 0 / 1640px 18px repeat-x;
+  mask: url(../assets/stitch-line.webp) 0 0 / 1640px 18px repeat-x;
 }
 
 /* Header */
