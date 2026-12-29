@@ -131,7 +131,7 @@ window.COLLECTION = {
       ],
       tools: [],
       image: "images/projects/count-me-in.jpg",
-      imageAlt: "The numbers 8, 3, 5 and 4 arranged around a circle",
+      imageAlt: "The numbers 8, 3, 5 and 4 arranged in a ring inside a big circle",
       links: []
     },
     {
