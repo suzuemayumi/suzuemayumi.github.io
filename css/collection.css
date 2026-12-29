@@ -145,6 +145,7 @@
 .cx-pop-head .cx-when { grid-area: when; flex-direction: column; align-items: flex-end; gap: .4rem; padding-top: .45rem; }
 .cx-pop-head .cx-tags { grid-area: tags; margin: 0; padding: 0; }
 .cx-pop-text > p { max-width: 65ch; }
+.cx-photo { display: block; width: 100%; height: auto; border-radius: 3px; }
 .cx-links { display: flex; flex-wrap: wrap; gap: .7rem; }
 .cx-links a {
   display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.1rem; border-radius: 6px;
