@@ -98,7 +98,7 @@ window.COLLECTION = {
     {
       id: "growing-up-in-reverse",
       title: "Growing Up in Reverse",
-      when: "",
+      when: "Oct 2021",
       role: "Filmmaker",
       tags: [],
       short: "Short film played entirely in reverse",
