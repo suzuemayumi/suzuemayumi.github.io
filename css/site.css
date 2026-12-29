@@ -207,6 +207,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .patches-media .patch-b { width: 44px; left: 16px; top: 16%; }
 .patches-projects .patch-main { width: 108px; right: 18px; }
 .patches-about .patch-main { width: 262px; right: 6px; rotate: 3deg; }
+@media (max-width: 1000px) { .patches-about .patch-main { width: 205px; } }
 .patches-projects .patch-b { width: 46px; left: 18px; top: 12%; }
 .patches-projects .patch-c { width: 72px; left: 82px; bottom: 11%; rotate: 0deg; }
 @media (max-width: 700px) {

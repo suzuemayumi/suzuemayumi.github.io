@@ -22,6 +22,7 @@
               keeps the one in "image"
      imageAlt a few words describing the picture, for screen readers
      links    { label: "See the code", url: "https://..." }, as many as you like
+              [] shows "Links to come." and "none" shows nothing
    ===================================================================== */
 
 window.COLLECTION = {
@@ -54,7 +55,7 @@ window.COLLECTION = {
       tools: ["HTML", "CSS", "JavaScript", "Python"],
       image: "",
       imageAlt: "",
-      links: []
+      links: "none"   // the study's data is not public yet, so no link or screenshot here
     },
     {
       id: "movie-dataset",
