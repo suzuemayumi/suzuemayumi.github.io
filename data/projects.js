@@ -68,9 +68,9 @@ window.COLLECTION = {
       ],
       tools: ["Python"],
       cover: "images/projects/movie-dataset-cover.jpg",
-      image: "images/projects/movie-dataset.jpg",
-      imageAlt: "Top of my infographic, Critics vs. Audiences: Agree to Disagree, with a scatter plot of critic and audience scores",
-      links: []
+      image: "images/projects/movie-dataset-analysis.jpg",
+      imageAlt: "The Big Picture, from my infographic: the average critic score is 61.35% and the average audience score is 65.18%, beside a scatter plot of the two scores. Critics and audiences generally agree, but audiences are more divided on films that receive lower critic scores.",
+      links: [{ label: "See it on GitHub", url: "https://github.com/janemcarney/Movie-Dataset" }]
     },
     {
       id: "toolkit-study",
