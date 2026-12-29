@@ -91,16 +91,16 @@
     return items.some(function (item) { return matches(item, name); });
   });
 
-  var status = el("p", { "class": "cx-count", role: "status" });
-  var buttons = [""].concat(names).map(function (name) {
+  var status = el("p", { "class": "cx-count visually-hidden", role: "status" });
+  var select = el("select", { id: "cx-filter", "class": "cx-select" }, [""].concat(names).map(function (name) {
     var count = items.filter(function (item) { return matches(item, name); }).length;
-    var button = el("button", {
-      type: "button", "class": "cx-filter",
-      "data-color": name === BUILDING ? "stitch" : name ? tagColors[name] || "gray" : "all"
-    }, [el("span", { text: name || "All" }), el("span", { "class": "cx-filter-n", "aria-hidden": "true", text: String(count) })]);
-    button.addEventListener("click", function () { filter(name); });
-    return { name: name, node: button };
-  });
+    return el("option", { value: name, text: (name || "All " + noun + "s") + " (" + count + ")" });
+  }));
+  var filterBox = el("div", { "class": "cx-filter" }, [
+    el("label", { "for": "cx-filter", text: "Show" }),
+    el("span", { "class": "cx-select-wrap" }, [select])
+  ]);
+  select.addEventListener("change", function () { filter(select.value); });
 
   function filter(name) {
     var shown = 0;
@@ -109,8 +109,10 @@
       cards[i].node.hidden = !on;
       if (on) shown++;
     });
-    buttons.forEach(function (b) { b.node.setAttribute("aria-pressed", String(b.name === name)); });
-    status.textContent = "Showing " + shown + " " + noun + (shown === 1 ? "" : "s") + (name ? ": " + name : "");
+    select.value = name;
+    // The stitching takes the color of the chosen tag.
+    filterBox.setAttribute("data-color", !name || name === BUILDING ? "all" : tagColors[name] || "gray");
+    status.textContent = "Showing " + shown + " " + noun + (shown === 1 ? "" : "s");
   }
 
   /* ---- Pop-up ---- */
@@ -185,8 +187,7 @@
 
   /* ---- Put it on the page ---- */
   root.textContent = "";
-  root.appendChild(el("div", { "class": "cx-filters", role: "group", "aria-label": "Filter by category" }, buttons.map(function (b) { return b.node; })));
-  root.appendChild(status);
+  root.appendChild(el("div", { "class": "cx-bar" }, [filterBox, status]));
   root.appendChild(el("ul", { "class": "cx-grid" }, cards.map(function (c) { return c.node; })));
   document.body.appendChild(pop);
   filter("");
