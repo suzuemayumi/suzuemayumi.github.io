@@ -119,11 +119,10 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .icon-button:hover { text-decoration: underline; text-underline-offset: .3em; }
 .menu-open { justify-self: start; }
 .wash-toggle { justify-self: end; }
-/* A moon patch switches to dark wash; a sun patch switches back. The words are kept for screen readers. */
+/* A dark denim moon switches to dark wash; a light denim sun switches back. The words are kept for screen readers. */
 .wash-toggle { justify-content: center; }
 .wash-toggle .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.wash-toggle .swatch { width: 50px; height: 50px; background: url(../assets/trims/wash-moon.webp) center / contain no-repeat; filter: drop-shadow(0 1px 1px rgb(15 20 45 / .4)) drop-shadow(0 2px 3px rgb(15 20 45 / .25)); transition: rotate .25s ease; }
-.wash-toggle:hover .swatch { rotate: -10deg; }
+.wash-toggle .swatch { width: 54px; height: 54px; background: url(../assets/trims/wash-moon.webp) center / contain no-repeat; filter: drop-shadow(0 1px 1px rgb(15 20 45 / .4)) drop-shadow(0 2px 3px rgb(15 20 45 / .25)); }
 [data-wash="dark"] .wash-toggle .swatch { background-image: url(../assets/trims/wash-sun.webp); }
 
 .logo { display: flex; padding: 0 .4rem; }
@@ -295,6 +294,7 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
   .about { grid-template-columns: 1fr; }
   .photo { max-width: min(17rem, 66vw); margin: 1rem auto 1.5rem; }
 }
+@media (max-width: 860px) { .patches-media .patch-b { width: 84px; left: 0; } }
 @media (max-width: 600px) {
   .icon-button .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .site-header .bar { height: 78px; }
