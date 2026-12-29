@@ -129,7 +129,7 @@ window.COLLECTION = {
     {
       id: "chicken-scratch",
       title: "Chicken Scratch",
-      when: "Fall 2024",
+      when: "Sep 2024",
       role: "Designer",
       tags: [],
       short: "TV show poster about my identity",
