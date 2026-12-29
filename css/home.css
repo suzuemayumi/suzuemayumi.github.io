@@ -107,6 +107,9 @@ main { position: relative; overflow: hidden; }
 @keyframes patch-bounce { 35% { scale: 1.09; } 65% { scale: .985; } 100% { scale: 1; } }
 @keyframes sway { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1.1deg); } 88% { transform: rotate(-.4deg); } }
 
+/* A tight shadow, so the patch lies flat against the denim instead of floating. */
+.patch .art { filter: drop-shadow(0 calc(1.5 * var(--u)) calc(1.5 * var(--u)) rgb(12 18 45 / .6)); }
+
 /* Side seams on wide screens */
 @media (min-width: 1150px) {
   main::before, main::after {
