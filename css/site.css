@@ -293,6 +293,14 @@ body:has(.contact) .site-footer { margin-top: 0; }
 body:has(.contact)::after { content: ""; flex: 1; background: var(--denim-flat) center top / 480px var(--denim); }
 .contact .intro { max-width: 42ch; margin: 0 0 1.75rem; font-size: 1.3rem; line-height: 1.5; }
 .contact .button-row { margin: 0; }
+/* With room for it, the button sits on the right, level with the text. */
+@media (min-width: 700px) {
+  .contact { display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: center; }
+  .contact .intro, .contact .email { grid-column: 1; }
+  .contact .email { margin-bottom: 0; }
+  .contact .button-row { grid-area: 1 / 2 / 3 / 3; }
+  .contact .button { font-size: 1.25rem; padding: 1.1rem 2.2rem; }
+}
 .contact .email { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin: 0 0 1.25rem; }
 .contact .address { font: 700 clamp(1.15rem, 5.4vw, 2.1rem)/1.3 var(--font-type); user-select: all; -webkit-user-select: all; }
 .copy { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--accent); cursor: pointer; }
