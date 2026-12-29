@@ -4,8 +4,8 @@
    It works like data/projects.js, with two extra lines:
      video        a YouTube or Vimeo link, or a file such as "images/media/trailer.mp4".
                   It plays inside the pop-up. Use "" for none.
-     placeholder  true stamps "Placeholder" on the card. Delete the line,
-                  or set it to false, once the piece is real.
+     placeholder  true hides the piece from the page. The examples below use it.
+                  Fill one in, then delete this line and it appears.
    ===================================================================== */
 
 window.COLLECTION = {
