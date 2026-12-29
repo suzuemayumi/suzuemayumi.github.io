@@ -2,7 +2,7 @@
    below are stage units: --x and --y (top left corner), --w and --h (size).
    To replace an object, save a new image over the file in assets/pocket/. */
 
-body { background: var(--denim-flat) center top / clamp(400px, 48vw, 640px) var(--denim); }
+body { background: var(--denim-flat) center top / clamp(300px, 34vw, 480px) var(--denim); }
 main { position: relative; overflow: hidden; }
 
 .stage {
@@ -40,7 +40,7 @@ main { position: relative; overflow: hidden; }
 .strip .art { --x: 800; --y: 30; --w: 230; --h: 780; --tilt: 6deg; z-index: 1; }
 .camera .art { --x: 390; --y: 270; --w: 480; --h: 360; --tilt: -3deg; z-index: 2; }
 .earphones .art { --x: 152; --y: 510; --w: 400; --h: 640; --tilt: 0deg; z-index: 4; transform-origin: 48% 9%; pointer-events: none; }
-.patch .art { --x: 500; --y: 800; --w: 500; --h: 260; --tilt: -4deg; z-index: 4; }
+.patch .art { --x: 440; --y: 745; --w: 600; --h: 312; --tilt: -4deg; z-index: 4; }
 /* The clickable part of the earphones starts below the pocket's edge, so it doesn't cover the receipt or camera. */
 .earphones .hit { position: absolute; inset: 11% 0 0; pointer-events: auto; }
 
@@ -62,7 +62,7 @@ main { position: relative; overflow: hidden; }
 .strip .tag { --tx: 950; --ty: 330; --tag-shadow: var(--violet); }
 .camera .tag { --tx: 630; --ty: 555; }
 .earphones .tag { --tx: 340; --ty: 1105; --tag-shadow: var(--violet); }
-.patch .tag { --tx: 760; --ty: 1090; }
+.patch .tag { --tx: 745; --ty: 1055; }
 .object:focus-visible .tag, .object:active .tag { opacity: 1; transform: none; }
 .object:focus-visible .tag { outline: 3px solid var(--blueberry); outline-offset: 3px; background: #fff; }
 
