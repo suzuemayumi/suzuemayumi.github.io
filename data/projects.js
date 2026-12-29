@@ -53,9 +53,10 @@ window.COLLECTION = {
         "The analysis of spacing and reflection informs improvements to the study interface."
       ],
       tools: ["HTML", "CSS", "JavaScript", "Python"],
-      image: "",
-      imageAlt: "",
-      links: "none"   // the study's data is not public yet, so no link or screenshot here
+      cover: "images/projects/study-skills-cover.png",
+      image: "images/projects/study-skills.png",
+      imageAlt: "A word cloud where the biggest words are solution, answer, supposed, conclusion, think, feel and right",
+      links: "none"   // the study's data is not public yet, so no link here
     },
     {
       id: "movie-dataset",
