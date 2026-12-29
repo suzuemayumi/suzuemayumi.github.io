@@ -119,20 +119,12 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .icon-button:hover { text-decoration: underline; text-underline-offset: .3em; }
 .menu-open { justify-self: start; }
 .wash-toggle { justify-self: end; }
-/* A dark denim moon switches to dark wash; a light denim sun switches back. The words are kept for screen readers. */
+/* A moon patch switches to dark wash; a sun patch switches back. The words are kept for screen readers. */
 .wash-toggle { justify-content: center; }
 .wash-toggle .text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.wash-toggle .swatch { filter: drop-shadow(0 1px 1px rgb(15 20 45 / .35)); transition: rotate .25s ease; }
-.wash-toggle:hover .swatch { rotate: -12deg; }
-.wash-toggle .swatch::before {
-  content: ""; display: block; width: 26px; height: 26px;
-  background: #1f2a5a center / 160px url(../assets/pocket/denim-dark.webp);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.2 14.9A9.8 9.8 0 1 1 9.1 2.8a7.9 7.9 0 0 0 12.1 12.1Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.2 14.9A9.8 9.8 0 1 1 9.1 2.8a7.9 7.9 0 0 0 12.1 12.1Z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-[data-wash="dark"] .wash-toggle .swatch::before {
-  width: 28px; height: 28px; background: #dbe7f5 center / 160px url(../assets/pocket/denim-light.webp) ; background-blend-mode: screen;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='5' stroke='none'/%3E%3Cpath d='M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='5' stroke='none'/%3E%3Cpath d='M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4'/%3E%3C/svg%3E");
-}
+.wash-toggle .swatch { width: 50px; height: 50px; background: url(../assets/trims/wash-moon.webp) center / contain no-repeat; filter: drop-shadow(0 1px 1px rgb(15 20 45 / .4)) drop-shadow(0 2px 3px rgb(15 20 45 / .25)); transition: rotate .25s ease; }
+.wash-toggle:hover .swatch { rotate: -10deg; }
+[data-wash="dark"] .wash-toggle .swatch { background-image: url(../assets/trims/wash-sun.webp); }
 
 .logo { display: flex; padding: 0 .4rem; }
 .logo img { width: 76px; height: 76px; filter: drop-shadow(0 2px 2px rgb(15 20 45 / .4)); }
@@ -207,18 +199,19 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 }
 /* Patches: sewn on the title denim, one set for each page. */
 .page-title { position: relative; }
-.patches { position: absolute; z-index: 1; top: 0; bottom: 0; right: max(clamp(1rem, 5vw, 3rem), (100% - 62rem) / 2); width: 270px; pointer-events: none; }
+.patches { position: absolute; z-index: 1; top: 0; bottom: 0; right: max(clamp(1rem, 5vw, 3rem), (100% - 62rem) / 2); width: 312px; pointer-events: none; }
 .patches img { position: absolute; height: auto; filter: drop-shadow(0 1px 1px rgb(12 18 45 / .55)) drop-shadow(0 3px 4px rgb(12 18 45 / .35)); }
 .patch-main { width: 118px; right: 14px; top: 50%; translate: 0 -50%; rotate: 5deg; }
-.patch-b { width: 68px; left: 22px; top: 18%; rotate: -12deg; }
-.patch-c { width: 38px; left: 66px; bottom: 16%; rotate: 10deg; }
+.patch-b { width: 68px; left: 4px; top: 13%; rotate: -12deg; }
+.patch-c { width: 38px; left: 96px; bottom: 11%; rotate: 10deg; }
 .patches-about .patch-main, .patches-projects .patch-main { width: 108px; right: 18px; }
 @media (max-width: 700px) {
   .patches { right: .75rem; width: 130px; }
   .patch-main { width: 63px; right: 5px; top: auto; bottom: -8px; translate: none; }
   .patches-about .patch-main, .patches-projects .patch-main { width: 58px; right: 6px; }
-  .patch-b { width: 38px; left: 8px; top: 24%; }
+  .patch-b { width: 38px; left: 2px; top: 17%; }
   .patch-c, .patches-media .patch-b { display: none; }
+  .wash-toggle .swatch { width: 42px; height: 42px; }
 }
 .page { width: 100%; max-width: 65rem; margin: 0 auto; padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1rem, 4vw, 1.5rem) 3.5rem; }
 
@@ -244,8 +237,9 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .photo::after { content: ""; position: absolute; inset: 14px 14px 52px; box-shadow: inset 0 0 0 1px rgb(44 63 112 / .22); }
 /* Tape: washi tape holding the photo. left and top are % of the photo. */
 .tape { position: absolute; z-index: 2; width: 44%; height: auto; filter: drop-shadow(0 1px 1.5px rgb(15 20 45 / .3)); }
-.tape-a { left: -15%; top: 1%; rotate: -41deg; }
+.tape-a { left: -15%; top: 1%; rotate: -41deg; scale: -1 1; }
 .tape-b { left: 72%; top: 90%; rotate: -39deg; }
+.clip { position: absolute; z-index: 2; width: 17%; height: auto; left: 77%; top: -6.5%; rotate: 9deg; filter: drop-shadow(0 1px 1px rgb(15 20 45 / .45)) drop-shadow(1px 3px 3px rgb(15 20 45 / .25)); }
 
 .about-text p { margin: 0 0 1.2em; max-width: 60ch; font-size: 1.15rem; line-height: 1.6; }
 .about-text p:last-child { margin-bottom: 0; }
