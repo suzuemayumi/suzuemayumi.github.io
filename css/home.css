@@ -6,7 +6,7 @@ body { background: var(--denim-flat) center top / clamp(400px, 48vw, 640px) var(
 main { position: relative; overflow: hidden; }
 
 .stage {
-  --stage: min(100vw, (100vh - 76px), 1200px);
+  --stage: min(100vw, (100vh - 92px), 1200px);
   --u: calc(var(--stage) / 1200);
   position: relative;
   isolation: isolate;
@@ -14,7 +14,7 @@ main { position: relative; overflow: hidden; }
   height: calc(1400 * var(--u));
   margin: 0 auto;
 }
-@supports (height: 1svh) { .stage { --stage: min(100vw, (100svh - 76px), 1200px); } }
+@supports (height: 1svh) { .stage { --stage: min(100vw, (100svh - 92px), 1200px); } }
 @media (orientation: landscape) and (max-height: 600px) { .stage { --stage: min(100vw, 620px); } }
 /* Phones: let the pocket fill the width, and centre it in the space that is left. */
 @media (orientation: portrait) and (max-width: 600px) {
@@ -110,11 +110,10 @@ main { position: relative; overflow: hidden; }
 /* Side seams on wide screens */
 @media (min-width: 1150px) {
   main::before, main::after {
-    content: ""; position: absolute; inset: 0 auto 0 5vw; width: 22px;
-    background:
-      repeating-linear-gradient(var(--stitch) 0 15px, transparent 15px 23px) left / 4px 100% no-repeat,
-      repeating-linear-gradient(var(--stitch) 0 15px, transparent 15px 23px) right / 4px 100% no-repeat;
-    filter: drop-shadow(0 1px 1px rgb(12 18 45 / .5));
+    content: ""; position: absolute; inset: 0 auto 0 5vw; width: 36px;
+    background: var(--stitch);
+    -webkit-mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y, url(../assets/stitch-line-down.webp) 18px -610px / 18px 1640px repeat-y;
+    mask: url(../assets/stitch-line-down.webp) 0 0 / 18px 1640px repeat-y, url(../assets/stitch-line-down.webp) 18px -610px / 18px 1640px repeat-y;
   }
   main::after { inset: 0 5vw 0 auto; }
 }

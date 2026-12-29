@@ -30,6 +30,10 @@
     show();
   }
 
+  // Keeps the footer year current; the year in the HTML shows if scripts are off.
+  var year = document.querySelector('[data-year]');
+  if (year) year.textContent = new Date().getFullYear();
+
   var copy = document.querySelector('[data-copy]');
   if (copy) {
     var status = document.querySelector('.status');
