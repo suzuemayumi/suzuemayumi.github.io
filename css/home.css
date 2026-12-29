@@ -106,7 +106,7 @@ main { position: relative; overflow: hidden; }
   .camera:focus-visible .flash { animation: flash .75s ease-out; }
   .camera:focus-visible::after { animation: white-out .6s ease-out; }
   .camera:focus-visible .snapshot { translate: 0 -76%; }
-  .patch:focus-visible .art { animation: patch-bounce .5s ease; }
+  .patch:focus-visible .art { translate: calc(-4 * var(--u)) calc(-10 * var(--u)); animation: patch-bounce .5s ease; }
   .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -118,7 +118,7 @@ main { position: relative; overflow: hidden; }
   .camera:hover .flash { animation: flash .75s ease-out; }
   .camera:hover::after { animation: white-out .6s ease-out; }
   .camera:hover .snapshot { translate: 0 -76%; }
-  .patch:hover .art { animation: patch-bounce .5s ease; }
+  .patch:hover .art { translate: calc(-4 * var(--u)) calc(-10 * var(--u)); animation: patch-bounce .5s ease; }
   .earphones:hover .art { animation: sway 1.5s ease-in-out; }
 }
 @keyframes flash { 0% { opacity: 0; scale: .25; } 9% { opacity: 1; scale: 1; } 32% { opacity: 1; scale: 1.04; } 100% { opacity: 0; scale: .8; } }
@@ -134,7 +134,7 @@ main { position: relative; overflow: hidden; }
 .camera .art { filter: none; }
 .camera img { filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
 .object:focus-visible:not(.camera) .art, .camera:focus-visible img { filter: var(--lifted); }
-.stage { --lifted: drop-shadow(calc(4 * var(--u)) calc(7 * var(--u)) calc(5 * var(--u)) rgb(12 18 45 / .42)) drop-shadow(calc(14 * var(--u)) calc(26 * var(--u)) calc(22 * var(--u)) rgb(12 18 45 / .5)); }
+.stage { --lifted: drop-shadow(calc(6 * var(--u)) calc(9 * var(--u)) calc(5 * var(--u)) rgb(10 15 40 / .5)) drop-shadow(calc(16 * var(--u)) calc(26 * var(--u)) calc(15 * var(--u)) rgb(10 15 40 / .55)); }
 @media (hover: hover) { .object:hover:not(.camera) .art, .camera:hover img { filter: var(--lifted); } }
 
 /* Side seams on wide screens */
