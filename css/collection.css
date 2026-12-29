@@ -5,10 +5,6 @@
 .cx-main p, .cx-pop p { margin: 0; }
 
 .cx-intro { max-width: 60ch; margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1.0625rem; }
-.cx-note {
-  display: inline-block; margin: 0 0 1.5rem !important; padding: .55rem .9rem;
-  border: 2px dashed var(--stitch); border-radius: 4px; font-size: .9375rem;
-}
 
 /* ---- Tag colors: change one here and it changes everywhere ---- */
 [data-color] { --tag: #56607a; --on-tag: #fff; }

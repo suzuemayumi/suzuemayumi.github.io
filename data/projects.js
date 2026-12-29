@@ -23,9 +23,6 @@
    ===================================================================== */
 
 window.COLLECTION = {
-  /* Shown above the cards. Set to "" once everything is final. */
-  note: "First draft: more pictures and links are on the way.",
-
   /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, plum, sky, gray.
      A tag gets a filter button once at least one project uses it. */
   tags: {
