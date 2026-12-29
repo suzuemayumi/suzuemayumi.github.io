@@ -68,6 +68,10 @@
     return first;
   }
 
+  function awardList(awards) {
+    return el("ul", { "class": "cx-awards", "aria-label": "Awards" }, awards.map(function (award) { return el("li", { text: award }); }));
+  }
+
   function when(item) {
     return el("p", { "class": "cx-when" }, [
       item.role ? el("span", { "class": "cx-role", text: item.role }) : null,
@@ -85,6 +89,7 @@
         el("h2", { "class": "cx-title" }, [open]),
         when(item),
         el("p", { "class": "cx-short", text: item.short || "" }),
+        list(item.awards).length ? awardList(item.awards.slice(0, 1)) : null,
         tagList(item)
       ])
     ]);
@@ -171,6 +176,7 @@
         ])
       ].concat(
         list(item.more).map(function (text) { return el("p", { text: text }); }),
+        list(item.awards).length ? [awardList(item.awards)] : [],
         tools.length ? [el("p", { "class": "cx-tools" }, [document.createTextNode("Made with "), el("strong", { text: tools.join(", ") })])] : [],
         links.length
           ? [el("ul", { "class": "cx-links" }, links.map(function (l) {
