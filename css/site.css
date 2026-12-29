@@ -205,13 +205,15 @@ h1, h2, h3 { font-family: var(--font-type); line-height: 1.2; text-wrap: balance
 .patch-b { width: 68px; left: 4px; top: 13%; rotate: -12deg; }
 .patch-c { width: 38px; left: 96px; bottom: 11%; rotate: 10deg; }
 .patches-media .patch-b { width: 44px; left: 16px; top: 16%; }
-.patches-about .patch-main, .patches-projects .patch-main { width: 108px; right: 18px; }
+.patches-projects .patch-main { width: 108px; right: 18px; }
+.patches-about .patch-main { width: 262px; right: 6px; rotate: 3deg; }
 .patches-projects .patch-b { width: 46px; left: 18px; top: 12%; }
 .patches-projects .patch-c { width: 72px; left: 82px; bottom: 11%; rotate: 0deg; }
 @media (max-width: 700px) {
   .patches { right: .75rem; width: 130px; }
   .patch-main { width: 63px; right: 5px; top: auto; bottom: -8px; translate: none; }
-  .patches-about .patch-main, .patches-projects .patch-main { width: 58px; right: 6px; }
+  .patches-projects .patch-main { width: 58px; right: 6px; }
+  .patches-about .patch-main { width: 122px; right: 2px; top: 50%; bottom: auto; translate: 0 -50%; }
   .patch-b, .patches-projects .patch-b { width: 38px; left: 2px; top: 17%; }
   .patch-c, .patches-projects .patch-c, .patches-media .patch-b { display: none; }
   .wash-toggle .swatch { width: 42px; height: 42px; }
