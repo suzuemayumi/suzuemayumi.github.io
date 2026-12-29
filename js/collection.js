@@ -52,8 +52,12 @@
     return box;
   }
 
-  function buildingLabel(item) {
-    return item.building ? el("span", { "class": "cx-building", text: BUILDING }) : null;
+  function when(item) {
+    return el("p", { "class": "cx-when" }, [
+      item.when ? el("span", { text: item.when }) : null,
+      item.building ? el("span", { "class": "cx-building", text: BUILDING }) : null,
+      item.draft ? el("span", { "class": "cx-draft", text: "Draft text" }) : null
+    ]);
   }
 
   /* ---- Cards ---- */
@@ -63,7 +67,7 @@
       picture(item, index),
       el("div", { "class": "cx-body" }, [
         el("h2", { "class": "cx-title" }, [open]),
-        el("p", { "class": "cx-when" }, [el("span", { text: item.when || "" }), buildingLabel(item)]),
+        when(item),
         el("p", { "class": "cx-short", text: item.short || "" }),
         tagList(item)
       ])
@@ -141,7 +145,7 @@
       player(item.video) || picture(item, index),
       el("div", { "class": "cx-pop-text" }, [
         el("h2", { id: "cx-pop-title", text: item.title }),
-        el("p", { "class": "cx-when" }, [el("span", { text: item.when || "" }), buildingLabel(item)]),
+        when(item),
         tagList(item)
       ].concat(
         list(item.more).map(function (text) { return el("p", { text: text }); }),

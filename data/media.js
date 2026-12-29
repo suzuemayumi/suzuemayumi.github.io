@@ -12,9 +12,8 @@ window.COLLECTION = {
   /* Shown above the cards. Set to "" once everything is final. */
   note: "Draft: pieces stamped Placeholder are examples. Videos and pictures are on the way.",
 
-  /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, gray. */
+  /* Tag name: color. Colors: blue, red, violet, pink, green, gold, teal, plum, sky, gray. */
   tags: {
-    "Film": "blue",
     "Video editing": "red",
     "Photography": "green",
     "Graphic design": "violet"
@@ -26,9 +25,9 @@ window.COLLECTION = {
       title: "Film trailer",
       when: "Apr 2025",
       building: false,
-      tags: ["Film"],
+      tags: ["Video editing"],
       short: "Selected for screening at Ebertfest.",
-      more: ["I made this trailer for MACS 260 at the University of Illinois."],
+      more: ["A trailer from MACS 260 at the University of Illinois."],
       tools: [],
       image: "",
       imageAlt: "",
@@ -40,9 +39,9 @@ window.COLLECTION = {
       title: "Film project",
       when: "May 2025",
       building: false,
-      tags: ["Film", "Video editing"],
+      tags: ["Video editing"],
       short: "Winner of the Best Editing Award in MACS 260.",
-      more: ["This was my film project for MACS 260 at the University of Illinois."],
+      more: ["A film project from MACS 260 at the University of Illinois."],
       tools: [],
       image: "",
       imageAlt: "",
