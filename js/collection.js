@@ -51,7 +51,13 @@
     var box = el("div", { "class": "cx-pic", "data-fabric": String(index % 4) });
     if (src) box.appendChild(el("img", { src: src, alt: cover ? "" : item.imageAlt || "", loading: "lazy", decoding: "async" }));
     else box.appendChild(el("span", { "class": "cx-pic-label", text: "Picture coming soon" }));
-    if (onCard && item.badge) box.appendChild(el("span", { "class": "cx-badge", text: item.badge }));
+    if (onCard && item.badge) {
+      // A red star; its words are for screen readers.
+      var star = el("span", { "class": "cx-badge" });
+      star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg>';
+      star.appendChild(el("span", { "class": "visually-hidden", text: item.badge }));
+      box.appendChild(star);
+    }
     return box;
   }
 
