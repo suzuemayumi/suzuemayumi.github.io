@@ -83,7 +83,7 @@ window.COLLECTION = {
       short: "Comedy drama about a birthday brunch gone wrong",
       more: [
         "Two friends reveal their new relationship to their closest friends at a birthday brunch, and buried secrets and hidden resentments begin to surface.",
-        "I helped create this film as co-cinematographer, and I also served as editor."
+        "I helped create this film as co-cinematographer, and I also served as co-editor."
       ],
       tools: [],
       image: "images/media/breakfast-table.jpg",
