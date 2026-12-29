@@ -298,7 +298,7 @@ body:has(.contact)::after { content: ""; flex: 1; background: var(--denim-flat) 
   .contact { display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: center; }
   .contact .intro, .contact .email { grid-column: 1; }
   .contact .email { margin-bottom: 0; }
-  .contact .button-row { grid-area: 1 / 2 / 3 / 3; }
+  .contact .button-row { grid-area: 1 / 2 / 3 / 3; margin-right: clamp(2rem, 9vw, 8rem); }
   .contact .button { font-size: 1.25rem; padding: 1.1rem 2.2rem; }
 }
 .contact .email { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; margin: 0 0 1.25rem; }
