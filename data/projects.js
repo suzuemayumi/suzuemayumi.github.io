@@ -125,10 +125,10 @@ window.COLLECTION = {
       title: "UIUC Calendar",
       when: "Dec 2026",
       tags: ["Front end"],
-      short: "Website that puts UIUC class schedules into a calendar app",
+      short: "Turns UIUC class schedules into .ics calendar files",
       more: [
-        "I made this free website for Illinois students. It reads the schedule PDF from Student Self-Service, shows the classes as a week, and makes a file for Google Calendar, Apple Calendar or Outlook.",
-        "It skips university breaks and holidays. The schedule stays in the browser, so nothing is uploaded. It replaces an older UIUC calendar site that stopped working when Self-Service changed."
+        "I made this free website for Illinois students. It reads the schedule PDF from Student Self-Service, shows the classes as a week, and makes an .ics file for Google Calendar, Apple Calendar or Outlook.",
+        "It skips university breaks and holidays. The schedule stays in the browser, so nothing is uploaded. It replaces the calendar export option on Self-Service, which stopped working."
       ],
       tools: ["HTML", "CSS", "JavaScript"],
       cover: "images/projects/uiuc-calendar-cover.jpg",
