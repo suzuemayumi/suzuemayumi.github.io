@@ -48,7 +48,7 @@ window.COLLECTION = {
       id: "study-skills",
       title: "Study Skills Website",
       when: "Aug 2025 – Present",
-      tags: ["Front end", "Analysis", "Research"],
+      tags: ["Front end", "Analysis", "Research", "Education"],
       short: "Dashboard that shows instructors how computer science students study",
       more: [
         "I built the instructor dashboard with HTML, CSS, JavaScript and Python. I also wrote Python scripts to clean, merge and analyze student interaction data across exams in several courses.",
@@ -143,7 +143,7 @@ window.COLLECTION = {
       id: "count-me-in",
       title: "Count Me In",
       when: "Dec 2026 – Present",
-      tags: ["Education"],
+      tags: ["Back end", "Education"],
       short: "Math text game",
       more: [
         "I’m building Count Me In, a multiplayer math game played over text."
@@ -157,7 +157,7 @@ window.COLLECTION = {
       id: "judge-website",
       title: "Skating Judge Website",
       when: "Dec 2025 – Present",
-      tags: ["Front end"],
+      tags: ["Front end", "UI/UX"],
       short: "Website for judging figure skating tests",
       more: [
         "I’m building this site to help run virtual skating tests. So far, I’ve interviewed seven test chairs and two judges. I’m also a judge!"
