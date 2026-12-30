@@ -15,6 +15,11 @@
     });
   }
 
+  // Phone browsers color their own bar to match the header.
+  var tint = document.querySelector('meta[name="theme-color"]');
+  var matchBar = function () { if (tint) tint.content = root.dataset.wash === 'dark' ? '#161d3c' : '#E8EBED'; };
+  matchBar();
+
   var toggle = document.querySelector('.wash-toggle');
   if (toggle) {
     var label = toggle.querySelector('.text');
@@ -25,6 +30,7 @@
       root.dataset.wash = root.dataset.wash === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('wash', root.dataset.wash); } catch (e) { /* private browsing */ }
       show();
+      matchBar();
     });
     toggle.hidden = false;
     show();

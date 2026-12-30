@@ -11,6 +11,8 @@ Mayumi Suzue-Pan's personal website. It is plain HTML, CSS and JavaScript, so th
 | Projects | `data/projects.js` (instructions at the top) |
 | Media pieces | `data/media.js` (works the same way) |
 | CV | `cv.html`, and replace `assets/Mayumi-Suzue-Pan-CV.pdf` |
+| Tab and bookmark icons | `favicon.svg` and `favicon.ico` (tab, bookmarks), `assets/icons/` (phone home screens) |
+| Picture shown when the link is shared | `assets/share.jpg` (1200 x 630) |
 | Email and links | `contact.html`; the LinkedIn and GitHub links are also in the footer of every page |
 
 The header, menu and footer are repeated in every page, so a change to one needs making in each `.html` file.
