@@ -154,6 +154,8 @@
 .cx-pop .cx-gallery img { width: 100%; max-height: none; border-radius: 2px; }
 .cx-video { aspect-ratio: 16 / 9; background: #000; }
 .cx-video > * { display: block; width: 100%; height: 100%; border: 0; }
+/* Without this, browsers show a white box in dark wash until the video loads. */
+.cx-video iframe { color-scheme: light; }
 .cx-pop-text { display: grid; gap: .9rem; padding: 1.35rem .75rem .75rem; }
 .cx-pop-text h2 { margin: 0; font: 700 1.6rem/1.2 var(--font-type); color: var(--ink); text-wrap: balance; }
 /* Title and tags on the left; dates on the right. */

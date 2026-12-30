@@ -58,6 +58,7 @@ main { position: relative; overflow: hidden; }
   opacity: 0; transform: translateY(6px);
   transition: opacity .15s, transform .15s;
 }
+[data-wash="dark"] .tag { border-color: #6b75c8; } /* same as the page title stitching */
 .receipt .tag { --tx: 262; --ty: 385; }
 .strip .tag { --tx: 945; --ty: 425; }
 @media (max-width: 600px) { .strip .tag { --tx: 890; } }
