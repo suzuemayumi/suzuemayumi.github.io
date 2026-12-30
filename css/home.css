@@ -31,7 +31,7 @@ main { position: relative; overflow: hidden; }
 }
 [data-wash="dark"] .pocket { background-image: url(../assets/pocket/pocket-dark.webp); }
 
-.object { color: inherit; text-decoration: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }
+.object { color: inherit; text-decoration: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .object:focus-visible { outline: none; }
 .art { rotate: var(--tilt); transition: translate .3s ease; filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
 .art > img { display: block; width: 100%; height: 100%; }
@@ -60,15 +60,17 @@ main { position: relative; overflow: hidden; }
 }
 .receipt .tag { --tx: 262; --ty: 385; }
 .strip .tag { --tx: 945; --ty: 425; }
-@media (max-width: 600px) { .strip .tag { --tx: 900; --ty: 285; } }
+@media (max-width: 600px) { .strip .tag { --tx: 890; } }
 .camera .tag { --tx: 655; --ty: 485; }
 .earphones .tag { --tx: 340; --ty: 1105; }
 .patch .tag { --tx: 690; --ty: 1060; }
-.object:focus-visible .tag, .object:active .tag { opacity: 1; transform: none; }
+.object:focus-visible .tag, .object.on .tag { opacity: 1; transform: none; }
+.object.on .tag { pointer-events: auto; }
 .object:focus-visible .tag { outline: 3px solid var(--blueberry); outline-offset: 3px; background: #fff; }
 
-/* Without a mouse there is no hover, so the tags always show. */
-@media (hover: none), (pointer: coarse) { .tag { opacity: 1; transform: none; } }
+/* On touch screens the first tap plays the animation and shows the tag, and the second opens the page.
+   With scripts off, one tap opens the page, so the tags always show. */
+@media (scripting: none) { .tag { opacity: 1; transform: none; } }
 
 /* Receipt corner */
 .receipt img { clip-path: inset(41.4% 0 0); }
@@ -121,17 +123,18 @@ main { position: relative; overflow: hidden; }
 @media (hover: hover) {
   .object:hover .tag { opacity: 1; transform: none; }
 }
-/* One rule for mouse hover and one for keyboard focus, so touch screens don't get stuck mid-animation. */
+/* Keyboard focus and a first tap (js/site.js adds .on) share one set of rules; mouse hover has its own,
+   so touch screens don't get stuck mid-animation. */
 @media (prefers-reduced-motion: no-preference) {
-  .strip:focus-visible .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
-  .camera:focus-visible .art { translate: 0 calc(-14 * var(--u)); }
-  .camera:focus-visible .shutter { animation: shutter .3s step-end; }
-  .camera:focus-visible .shutter i { animation: blade .3s ease-in-out; }
-  .camera:focus-visible .flash { animation: flash .8s .08s step-end; }
-  .camera:focus-visible::after { animation: film .8s .08s step-end; }
-  .camera:focus-visible .snapshot { translate: 0 -68%; }
-  .patch:focus-visible .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
-  .earphones:focus-visible .art { animation: sway 1.5s ease-in-out; }
+  .strip:is(:focus-visible, .on) .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
+  .camera:is(:focus-visible, .on) .art { translate: 0 calc(-14 * var(--u)); }
+  .camera:is(:focus-visible, .on) .shutter { animation: shutter .3s step-end; }
+  .camera:is(:focus-visible, .on) .shutter i { animation: blade .3s ease-in-out; }
+  .camera:is(:focus-visible, .on) .flash { animation: flash .8s .08s step-end; }
+  .camera:is(:focus-visible, .on)::after { animation: film .8s .08s step-end; }
+  .camera:is(:focus-visible, .on) .snapshot { translate: 0 -68%; }
+  .patch:is(:focus-visible, .on) .art { translate: calc(-2 * var(--u)) calc(-6 * var(--u)); animation: patch-bounce .45s ease-in-out; }
+  .earphones:is(:focus-visible, .on) .art { animation: sway 1.5s ease-in-out; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .strip:hover .art { translate: calc(6 * var(--u)) calc(-28 * var(--u)); }
@@ -158,7 +161,7 @@ main { position: relative; overflow: hidden; }
 /* The camera's shadow is on its image, so the flash and the photo behind it don't cast one. */
 .camera .art { filter: none; }
 .camera img { filter: drop-shadow(calc(1 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u)) rgb(12 18 45 / .4)) drop-shadow(calc(5 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u)) rgb(12 18 45 / .34)); }
-.object:focus-visible:not(.camera) .art, .camera:focus-visible img { filter: var(--lifted); }
+.object:is(:focus-visible, .on):not(.camera) .art, .camera:is(:focus-visible, .on) img { filter: var(--lifted); }
 .stage { --glow: 104 78 205; --lifted: drop-shadow(calc(4 * var(--u)) calc(7 * var(--u)) calc(6 * var(--u)) rgb(var(--glow) / .4)) drop-shadow(calc(12 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) rgb(var(--glow) / .36)); }
 [data-wash="dark"] .stage { --glow: 150 128 255; }
 @media (hover: hover) { .object:hover:not(.camera) .art, .camera:hover img { filter: var(--lifted); } }

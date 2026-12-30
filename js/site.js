@@ -78,9 +78,33 @@
     };
     var peelTo = function (n) { goal = n; if (!ticking) ticking = setInterval(tick, 55); };
     receipt.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') peelTo(frames.length - 1); });
-    receipt.addEventListener('pointerleave', function () { peelTo(0); });
+    receipt.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') peelTo(0); });
     receipt.addEventListener('focus', function () { if (receipt.matches(':focus-visible')) peelTo(frames.length - 1); });
-    receipt.addEventListener('blur', function () { peelTo(0); });
+    receipt.addEventListener('blur', function () { if (!receipt.classList.contains('on')) peelTo(0); });
+    receipt.addEventListener('tapped', function (e) { peelTo(e.detail ? frames.length - 1 : 0); });
     window.addEventListener('pageshow', function () { if (!receipt.matches(':hover')) peelTo(0); });
+  }
+
+  // Homepage on touch screens: the first tap plays an object's animation and shows its name tag,
+  // the second tap opens the page. Tapping anywhere else puts it back.
+  var objects = document.querySelectorAll('.object');
+  if (objects.length) {
+    var touch = false;
+    var pick = function (chosen) {
+      objects.forEach(function (object) {
+        var on = object === chosen;
+        if (object.classList.contains('on') === on) return;
+        object.classList.toggle('on', on);
+        object.dispatchEvent(new CustomEvent('tapped', { detail: on }));
+      });
+    };
+    document.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; }, true);
+    document.addEventListener('click', function (e) {
+      if (!touch || e.detail === 0) return; // mouse, keyboard or screen reader: open right away
+      var object = e.target.closest('.object');
+      if (object && !object.classList.contains('on')) e.preventDefault();
+      if (!object || !object.classList.contains('on')) pick(object);
+    });
+    window.addEventListener('pageshow', function () { pick(null); });
   }
 })();
