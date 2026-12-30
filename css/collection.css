@@ -57,7 +57,7 @@
 .cx-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; padding: 1rem .4rem 1.1rem; }
 .cx-title { margin: 0; font: 700 1.25rem/1.25 var(--font-type); color: var(--ink); text-wrap: wrap; }
 .cx-body .cx-tags { margin-top: auto; padding-top: .35rem; }
-/* Awards: a red star before each one. */
+/* Awards: a star before each one, in the wash's accent color. */
 .cx-awards { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; font-weight: 600; line-height: 1.4; }
 .cx-awards li { position: relative; padding-left: 1.4rem; }
 .cx-awards li::before { content: "\2605" / ""; position: absolute; left: 0; color: var(--accent); }
@@ -104,10 +104,11 @@
   font: 700 .875rem/1.3 var(--font-type); box-shadow: 0 1px 3px rgb(0 0 0 / .4);
 }
 
-/* A red star on the corner of an award winner's picture. */
+/* A star on the corner of an award winner's picture. Like the stitching, it is red in light wash and periwinkle in dark wash. */
 .cx-badge { position: absolute; top: .4rem; left: .4rem; width: 2.1rem; height: 2.1rem; filter: drop-shadow(0 1px 2px rgb(10 15 35 / .5)); }
 .cx-badge svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.cx-badge path, .cx-key path { fill: #a5231c; stroke: #fbfaf5; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.cx-badge path, .cx-key path { fill: var(--strawberry); stroke: #fbfaf5; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+:root[data-wash="dark"] :is(.cx-badge, .cx-key) path { fill: #6b75c8; }
 
 /* What the star means, across from the intro line. */
 .cx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; margin-bottom: 1.25rem; }
