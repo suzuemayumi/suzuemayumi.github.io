@@ -134,7 +134,10 @@ window.COLLECTION = {
       cover: "images/projects/uiuc-calendar-cover.jpg",
       image: "images/projects/uiuc-calendar.jpg",
       imageAlt: "The UIUC Calendar website: steps for adding a schedule PDF on the left, and an example week of classes in colored blocks on the right",
-      links: [{ label: "Try it", url: "https://uiuc-schedule.pages.dev/" }]
+      links: [
+        { label: "Try it", url: "https://uiuc-schedule.pages.dev/" },
+        { label: "GitHub", url: "https://github.com/suzuemayumi/uiuc-class-calendar" }
+      ]
     },
     {
       id: "count-me-in",
