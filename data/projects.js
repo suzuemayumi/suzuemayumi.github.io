@@ -157,7 +157,7 @@ window.COLLECTION = {
       id: "judge-website",
       title: "Skating Judge Website",
       when: "Dec 2025 – Present",
-      tags: ["Front end", "UI/UX"],
+      tags: ["Front end", "Back end", "UI/UX"],
       short: "Website for judging figure skating tests",
       more: [
         "I’m building this site to help run virtual skating tests. So far, I’ve interviewed seven test chairs and two judges. I’m also a judge!"
