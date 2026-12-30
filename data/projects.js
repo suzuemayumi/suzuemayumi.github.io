@@ -121,6 +121,22 @@ window.COLLECTION = {
       links: "none"
     },
     {
+      id: "uiuc-calendar",
+      title: "UIUC Calendar",
+      when: "Dec 2026",
+      tags: ["Front end"],
+      short: "Website that puts UIUC class schedules into a calendar app",
+      more: [
+        "I made this free website for Illinois students. It reads the schedule PDF from Student Self-Service, shows the classes as a week, and makes a file for Google Calendar, Apple Calendar or Outlook.",
+        "It skips university breaks and holidays. The schedule stays in the browser, so nothing is uploaded. It replaces an older UIUC calendar site that stopped working when Self-Service changed."
+      ],
+      tools: ["HTML", "CSS", "JavaScript"],
+      cover: "images/projects/uiuc-calendar-cover.jpg",
+      image: "images/projects/uiuc-calendar.jpg",
+      imageAlt: "The UIUC Calendar website: steps for adding a schedule PDF on the left, and an example week of classes in colored blocks on the right",
+      links: [{ label: "Try it", url: "https://uiuc-schedule.pages.dev/" }]
+    },
+    {
       id: "count-me-in",
       title: "Count Me In",
       when: "Dec 2026 – Present",
